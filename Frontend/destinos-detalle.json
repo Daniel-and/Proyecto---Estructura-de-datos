@@ -1,0 +1,191 @@
+[
+  {
+    "id": "DST-001",
+    "nombre": "Machu Picchu",
+    "ubicacion": "Cusco, Perú",
+    "categoria": "Arqueológico",
+    "precio": 1250,
+    "disponibles": 8,
+    "imagen": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=2000&q=90",
+    "lat": -13.1631,
+    "lng": -72.545,
+    "frase": "Ciudadela inca entre montañas y nubes",
+    "descripcion": "Recorre una de las obras más extraordinarias del mundo andino. Descubre sus terrazas, templos y recintos ceremoniales mientras conoces la historia del Imperio inca.",
+    "servicios": "Visita guiada por la ciudadela",
+    "actividades": "Traslado turístico desde Aguas Calientes",
+    "experiencias": "Orientación para el acceso y horarios",
+    "galeria": [
+      "Circuito arqueológico y miradores",
+      "Templo del Sol y sector urbano",
+      "Paisajes de montaña y fotografía"
+    ]
+  },
+  {
+    "id": "DST-002",
+    "nombre": "Reserva Nacional Pacaya Samiria",
+    "ubicacion": "Loreto, Perú",
+    "categoria": "Naturaleza",
+    "precio": 890,
+    "disponibles": 6,
+    "imagen": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2000&q=90",
+    "lat": -4.65,
+    "lng": -74.35,
+    "frase": "La selva de los ríos y espejos de agua",
+    "descripcion": "Explora bosques inundables, lagunas y una biodiversidad excepcional en la Amazonía peruana. Una experiencia para observar fauna y conectar con la naturaleza.",
+    "servicios": "Navegación por ríos y cochas",
+    "actividades": "Observación de aves y fauna",
+    "experiencias": "Acompañamiento de guía local",
+    "galeria": [
+      "Paseo en bote por la reserva",
+      "Observación responsable de fauna",
+      "Paisajes de bosque amazónico"
+    ]
+  },
+  {
+    "id": "DST-003",
+    "nombre": "Cañón del Colca",
+    "ubicacion": "Arequipa, Perú",
+    "categoria": "Aventura",
+    "precio": 650,
+    "disponibles": 5,
+    "imagen": "https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=2000&q=90",
+    "lat": -15.608,
+    "lng": -71.9,
+    "frase": "Un paisaje inmenso en los Andes",
+    "descripcion": "Contempla uno de los cañones más profundos del planeta, sus terrazas agrícolas y el vuelo del cóndor andino desde miradores naturales.",
+    "servicios": "Ruta panorámica por miradores",
+    "actividades": "Visita a pueblos tradicionales",
+    "experiencias": "Acompañamiento durante el recorrido",
+    "galeria": [
+      "Cruz del Cóndor",
+      "Miradores del valle",
+      "Pueblos y andenería tradicional"
+    ]
+  },
+  {
+    "id": "DST-004",
+    "nombre": "Montaña de 7 Colores",
+    "ubicacion": "Cusco, Perú",
+    "categoria": "Aventura",
+    "precio": 420,
+    "disponibles": 10,
+    "imagen": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90",
+    "lat": -13.869,
+    "lng": -71.302,
+    "frase": "Una caminata entre montañas de colores",
+    "descripcion": "Vive una ruta de altura rodeada de montañas andinas. El recorrido permite apreciar las franjas minerales de Vinicunca y los paisajes de la cordillera.",
+    "servicios": "Excursión de trekking",
+    "actividades": "Paradas panorámicas para fotografías",
+    "experiencias": "Orientación sobre aclimatación y altura",
+    "galeria": [
+      "Caminata hacia Vinicunca",
+      "Vistas de la cordillera",
+      "Paisaje altoandino"
+    ]
+  },
+  {
+    "id": "DST-005",
+    "nombre": "Lago Titicaca",
+    "ubicacion": "Puno, Perú",
+    "categoria": "Naturaleza",
+    "precio": 560,
+    "disponibles": 7,
+    "imagen": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=90",
+    "lat": -15.925,
+    "lng": -69.335,
+    "frase": "Tradición viva sobre el lago navegable",
+    "descripcion": "Conoce comunidades que mantienen vivas sus tradiciones a orillas del Titicaca y disfruta de paisajes de altura sobre sus aguas azules.",
+    "servicios": "Navegación por el lago",
+    "actividades": "Visita cultural a islas",
+    "experiencias": "Experiencia con comunidades locales",
+    "galeria": [
+      "Islas flotantes de los Uros",
+      "Taquile y sus tradiciones",
+      "Atardeceres sobre el lago"
+    ]
+  },
+  {
+    "id": "DST-006",
+    "nombre": "Centro Histórico de Lima",
+    "ubicacion": "Lima, Perú",
+    "categoria": "Cultural",
+    "precio": 180,
+    "disponibles": 15,
+    "imagen": "https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=2000&q=90",
+    "lat": -12.0464,
+    "lng": -77.0428,
+    "frase": "Historia, arquitectura y sabor limeño",
+    "descripcion": "Pasea por plazas, balcones y edificios históricos que cuentan la evolución de Lima. Complementa la visita con sabores tradicionales y cultura local.",
+    "servicios": "Recorrido guiado por el centro",
+    "actividades": "Visita a plazas y casonas",
+    "experiencias": "Paradas para conocer la gastronomía local",
+    "galeria": [
+      "Plaza Mayor y Catedral",
+      "Convento de San Francisco (exterior/interior según acceso)",
+      "Balcones y arquitectura republicana"
+    ]
+  },
+  {
+    "id": "DST-007",
+    "nombre": "Líneas de Nazca",
+    "ubicacion": "Ica, Perú",
+    "categoria": "Arqueológico",
+    "precio": 740,
+    "disponibles": 4,
+    "imagen": "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=2000&q=90",
+    "lat": -14.739,
+    "lng": -75.13,
+    "frase": "Geoglifos que guardan antiguos misterios",
+    "descripcion": "Descubre el legado de la cultura Nazca y sus enormes figuras trazadas en el desierto. La experiencia puede incluir miradores o sobrevuelo sujeto a disponibilidad y condiciones.",
+    "servicios": "Visita a miradores de observación",
+    "actividades": "Información sobre cultura Nazca",
+    "experiencias": "Opción de sobrevuelo sujeto a operador y clima",
+    "galeria": [
+      "Miradores de las líneas",
+      "Museo y legado arqueológico",
+      "Paisaje desértico de Nazca"
+    ]
+  },
+  {
+    "id": "DST-008",
+    "nombre": "Paracas y Huacachina",
+    "ubicacion": "Ica, Perú",
+    "categoria": "Aventura",
+    "precio": 390,
+    "disponibles": 12,
+    "imagen": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=90",
+    "lat": -13.834,
+    "lng": -76.25,
+    "frase": "Del océano Pacífico a las dunas del desierto",
+    "descripcion": "Combina la costa de Paracas con el oasis de Huacachina. Disfruta paisajes marinos, fauna y actividades de aventura en las dunas.",
+    "servicios": "Recorrido por la bahía de Paracas",
+    "actividades": "Visita al oasis de Huacachina",
+    "experiencias": "Actividades en dunas según operador",
+    "galeria": [
+      "Reserva Nacional de Paracas",
+      "Oasis de Huacachina",
+      "Atardecer en el desierto"
+    ]
+  },
+  {
+    "id": "DST-009",
+    "nombre": "Kuélap",
+    "ubicacion": "Amazonas, Perú",
+    "categoria": "Arqueológico",
+    "precio": 680,
+    "disponibles": 0,
+    "imagen": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=90",
+    "lat": -6.417,
+    "lng": -77.95,
+    "frase": "La fortaleza monumental de los Chachapoya",
+    "descripcion": "Conoce una impresionante ciudad fortificada construida por la cultura Chachapoya, rodeada de montañas y bosque nuboso. Consulta previamente las condiciones de acceso.",
+    "servicios": "Visita interpretativa del complejo",
+    "actividades": "Teleférico sujeto a operación",
+    "experiencias": "Recorrido por el paisaje de montaña",
+    "galeria": [
+      "Murallas y arquitectura Chachapoya",
+      "Bosque nuboso",
+      "Miradores del entorno"
+    ]
+  }
+]

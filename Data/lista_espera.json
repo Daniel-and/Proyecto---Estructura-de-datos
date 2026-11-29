@@ -1,0 +1,31 @@
+[
+    {
+        "cliente": "Ana",
+        "destino": "Iquitos",
+        "prioridad": 2,
+        "correo": null,
+        "telefono": null,
+        "fecha_viaje": null,
+        "viajeros": 1
+    },
+    {
+        "cliente": "Ana",
+        "destino": "Iquitos",
+        "prioridad": 2,
+        "correo": null,
+        "telefono": null,
+        "fecha_viaje": null,
+        "viajeros": 1
+    },
+    {
+        "cliente": "Ana",
+        "destino": "Iquitos",
+        "prioridad": 2,
+        "tipo_cliente": "frecuente",
+        "fecha_solicitud": "2026-11-24T14:00:01",
+        "correo": null,
+        "telefono": null,
+        "fecha_viaje": null,
+        "viajeros": 1
+    }
+]

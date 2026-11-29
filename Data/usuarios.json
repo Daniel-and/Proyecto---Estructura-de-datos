@@ -1,0 +1,10 @@
+[
+  {
+    "id": "USR-001",
+    "nombre": "Administrador",
+    "correo": "admin@qhapaqtravel.pe",
+    "password_hash": "",
+    "rol": "admin",
+    "activo": true
+  }
+]

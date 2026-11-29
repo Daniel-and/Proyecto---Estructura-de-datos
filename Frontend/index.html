@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d2b">
+    <meta name="description" content="Descubre destinos increíbles del Perú con Qhapaq Travel.">
+    <title>Qhapaq Travel | Explora el Perú</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        :root {
+            --verde: #176b45;
+            --verde-oscuro: #123d2b;
+            --verde-claro: #eaf5ed;
+            --texto: #20352a;
+            --fondo: #f8faf7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        .marca {
+            font-family: "Playfair Display", serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .97);
+            box-shadow: 0 2px 18px rgba(0, 0, 0, .06);
+        }
+
+        .marca {
+            color: var(--verde-oscuro);
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .marca span {
+            color: #d09b43;
+        }
+
+        .nav-link {
+            color: #34473c;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: var(--verde);
+        }
+
+        .btn-verde {
+            background: var(--verde);
+            border: 1px solid var(--verde);
+            border-radius: 999px;
+            color: white;
+            padding: 11px 22px;
+            font-weight: 700;
+        }
+
+        .btn-verde:hover {
+            background: var(--verde-oscuro);
+            color: white;
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(8, 36, 24, .85), rgba(8, 36, 24, .18)),
+                url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=2000&q=85") center 45% / cover;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 90px 0;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: rgba(255, 255, 255, .15);
+            border: 1px solid rgba(255, 255, 255, .35);
+            padding: 8px 15px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-size: .9rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.7rem, 6vw, 5rem);
+            line-height: 1.08;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 570px;
+        }
+
+        .seccion {
+            padding: 80px 0;
+        }
+
+        .titulo-seccion {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--verde-oscuro);
+        }
+
+        .subtitulo {
+            color: #6c7b70;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .tarjeta-destino {
+            height: 100%;
+            background: white;
+            border: 1px solid #e7ece6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(20, 50, 30, .05);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .tarjeta-destino:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(20, 50, 30, .12);
+        }
+
+        .destino-imagen {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            background: #dce8dc;
+        }
+
+        .destino-contenido {
+            padding: 22px;
+        }
+
+        .categoria {
+            display: inline-block;
+            padding: 6px 10px;
+            background: var(--verde-claro);
+            color: var(--verde);
+            border-radius: 50px;
+            font-size: .78rem;
+            font-weight: 700;
+        }
+
+        .precio {
+            font-size: 1.45rem;
+            color: var(--verde);
+            font-weight: 800;
+        }
+
+        .precio small {
+            color: #79867c;
+            font-size: .8rem;
+            font-weight: 500;
+        }
+
+        .estado {
+            font-size: .82rem;
+            font-weight: 700;
+        }
+
+        .estado-disponible {
+            color: #21834e;
+        }
+
+        .estado-agotado {
+            color: #c44747;
+        }
+
+        .beneficios {
+            background: #edf5ed;
+        }
+
+        .beneficio {
+            height: 100%;
+            padding: 27px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #e3ece2;
+        }
+
+        .beneficio-icono {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: var(--verde-claro);
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+        .banner {
+            padding: 60px 30px;
+            border-radius: 24px;
+            color: white;
+            background:
+                linear-gradient(100deg, rgba(13, 55, 36, .94), rgba(13, 55, 36, .68)),
+                url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=80") center / cover;
+        }
+
+        .formulario {
+            padding: 30px;
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #e7ece6;
+            box-shadow: 0 8px 25px rgba(20, 50, 30, .05);
+        }
+
+        .form-control,
+        .form-select {
+            padding: 12px;
+            border-radius: 10px;
+            border-color: #dce5dc;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 .2rem rgba(23, 107, 69, .12);
+        }
+
+        .footer {
+            padding: 45px 0 25px;
+            background: #102f22;
+            color: #dce9df;
+        }
+
+        .footer a {
+            color: #dce9df;
+        }
+
+        .footer a:hover {
+            color: #d6b16a;
+        }
+
+        .mensaje {
+            display: none;
+        }
+
+        body.modo-oscuro {
+            --fondo: #101a14;
+            --texto: #e5eee7;
+            --verde-claro: #233b2b;
+        }
+
+        body.modo-oscuro .navbar,
+        body.modo-oscuro .tarjeta-destino,
+        body.modo-oscuro .beneficio,
+        body.modo-oscuro .formulario {
+            background: #1a2920;
+            color: #e5eee7;
+            border-color: #34483a;
+        }
+
+        body.modo-oscuro .nav-link,
+        body.modo-oscuro .marca,
+        body.modo-oscuro .titulo-seccion,
+        body.modo-oscuro .destino-contenido h3 {
+            color: #e5eee7;
+        }
+
+        body.modo-oscuro .beneficios {
+            background: #17251b;
+        }
+
+        body.modo-oscuro .form-control,
+        body.modo-oscuro .form-select {
+            background: #24372a;
+            color: white;
+            border-color: #435847;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 510px;
+            }
+
+            .hero-content {
+                padding: 70px 0;
+            }
+
+            .seccion {
+                padding: 58px 0;
+            }
+
+            .destino-imagen {
+                height: 200px;
+            }
+        }
+    </style>
+
+
+    <style>
+      /* Navegación por páginas: cada apartado ocupa su propia vista. */
+      main > section { display:none; }
+      main > section.pagina-activa { display:block; animation:entradaVista .22s ease-out; }
+      @keyframes entradaVista { from {opacity:.35; transform:translateY(7px)} to {opacity:1; transform:none} }
+      .enlace-menu[hidden], .enlace-admin[hidden] {display:none!important}
+      #cuenta .formulario {min-height:100%}
+      #formContacto textarea {resize:vertical}
+      .mapa-destino {display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--verde);font-weight:700}
+      .mapa-destino:hover {color:var(--verde-oscuro);text-decoration:underline}
+      .actor-nota {border-left:3px solid #d09b43;padding-left:14px}
+      @media(max-width:600px){main > section.pagina-activa{min-height:60vh}}
+    </style>
+
+
+<style>
+/* Ajustes de interacción y formularios */
+.menu-lateral .enlace-menu {display:block;padding:13px 18px;border-radius:10px}
+.menu-lateral .enlace-menu:hover {background:#edf5ef;color:#176b49}
+.menu-lateral .menu-pie span {display:none}
+#fechaViaje:disabled {background-color:#f3f6f3;cursor:not-allowed}
+#fechaViaje option {padding:8px}
+#ayudaFechas {min-height:20px}
+#telefono {letter-spacing:.04em}
+.vista-cabecera {padding:30px 0 24px;margin-bottom:26px;border-bottom:1px solid #e2ebe3}
+.vista-cabecera .categoria {letter-spacing:.12em}
+.carrusel-editorial {border-radius:22px;overflow:hidden;background:#eaf2eb;min-height:190px}
+.carrusel-editorial img {width:100%;height:220px;object-fit:cover}
+.carrusel-editorial .contenido {padding:26px}
+.btn-reserva-bloqueado {opacity:.7}
+</style>
+<style>
+/* Acceso dividido: panel editorial lateral y formulario */
+.auth-layout{display:grid;grid-template-columns:minmax(280px,.88fr) minmax(360px,1.12fr);max-width:1060px;min-height:620px;margin:18px auto;background:#fff;border:1px solid #e1e9e1;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px rgba(18,61,43,.09)}
+.auth-aside{position:relative;display:flex;align-items:stretch;min-height:620px;background:linear-gradient(160deg,rgba(12,55,38,.96),rgba(25,105,72,.91)),linear-gradient(35deg,#123d2b,#287b58);color:#fff}
+.auth-aside:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 15%,rgba(218,174,94,.2),transparent 42%),linear-gradient(0deg,rgba(0,0,0,.13),transparent 65%);pointer-events:none}
+.auth-aside-inner{position:relative;z-index:1;display:flex;flex-direction:column;padding:54px 42px 34px;width:100%}
+.auth-kicker{font-size:.72rem;letter-spacing:.16em;font-weight:700;color:#e4c58b}
+.auth-line{width:48px;height:2px;background:#d5a85c;margin:36px 0 28px}
+.auth-aside h1{font-family:"Playfair Display",serif;font-size:clamp(2rem,3.2vw,3rem);line-height:1.12;color:#fff;margin:0 0 22px}
+.auth-aside p{color:rgba(255,255,255,.82);line-height:1.8;max-width:340px}
+.auth-aside-foot{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:50px;font-size:.65rem;letter-spacing:.12em;color:#e8d7b5}
+.auth-aside-number{white-space:nowrap}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:52px 56px;background:#fff}
+.auth-panel-inner{width:100%;max-width:430px}
+.auth-panel .titulo-seccion{font-size:2.15rem}
+.auth-panel .form-control{min-height:49px;border-radius:10px}
+.auth-switch{margin:28px 0 0;text-align:center;color:#68766d;font-size:.92rem}
+.auth-switch button{border:0;background:none;color:#176b49;font-weight:700;padding:0 3px;text-decoration:underline;text-underline-offset:3px}
+.auth-switch button:hover{color:#0e4c33}
+@media(max-width:767px){.auth-layout{grid-template-columns:1fr;min-height:0;margin:0 auto}.auth-aside{min-height:220px}.auth-aside-inner{padding:28px 26px}.auth-line{margin:17px 0}.auth-aside h1{font-size:1.8rem;max-width:480px}.auth-aside p{margin-bottom:0}.auth-aside-foot{padding-top:24px}.auth-panel{padding:34px 25px}.auth-panel-inner{max-width:none}}
+</style>
+<style>
+/* Acceso a pantalla completa: ocupa todo el espacio bajo la barra superior */
+#cuenta.pagina-activa{padding:0!important;min-height:calc(100vh - 84px);width:100%;background:#f4f7f3}
+#cuenta>.container{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+#cuenta .auth-layout{width:100%;max-width:none;min-height:calc(100vh - 84px);margin:0;border:0;border-radius:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:none}
+#cuenta .auth-aside{min-height:calc(100vh - 84px);justify-content:center}
+#cuenta .auth-aside-inner{max-width:680px;margin:0 auto;width:100%;padding:clamp(36px,6vw,90px)}
+#cuenta .auth-panel{min-height:calc(100vh - 84px);padding:clamp(32px,6vw,90px)}
+#cuenta .auth-panel-inner{max-width:470px}
+@media(max-width:767px){
+ #cuenta.pagina-activa{min-height:calc(100vh - 76px)}
+ #cuenta .auth-layout{grid-template-columns:1fr;min-height:calc(100vh - 76px)}
+ #cuenta .auth-aside{min-height:260px}
+ #cuenta .auth-panel{min-height:calc(100vh - 330px)}
+}
+</style>
+<style>
+/* Página de acceso independiente, sin portada promocional */
+#cuenta.pagina-activa{display:block!important;min-height:calc(100vh - 84px);padding:0!important;background:#f5f7f4}
+#cuenta .auth-page{width:100%;min-height:calc(100vh - 84px);padding:28px 24px 64px}
+#cuenta .auth-page-top{max-width:1120px;margin:0 auto 28px}
+#cuenta .auth-back{color:#176b49;text-decoration:none;font-weight:600;font-size:.92rem}
+#cuenta .auth-back:hover{text-decoration:underline}
+#cuenta .auth-card{width:min(100%,480px);margin:0 auto;background:#fff;border:1px solid #e2e9e1;border-radius:18px;padding:42px 44px;box-shadow:0 12px 38px rgba(24,62,43,.08)}
+#cuenta .auth-brand{text-align:center;font-family:"Playfair Display",serif;font-size:1.65rem;font-weight:700;color:#174e37;margin-bottom:32px}
+#cuenta .auth-brand span{color:#c99a4b}
+#cuenta .auth-heading{font-family:"Playfair Display",serif;font-size:2rem;font-weight:700;color:#174e37;margin:12px 0}
+#cuenta .auth-description{color:#718078;line-height:1.65;margin-bottom:24px}
+#cuenta .auth-card .form-control{min-height:49px;border-radius:9px}
+#cuenta .auth-card .btn-verde{border-radius:999px}
+#cuenta .auth-switch{margin:25px 0 0;text-align:center;color:#6b776f;font-size:.92rem}
+#cuenta .auth-switch button{border:0;background:none;color:#176b49;font-weight:700;padding:0 3px;text-decoration:underline;text-underline-offset:3px}
+#cuenta .auth-security{text-align:center;color:#9aa39d;font-size:.78rem;margin:25px 0 0}
+@media(max-width:576px){#cuenta .auth-page{padding:18px 14px 40px}#cuenta .auth-card{padding:32px 23px}#cuenta .auth-heading{font-size:1.75rem}}
+</style>
+<style>
+/* Enrutamiento visual estricto: solo una vista visible */
+main > section[id]:not(.pagina-activa){display:none!important}
+main > section[id].pagina-activa{display:block!important}
+/* Acceso como página independiente: sin hero ni navegación pública */
+body.auth-mode nav, body.auth-mode .navbar, body.auth-mode #menuLateral,
+body.auth-mode #fondoMenu, body.auth-mode .fondo-menu{display:none!important}
+body.auth-mode main{margin:0!important;padding:0!important}
+body.auth-mode #cuenta{display:block!important;min-height:100vh!important;padding:0!important;margin:0!important}
+body.auth-mode #cuenta .auth-page{min-height:100vh!important;padding:34px 22px 55px!important}
+body.auth-mode #cuenta .auth-page-top{max-width:480px!important;margin:0 auto 20px!important}
+body.auth-mode #cuenta .auth-card{margin:0 auto!important}
+</style>
+<style>
+/* Imagen lateral para la página de acceso independiente */
+body.auth-mode #cuenta .auth-layout{width:min(100%,1080px);min-height:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #e1e9e1;box-shadow:0 16px 48px rgba(24,62,43,.09)}
+body.auth-mode #cuenta .auth-image-panel{position:relative;min-height:640px;background:linear-gradient(0deg,rgba(8,42,29,.78),rgba(8,42,29,.06) 72%),url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1400&q=85") center/cover no-repeat}
+body.auth-mode #cuenta .auth-image-caption{position:absolute;left:42px;right:36px;bottom:42px;color:#fff}
+body.auth-mode #cuenta .auth-image-caption span{font-size:.68rem;letter-spacing:.16em;font-weight:700;color:#e8d4a8}
+body.auth-mode #cuenta .auth-image-caption h2{font-family:"Playfair Display",serif;font-size:2.35rem;line-height:1.15;color:#fff;margin:12px 0 0}
+body.auth-mode #cuenta .auth-card{width:100%;max-width:none;min-height:640px;margin:0!important;border:0;border-radius:0;box-shadow:none;padding:48px clamp(30px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:760px){
+ body.auth-mode #cuenta .auth-layout{grid-template-columns:1fr;min-height:0}
+ body.auth-mode #cuenta .auth-image-panel{min-height:210px}
+ body.auth-mode #cuenta .auth-image-caption{left:24px;bottom:22px}
+ body.auth-mode #cuenta .auth-image-caption h2{font-size:1.75rem}
+ body.auth-mode #cuenta .auth-card{min-height:0;padding:34px 24px}
+}
+</style>
+<style>
+/* Acceso a pantalla completa: imagen y formulario ocupan toda la ventana */
+body.auth-mode #cuenta.pagina-activa{
+  display:block!important;position:relative;width:100%;min-height:100vh!important;
+  margin:0!important;padding:0!important;background:#f5f7f4;
+}
+body.auth-mode #cuenta .auth-page{
+  width:100%;height:100vh;min-height:680px;padding:0!important;margin:0;
+  display:flex;flex-direction:column;
+}
+body.auth-mode #cuenta .auth-page-top{
+  position:absolute;z-index:5;top:26px;right:5.5%;margin:0!important;
+  max-width:none!important;
+}
+body.auth-mode #cuenta .auth-back{
+  display:inline-flex;align-items:center;padding:10px 16px;border-radius:30px;
+  color:#176b49;background:rgba(255,255,255,.9);border:1px solid #e2e9e1;
+  text-decoration:none;box-shadow:0 4px 16px rgba(20,55,38,.06);
+}
+body.auth-mode #cuenta .auth-layout{
+  width:100%!important;max-width:none!important;height:100vh;min-height:680px;
+  margin:0!important;display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:0;border-radius:0;overflow:hidden;background:#fff;box-shadow:none;
+}
+body.auth-mode #cuenta .auth-image-panel{
+  min-height:100%;height:100%;position:relative;
+  background:linear-gradient(0deg,rgba(8,42,29,.72),rgba(8,42,29,.04) 70%),
+  url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1800&q=90") center/cover no-repeat;
+}
+body.auth-mode #cuenta .auth-image-caption{
+  left:clamp(34px,6vw,100px);right:clamp(28px,5vw,70px);
+  bottom:clamp(40px,7vh,90px);
+}
+body.auth-mode #cuenta .auth-image-caption h2{
+  font-size:clamp(2.4rem,4vw,4.4rem);max-width:600px;
+}
+body.auth-mode #cuenta .auth-card{
+  width:100%!important;max-width:none!important;min-height:100%;height:100%;
+  margin:0!important;padding:clamp(48px,8vh,100px) clamp(38px,8vw,130px);
+  border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;
+  justify-content:center;
+}
+body.auth-mode #cuenta .auth-card-inner{width:100%;max-width:540px;margin:0 auto}
+body.auth-mode #cuenta .auth-brand{font-size:2rem;margin-bottom:48px}
+body.auth-mode #cuenta .auth-heading{font-size:clamp(2.2rem,3vw,3rem)}
+body.auth-mode #cuenta .auth-description{font-size:1.05rem;margin-bottom:32px}
+body.auth-mode #cuenta .auth-card .form-control{min-height:56px;font-size:1rem}
+body.auth-mode #cuenta .auth-card .btn-verde{min-height:56px;font-size:1rem}
+body.auth-mode #cuenta .auth-switch{font-size:1rem;margin-top:32px}
+@media(max-width:800px){
+ body.auth-mode #cuenta .auth-page{height:auto;min-height:100vh}
+ body.auth-mode #cuenta .auth-layout{height:auto;min-height:100vh;grid-template-columns:1fr}
+ body.auth-mode #cuenta .auth-image-panel{height:30vh;min-height:230px}
+ body.auth-mode #cuenta .auth-image-caption{left:26px;bottom:24px}
+ body.auth-mode #cuenta .auth-image-caption h2{font-size:2rem}
+ body.auth-mode #cuenta .auth-card{height:auto;min-height:70vh;padding:42px 28px}
+ body.auth-mode #cuenta .auth-page-top{top:14px;right:16px}
+ body.auth-mode #cuenta .auth-back{font-size:.8rem;padding:8px 12px}
+ body.auth-mode #cuenta .auth-brand{margin-bottom:28px}
+}
+@media(max-height:700px) and (min-width:801px){
+ body.auth-mode #cuenta .auth-card{padding-top:30px;padding-bottom:30px}
+ body.auth-mode #cuenta .auth-brand{margin-bottom:24px}
+ body.auth-mode #cuenta .auth-switch{margin-top:18px}
+}
+</style>
+<style>
+/* Panel administrativo organizado por módulos */
+#gestion .admin-container{max-width:1180px}
+#gestion .admin-heading{padding:12px 0 24px;border-bottom:1px solid #e5ece5;margin-bottom:22px}
+#gestion .admin-heading h2{color:#174e37;font-family:"Playfair Display",serif}
+#gestion .admin-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:#edf3ed;border:1px solid #e1e9e1;border-radius:14px;margin-bottom:26px}
+#gestion .admin-tab{border:0;background:transparent;color:#53665a;font-weight:650;padding:12px 20px;border-radius:10px;transition:all .18s ease}
+#gestion .admin-tab:hover{background:#fff;color:#176b49}
+#gestion .admin-tab.active{background:#176b49;color:#fff;box-shadow:0 4px 12px rgba(23,107,73,.16)}
+#gestion .admin-panel{display:none;animation:adminFade .2s ease}
+#gestion .admin-panel.active{display:block}
+#gestion .admin-section-title{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:4px 0 20px}
+#gestion .admin-section-title h3{font-family:"Playfair Display",serif;color:#174e37;font-size:1.55rem;margin:0}
+#gestion .admin-section-title p{color:#78857d;margin:5px 0 0}
+#gestion .admin-panel .formulario{border:1px solid #e1e9e1;border-radius:16px;padding:24px;background:#fff;box-shadow:0 8px 24px rgba(20,55,38,.045)}
+#gestion .admin-panel .formulario h3{color:#174e37}
+#gestion .admin-panel .form-control,#gestion .admin-panel .form-select{min-height:44px;border-radius:9px}
+@keyframes adminFade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:600px){#gestion .admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#gestion .admin-tab{padding:11px 8px}#gestion .admin-section-title{align-items:flex-start;flex-direction:column}}
+</style>
+<style>
+/* Espacio privado del administrador: interfaz separada del sitio público */
+body.admin-mode{background:#f4f7f3}
+body.admin-mode nav.navbar,body.admin-mode #menuLateral,body.admin-mode #fondoMenu,
+body.admin-mode .fondo-menu,body.admin-mode footer.footer{display:none!important}
+body.admin-mode main{margin:0!important;padding:0!important;min-height:100vh}
+body.admin-mode main>section[id]:not(#gestion){display:none!important}
+body.admin-mode #gestion{display:block!important;min-height:100vh!important;padding:0 0 54px!important;margin:0!important}
+body.admin-mode #gestion .admin-topbar{min-height:76px;background:#fff;border-bottom:1px solid #e2eae2;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(20px,5vw,76px);gap:20px}
+body.admin-mode #gestion .admin-brand{font-family:"Playfair Display",serif;font-size:1.45rem;font-weight:700;color:#174e37}
+body.admin-mode #gestion .admin-brand span{color:#c99a4b}
+body.admin-mode #gestion .admin-brand small{display:block;font:700 .62rem "DM Sans",sans-serif;letter-spacing:.15em;color:#789084;margin-top:2px}
+body.admin-mode #gestion .admin-session{display:flex;align-items:center;gap:18px;color:#52665a;font-size:.9rem;font-weight:600}
+body.admin-mode #gestion .admin-logout{border:1px solid #176b49;color:#176b49;background:#fff;padding:10px 19px;border-radius:30px;font-weight:700;transition:.2s}
+body.admin-mode #gestion .admin-logout:hover{background:#176b49;color:#fff}
+body.admin-mode #gestion .admin-container{padding-top:36px}
+body.admin-mode #gestion .admin-heading{padding-top:0}
+@media(max-width:600px){
+ body.admin-mode #gestion .admin-topbar{align-items:flex-start;flex-direction:column;padding:16px 20px}
+ body.admin-mode #gestion .admin-session{width:100%;justify-content:space-between}
+ body.admin-mode #gestion .admin-container{padding-top:24px}
+}
+</style>
+<style>
+/* Menú desplegable del administrador, coherente con el menú público */
+body.admin-mode #gestion .admin-topbar-left{display:flex;align-items:center;gap:18px}
+body.admin-mode #gestion .admin-menu-trigger{width:46px;height:46px;border:1px solid #dfe9df;border-radius:13px;background:#f2f7f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+body.admin-mode #gestion .admin-menu-trigger span{width:21px;height:2px;border-radius:2px;background:#176b49}
+body.admin-mode #gestion .admin-menu-trigger:hover{background:#e7f1e8}
+body.admin-mode #gestion .admin-session{margin-left:auto}
+body.admin-mode #gestion .admin-menu-backdrop{position:fixed;inset:0;background:rgba(8,25,17,.52);z-index:1100;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+body.admin-mode #gestion .admin-menu-backdrop.visible{opacity:1;visibility:visible}
+body.admin-mode #gestion .admin-drawer{position:fixed;z-index:1101;inset:0 auto 0 0;width:min(340px,88vw);background:#123f2e;color:#fff;padding:26px 20px 22px;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .28s ease;box-shadow:12px 0 35px rgba(0,0,0,.18)}
+body.admin-mode #gestion .admin-drawer.abierto{transform:translateX(0)}
+body.admin-mode #gestion .admin-drawer-head{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.16)}
+body.admin-mode #gestion .admin-drawer-kicker{font-size:.65rem;letter-spacing:.15em;font-weight:700;color:#b9d0c2}
+body.admin-mode #gestion .admin-drawer-head h2{font-family:"Playfair Display",serif;color:#fff;font-size:1.65rem;margin:8px 0 0}
+body.admin-mode #gestion .admin-drawer-head h2 span{color:#d0a35c}
+body.admin-mode #gestion .admin-drawer-head button{width:36px;height:36px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.4rem;line-height:1}
+body.admin-mode #gestion .admin-drawer-label{font-size:.68rem;letter-spacing:.13em;font-weight:700;color:#b9d0c2;margin:26px 0 12px}
+body.admin-mode #gestion .admin-drawer-link{width:100%;text-align:left;padding:13px 15px;border:0;border-radius:9px;background:transparent;color:#edf5ef;font-weight:600;margin:2px 0;transition:background .18s,color .18s}
+body.admin-mode #gestion .admin-drawer-link:hover,body.admin-mode #gestion .admin-drawer-link.active{background:rgba(255,255,255,.13);color:#fff}
+body.admin-mode #gestion .admin-drawer-footer{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:14px;color:#dce9e0;font-size:.88rem}
+body.admin-mode #gestion .admin-drawer-logout{width:100%;padding:12px 15px;border:1px solid rgba(255,255,255,.55);border-radius:30px;background:transparent;color:#fff;font-weight:700}
+body.admin-mode #gestion .admin-drawer-logout:hover{background:#fff;color:#123f2e}
+</style><style>
+/* Entorno privado de ventas: misma identidad visual, permisos de agente */
+body.agent-mode{background:#f4f7f3}
+body.agent-mode nav.navbar,body.agent-mode #menuLateral,body.agent-mode #fondoMenu,
+body.agent-mode .fondo-menu,body.agent-mode footer.footer{display:none!important}
+body.agent-mode main{margin:0!important;padding:0!important;min-height:100vh}
+body.agent-mode main>section[id]:not(#gestion){display:none!important}
+body.agent-mode #gestion{display:block!important;min-height:100vh!important;padding:0 0 54px!important;margin:0!important}
+body.agent-mode #gestion .admin-topbar{min-height:76px;background:#fff;border-bottom:1px solid #e2eae2;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(20px,5vw,76px);gap:20px}
+body.agent-mode #gestion .admin-topbar-left{display:flex;align-items:center;gap:18px}
+body.agent-mode #gestion .admin-brand{font-family:"Playfair Display",serif;font-size:1.45rem;font-weight:700;color:#174e37}
+body.agent-mode #gestion .admin-brand span{color:#c99a4b}
+body.agent-mode #gestion .admin-brand small{display:block;font:700 .62rem "DM Sans",sans-serif;letter-spacing:.15em;color:#789084;margin-top:2px}
+body.agent-mode #gestion .admin-menu-trigger{width:46px;height:46px;border:1px solid #dfe9df;border-radius:13px;background:#f2f7f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+body.agent-mode #gestion .admin-menu-trigger span{width:21px;height:2px;border-radius:2px;background:#176b49}
+body.agent-mode #gestion .admin-session{margin-left:auto;color:#52665a;font-size:.9rem;font-weight:600}
+body.agent-mode #gestion .admin-container{padding-top:36px}
+body.agent-mode #gestion .admin-menu-backdrop{position:fixed;inset:0;background:rgba(8,25,17,.52);z-index:1100;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+body.agent-mode #gestion .admin-menu-backdrop.visible{opacity:1;visibility:visible}
+body.agent-mode #gestion .admin-drawer{position:fixed;z-index:1101;inset:0 auto 0 0;width:min(340px,88vw);background:#123f2e;color:#fff;padding:26px 20px 22px;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .28s ease;box-shadow:12px 0 35px rgba(0,0,0,.18)}
+body.agent-mode #gestion .admin-drawer.abierto{transform:translateX(0)}
+body.agent-mode #gestion .admin-drawer-head{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.16)}
+body.agent-mode #gestion .admin-drawer-kicker{font-size:.65rem;letter-spacing:.15em;font-weight:700;color:#b9d0c2}
+body.agent-mode #gestion .admin-drawer-head h2{font-family:"Playfair Display",serif;color:#fff;font-size:1.65rem;margin:8px 0 0}
+body.agent-mode #gestion .admin-drawer-head h2 span{color:#d0a35c}
+body.agent-mode #gestion .admin-drawer-head button{width:36px;height:36px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.4rem;line-height:1}
+body.agent-mode #gestion .admin-drawer-label{font-size:.68rem;letter-spacing:.13em;font-weight:700;color:#b9d0c2;margin:26px 0 12px}
+body.agent-mode #gestion .admin-drawer-link{width:100%;text-align:left;padding:13px 15px;border:0;border-radius:9px;background:transparent;color:#edf5ef;font-weight:600;margin:2px 0}
+body.agent-mode #gestion .admin-drawer-link:hover,body.agent-mode #gestion .admin-drawer-link.active{background:rgba(255,255,255,.13);color:#fff}
+body.agent-mode #gestion .admin-drawer-footer{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:14px;color:#dce9e0;font-size:.88rem}
+body.agent-mode #gestion .admin-drawer-logout{width:100%;padding:12px 15px;border:1px solid rgba(255,255,255,.55);border-radius:30px;background:transparent;color:#fff;font-weight:700}
+body.agent-mode #gestion .admin-drawer-logout:hover{background:#fff;color:#123f2e}
+/* El agente solo ve clientes, reservas y lista de espera */
+body.agent-mode #gestion [data-admin-tab]:not([data-admin-tab="clientes"]):not([data-admin-tab="reservas"]):not([data-admin-tab="espera"]){display:none!important}
+body.agent-mode #gestion [data-admin-panel]:not([data-admin-panel="clientes"]):not([data-admin-panel="reservas"]):not([data-admin-panel="espera"]){display:none!important}
+body.agent-mode #gestion .admin-heading .categoria{font-size:.68rem}
+body.agent-mode #gestion .admin-heading h2{font-family:"Playfair Display",serif;color:#174e37}
+body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
+@media(max-width:600px){body.agent-mode #gestion .admin-topbar{padding:16px 20px}body.agent-mode #gestion .admin-container{padding-top:24px}}
+</style></head>
+
+<body>
+    <!-- Navegación -->
+
+    <nav class="navbar navbar-expand-lg sticky-top navbar-qhapaq">
+        <div class="container py-2">
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn-menu-lateral" type="button" id="abrirMenu" aria-label="Abrir menú de navegación"
+                    aria-controls="menuLateral" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <a class="navbar-brand marca mb-0" href="#inicio">
+                    Qhapaq<span>.</span>Travel
+                </a>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn-tema" type="button" id="botonTema" aria-label="Cambiar tema" title="Cambiar tema">
+                    ☾
+                </button>
+                <a class="btn btn-verde d-none d-sm-inline-block" href="#cuenta" id="btnAcceso">Iniciar sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fondo oscuro al abrir el menú -->
+    <div class="fondo-menu" id="fondoMenu"></div>
+
+    <!-- Menú lateral -->
+    <aside class="menu-lateral" id="menuLateral" aria-label="Menú principal" aria-hidden="true">
+
+        <div class="menu-cabecera">
+            <div>
+                <span class="menu-etiqueta">MENÚ PRINCIPAL</span>
+                <h2>Qhapaq<span>.</span>Travel</h2>
+            </div>
+
+            <button type="button" class="btn-cerrar-menu" id="cerrarMenu" aria-label="Cerrar menú">
+                &times;
+            </button>
+        </div>
+
+        <p class="menu-titulo">NAVEGACIÓN</p>
+
+        <a href="#inicio" class="enlace-menu">
+            Inicio
+        </a>
+
+        <a href="#destinos" class="enlace-menu">
+            Explorar destinos
+        </a>
+
+        <a href="#nosotros" class="enlace-menu">
+            Sobre nosotros
+        </a>
+
+        <a href="#beneficios" class="enlace-menu">
+            Beneficios
+        </a>
+
+        <a href="#promociones" class="enlace-menu">
+            Promociones
+        </a>
+
+        <a href="#reservar" class="enlace-menu">
+            Reservar viaje
+        </a>
+
+        <a href="#mis-reservas" class="enlace-menu">Mis reservas</a>
+        <a href="#gestion" class="enlace-menu enlace-admin" hidden>Administración</a>
+        <a href="#actores" class="enlace-menu">Tipos de usuario</a>
+        <a href="#contacto" class="enlace-menu">
+            Contacto
+        </a>
+
+        <div class="menu-pie">
+            <p>Descubre el Perú a tu manera.</p>
+        </div>
+    </aside>
+
+
+    <main>
+        <!-- Portada -->
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="etiqueta">🌿 Vive el Perú de una forma diferente</span>
+                    <h1>Tu próxima aventura comienza aquí.</h1>
+                    <p class="my-4">
+                        Descubre paisajes extraordinarios, culturas increíbles
+                        y experiencias que recordarás toda la vida.
+                        Nosotros te ayudamos a planificar el viaje.
+                    </p>
+                    <a href="#destinos" class="btn btn-verde me-2">Descubrir destinos ↗</a>
+                    <a href="#nosotros" class="btn btn-outline-light rounded-pill px-4 py-2">Conócenos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinos dinámicos -->
+        <section class="seccion" id="destinos">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                    <div>
+                        <span class="categoria mb-3">NUESTROS DESTINOS</span>
+                        <h2 class="titulo-seccion mt-3">Encuentra tu próximo viaje</h2>
+                        <p class="subtitulo mb-0">
+                            Desde maravillas arqueológicas hasta aventuras en plena naturaleza.
+                        </p>
+                    </div>
+                    <button class="btn btn-outline-success rounded-pill px-4" type="button" id="recargarDestinos">↻
+                        Actualizar</button>
+                </div>
+
+                <div class="row g-4 mb-4" id="estadisticas">
+                    <div class="col-6 col-lg-4">
+                        <div class="beneficio">
+                            <div class="text-secondary small">Destinos registrados</div>
+                            <div class="fs-2 fw-bold" id="totalDestinos">—</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="beneficio">
+                            <div class="text-secondary small">Destinos con cupos</div>
+                            <div class="fs-2 fw-bold" id="destinosDisponibles">—</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="beneficio">
+                            <div class="text-secondary small">Reservas registradas</div>
+                            <div class="fs-2 fw-bold" id="totalReservas">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-filtros mb-4">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-lg-4 col-md-6">
+                            <label class="form-label fw-semibold" for="buscarDestino">Buscar destino</label>
+                            <input class="form-control" type="search" id="buscarDestino"
+                                placeholder="Nombre, ubicación o categoría..." aria-label="Buscar destino">
+                        </div>
+                        <div class="col-lg-2 col-md-6">
+                            <label class="form-label fw-semibold" for="filtroCategoria">Categoría</label>
+                            <select class="form-select" id="filtroCategoria" aria-label="Filtrar por categoría">
+                                <option value="">Todas</option>
+                                <option value="Arqueológico">Arqueológico</option>
+                                <option value="Naturaleza">Naturaleza</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="Cultural">Cultural</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-6">
+                            <label class="form-label fw-semibold" for="filtroDisponibilidad">Disponibilidad</label>
+                            <select class="form-select" id="filtroDisponibilidad">
+                                <option value="">Todos</option>
+                                <option value="disponible">Con cupos</option>
+                                <option value="agotado">Agotados</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-6">
+                            <label class="form-label fw-semibold" for="ordenPrecio">Ordenar por</label>
+                            <select class="form-select" id="ordenPrecio">
+                                <option value="relevancia">Relevancia</option>
+                                <option value="menor">Menor precio</option>
+                                <option value="mayor">Mayor precio</option>
+                                <option value="nombre">Nombre A-Z</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-12">
+                            <button class="btn btn-filtro-limpiar w-100" type="button" id="limpiarFiltros">Limpiar filtros</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="small text-secondary mb-3" id="contadorDestinos" aria-live="polite"></p>
+
+                <div id="mensajeDestinos" class="alert alert-info" role="status">
+                    Cargando destinos...
+                </div>
+                <div class="row g-4" id="listaDestinos"></div>
+            </div>
+        </section>
+
+        <!-- Nosotros -->
+        <section class="seccion beneficios" id="nosotros">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <span class="categoria">SOBRE QHAPAQ TRAVEL</span>
+                        <h2 class="titulo-seccion mt-3">Viajar es descubrir nuevas formas de ver el mundo.</h2>
+                        <p class="subtitulo mt-3">
+                            Queremos ayudarte a conocer los rincones más especiales del Perú,
+                            con información clara sobre los destinos, sus precios y la
+                            disponibilidad de cada experiencia.
+                        </p>
+                        <a href="#reservar" class="btn btn-verde mt-3">Planificar mi viaje</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img class="img-fluid rounded-4 shadow"
+                            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
+                            alt="Paisaje montañoso del Perú" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beneficios -->
+        <section class="seccion" id="beneficios">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="titulo-seccion">Viaja con tranquilidad</h2>
+                    <p class="subtitulo mx-auto">
+                        Todo lo que necesitas para empezar a organizar tu siguiente aventura.
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="beneficio">
+                            <div class="beneficio-icono">🧭</div>
+                            <h3 class="h5 fw-bold">Destinos seleccionados</h3>
+                            <p class="text-secondary mb-0">Encuentra experiencias de aventura, naturaleza y cultura.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="beneficio">
+                            <div class="beneficio-icono">🎟️</div>
+                            <h3 class="h5 fw-bold">Reservas sencillas</h3>
+                            <p class="text-secondary mb-0">Envía tu solicitud y recibe una respuesta del sistema.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="beneficio">
+                            <div class="beneficio-icono">🌱</div>
+                            <h3 class="h5 fw-bold">Aventuras memorables</h3>
+                            <p class="text-secondary mb-0">Prepara tu próxima experiencia y descubre nuevos lugares.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner -->
+        <section class="container mb-5" id="promociones">
+            <div class="banner">
+                <span class="etiqueta">TU SIGUIENTE HISTORIA</span>
+                <h2 class="display-5 fw-bold mt-2">El Perú te espera.</h2>
+                <p class="mt-3 mb-4">Elige un destino, prepara tu mochila y comienza a explorar.</p>
+                <a href="#destinos" class="btn btn-light rounded-pill px-4 py-3 fw-bold">Ver destinos</a>
+            </div>
+        </section>
+
+        <!-- Formulario de reserva -->
+        <section class="seccion beneficios" id="reservar">
+            <div class="container">
+                <div class="row justify-content-center align-items-center g-5">
+                    <div class="col-lg-5">
+                        <span class="categoria">EMPIEZA TU AVENTURA</span>
+                        <h2 class="titulo-seccion mt-3">Reserva tu próximo destino</h2>
+                        <p class="subtitulo mt-3">
+                            Reserva tus viajes con tu cuenta. Inicia sesión para consultar las fechas habilitadas,
+                            elegir un paquete y registrar tu solicitud.
+                        </p>
+                        <div class="actor-nota small text-secondary mt-3">Las reservas quedan asociadas al cliente autenticado y al usuario que las registra.</div>
+                        <p class="text-secondary small">
+                            Las solicitudes se procesan mediante nuestro sistema de reservas.
+                        </p>
+                    </div>
+                    <div class="col-lg-7">
+                        <form class="formulario" id="formularioReserva">
+                            <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                                <div>
+                                    <span class="categoria">FORMULARIO DE VIAJE</span>
+                                    <h3 class="h4 fw-bold mt-2 mb-0">Datos de tu reserva</h3>
+                                </div>
+                                <span class="reserva-paso">01 / 01</span>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="cliente">Nombre completo *</label>
+                                    <input class="form-control" type="text" id="cliente" name="cliente" maxlength="100"
+                                        placeholder="Ej. José Portillo" autocomplete="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="correo">Correo electrónico *</label>
+                                    <input class="form-control" type="email" id="correo" name="correo" maxlength="120"
+                                        placeholder="nombre@correo.com" autocomplete="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="telefono">Teléfono *</label>
+                                    <input class="form-control" type="tel" id="telefono" name="telefono" maxlength="9" minlength="9"
+                                        pattern="[0-9]{9}" inputmode="numeric"
+                                        placeholder="Ej. 987654321" autocomplete="tel" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="destinoReserva">Destino *</label>
+                                    <select class="form-select" id="destinoReserva" name="id_destino" required>
+                                        <option value="">Primero selecciona un destino</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="fechaViaje">Fecha de viaje *</label>
+                                    <select class="form-select" id="fechaViaje" name="fecha_viaje" required disabled>
+                                        <option value="">Primero selecciona un destino</option>
+                                    </select>
+                                    <div class="form-text" id="ayudaFechas">Las fechas se mostrarán según los paquetes y cupos disponibles.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="viajeros">Cantidad de viajeros *</label>
+                                    <input class="form-control" type="number" id="viajeros" name="viajeros"
+                                        min="1" max="20" value="1" required>
+                                </div>
+                            </div>
+
+                            <div class="resumen-reserva mt-4" id="resumenReserva">
+                                <div class="d-flex justify-content-between gap-3">
+                                    <span class="text-secondary">Precio estimado por persona</span>
+                                    <strong id="precioPersona">Selecciona un destino</strong>
+                                </div>
+                                <div class="d-flex justify-content-between gap-3 mt-2">
+                                    <span class="text-secondary">Total estimado</span>
+                                    <strong class="total-estimado" id="precioTotal">—</strong>
+                                </div>
+                                <small class="text-secondary d-block mt-2">El monto es referencial y puede variar según la confirmación de la reserva.</small>
+                            </div>
+
+                            <div class="form-check mt-4 mb-3">
+                                <input class="form-check-input" type="checkbox" id="esVip">
+                                <label class="form-check-label fw-semibold" for="esVip">Solicitar prioridad VIP en la lista de espera</label>
+                                <div class="form-text">La prioridad VIP solo se aplica si el destino está agotado.</div>
+                            </div>
+
+                            <button class="btn btn-verde w-100 py-3" type="submit" id="botonReservar">
+                                Confirmar solicitud
+                            </button>
+
+                            <div class="alert mt-3 mensaje" id="mensajeReserva" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mis reservas: historial local de demostración -->
+        <section class="seccion" id="mis-reservas">
+            <div class="container">
+                <span class="categoria">TU EXPERIENCIA</span>
+                <h2 class="titulo-seccion mt-3">Mis reservas</h2>
+                <p class="subtitulo">Consulta las solicitudes y pagos registrados en este navegador.</p>
+                <div id="historialReservas" class="row g-3"><div class="col-12"><div class="beneficio text-secondary">Todavía no tienes reservas guardadas en esta sesión.</div></div></div>
+            </div>
+        </section>
+
+        <!-- Cuenta demo -->
+        <section class="seccion" id="gestion" style="display:none;">
+            <div class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button type="button" class="admin-menu-trigger" id="abrirMenuAdmin" aria-label="Abrir menú de administración" aria-expanded="false">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="admin-brand">Qhapaq<span>.</span>Travel <small>ADMINISTRACIÓN</small></div>
+                    <button type="button" class="btn btn-outline-success rounded-pill px-3" id="volverMenuPrincipal">← Menú principal</button>
+                </div>
+                <div class="admin-session">
+                    <span id="adminNombreSesion">Administrador</span>
+                </div>
+            </div>
+            <div class="admin-menu-backdrop" id="fondoMenuAdmin"></div>
+            <aside class="admin-drawer" id="menuAdmin" aria-label="Menú de administración" aria-hidden="true">
+                <div class="admin-drawer-head">
+                    <div><span class="admin-drawer-kicker">PANEL PRIVADO</span><h2>Qhapaq<span>.</span>Travel</h2></div>
+                    <button type="button" id="cerrarMenuAdmin" aria-label="Cerrar menú">×</button>
+                </div>
+                <p class="admin-drawer-label">ADMINISTRACIÓN</p>
+                <button type="button" class="admin-drawer-link active" data-admin-tab="resumen">Resumen</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="destinos">Destinos</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="servicios">Servicios</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="paquetes">Paquetes</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="clientes">Clientes</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="reservas">Reservas</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="espera">Lista de espera</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="reportes">Reportes</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="usuarios">Usuarios</button>
+                <button type="button" class="admin-drawer-link" data-admin-tab="operaciones">Operaciones</button>
+                <div class="admin-drawer-footer">
+                    <span id="adminNombreMenu">Administrador</span>
+                    <button type="button" id="cerrarSesionAdmin" class="admin-drawer-logout">Cerrar sesión</button>
+                </div>
+            </aside>
+            <div class="container admin-container">
+                <div class="admin-heading">
+                    <span class="categoria">PANEL INTERNO</span>
+                    <h2 class="display-6 fw-bold mt-2">Administración</h2>
+                    <p class="text-secondary">Organiza y supervisa los recursos y operaciones de Qhapaq Travel.</p>
+                </div>
+                <div class="admin-panel active" data-admin-panel="resumen">
+                    <div class="admin-section-title"><div><h3>Resumen general</h3><p>Estado actual de la plataforma.</p></div><button class="btn btn-outline-success" type="button" id="actualizarAdmin">Actualizar información</button></div>
+                    <div class="row g-3 mb-4" id="adminIndicadores"></div>
+                    <div class="formulario"><h3 class="h5 fw-bold">Actividad del sistema</h3><p class="text-secondary mb-0">Utiliza las secciones del menú para administrar destinos, servicios y paquetes turísticos.</p></div>
+                </div>
+                <div class="admin-panel" data-admin-panel="destinos">
+                    <div class="admin-section-title"><div><h3>Destinos turísticos</h3><p>Registra los lugares que ofrecerá la agencia.</p></div></div>
+                    <div class="col-lg-4"><form class="formulario h-100" id="formDestinoAdmin"><h3 class="h5 fw-bold">Nuevo destino</h3><input class="form-control mb-2" name="nombre" placeholder="Nombre del destino" required><input class="form-control mb-2" name="ubicacion" placeholder="Ubicación" required><input class="form-control mb-2" name="categoria" placeholder="Categoría" required><textarea class="form-control mb-2" name="descripcion" placeholder="Descripción" required></textarea><div class="row"><div class="col"><input class="form-control mb-2" name="precio" type="number" min="0" step="0.01" placeholder="Precio base" required></div><div class="col"><input class="form-control mb-2" name="disponibles" type="number" min="0" placeholder="Cupos" required></div></div><button class="btn btn-verde w-100">Guardar destino</button></form></div>
+                </div>
+                <div class="admin-panel" data-admin-panel="servicios">
+                    <div class="admin-section-title"><div><h3>Servicios</h3><p>Gestiona vuelos, hoteles, traslados y tours asociados a destinos.</p></div></div>
+                    <div class="col-lg-4"><form class="formulario h-100" id="formServicioAdmin"><h3 class="h5 fw-bold">Nuevo servicio</h3><input class="form-control mb-2" name="nombre" placeholder="Nombre del servicio" required><select class="form-select mb-2" name="tipo"><option value="vuelo">Vuelo</option><option value="hotel">Hotel</option><option value="traslado">Traslado</option><option value="tour">Tour</option><option value="otro">Otro</option></select><select class="form-select mb-2" name="id_destino" id="adminDestinoServicio" required></select><div class="row"><div class="col"><input class="form-control mb-2" name="precio" type="number" min="0" step="0.01" placeholder="Precio" required></div><div class="col"><input class="form-control mb-2" name="capacidad" type="number" min="0" placeholder="Capacidad" required></div></div><button class="btn btn-verde w-100">Guardar servicio</button></form></div>
+                </div>
+                <div class="admin-panel" data-admin-panel="paquetes">
+                    <div class="admin-section-title"><div><h3>Paquetes turísticos</h3><p>Combina servicios y define periodos y capacidad.</p></div></div>
+                    <div class="col-lg-4"><form class="formulario h-100" id="formPaqueteAdmin"><h3 class="h5 fw-bold">Nuevo paquete</h3><input class="form-control mb-2" name="nombre" placeholder="Nombre del paquete" required><select class="form-select mb-2" name="id_destino" id="adminDestinoPaquete" required></select><select class="form-select mb-2" name="servicios" id="adminServiciosPaquete" multiple required aria-label="Servicios del paquete" style="min-height:100px"></select><div class="row"><div class="col"><label class="small">Desde</label><input class="form-control mb-2" name="fecha_inicio" type="date" required></div><div class="col"><label class="small">Hasta</label><input class="form-control mb-2" name="fecha_fin" type="date" required></div></div><input class="form-control mb-2" name="capacidad" type="number" min="0" placeholder="Capacidad"><button class="btn btn-verde w-100">Crear paquete</button></form></div>
+                </div>
+                <div class="admin-panel" data-admin-panel="clientes">
+                    <div class="admin-section-title"><div><h3>Clientes</h3><p>Registro, búsqueda y actualización de clientes.</p></div><button class="btn btn-outline-success" type="button" id="recargarClientes">Actualizar</button></div>
+                    <form class="formulario mb-4" id="formClienteAdmin"><div class="row g-2"><div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre completo" required></div><div class="col-md-2"><input class="form-control" name="documento" placeholder="Documento" required></div><div class="col-md-2"><input class="form-control" name="telefono" placeholder="Celular peruano" pattern="9[0-9]{8}" maxlength="9" required></div><div class="col-md-3"><input class="form-control" name="correo" type="email" placeholder="Correo" required></div><div class="col-md-2"><select class="form-select" name="tipo"><option value="regular">Regular</option><option value="frecuente">Frecuente</option><option value="vip">VIP</option></select></div></div><button class="btn btn-verde mt-3">Registrar cliente</button></form>
+                    <input id="buscarClienteAdmin" class="form-control mb-3" placeholder="Buscar por nombre o documento"><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Cliente</th><th>Documento</th><th>Contacto</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaClientesAdmin"></tbody></table></div>
+                </div>
+                <div class="admin-panel" data-admin-panel="reservas"><div class="admin-section-title"><div><h3>Reservas</h3><p>Consulta, filtra y cancela reservas registradas.</p></div><button class="btn btn-outline-success" id="recargarReservas" type="button">Actualizar</button></div><select id="filtroEstadoReservas" class="form-select mb-3" style="max-width:260px"><option value="">Todos los estados</option><option value="confirmada">Confirmadas</option><option value="pendiente">Pendientes</option><option value="cancelada">Canceladas</option></select><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Código</th><th>Cliente</th><th>Destino/paquete</th><th>Fecha</th><th>Viajeros</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tablaReservasAdmin"></tbody></table></div></div>
+                <div class="admin-panel" data-admin-panel="espera"><div class="admin-section-title"><div><h3>Lista de espera</h3><p>Solicitudes ordenadas por prioridad y antigüedad.</p></div><button class="btn btn-outline-success" id="recargarEspera" type="button">Actualizar</button></div><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Cliente</th><th>Paquete</th><th>Fecha</th><th>Viajeros</th><th>Prioridad</th></tr></thead><tbody id="tablaEsperaAdmin"></tbody></table></div></div>
+                <div class="admin-panel" data-admin-panel="reportes"><div class="admin-section-title"><div><h3>Reportes</h3><p>Resumen de reservas por periodo, destino y estado.</p></div></div><form id="filtroReportesAdmin" class="formulario mb-3"><div class="row g-2"><div class="col-md-4"><label class="form-label">Desde</label><input type="date" name="desde" class="form-control"></div><div class="col-md-4"><label class="form-label">Hasta</label><input type="date" name="hasta" class="form-control"></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-verde w-100">Generar reporte</button></div></div></form><div id="contenidoReportesAdmin" class="row g-3"></div></div>
+                <div class="admin-panel" data-admin-panel="usuarios"><div class="admin-section-title"><div><h3>Usuarios del sistema</h3><p>Altas, cambios de rol y desactivación de cuentas. Solo administrador.</p></div><button class="btn btn-outline-success" id="recargarUsuarios" type="button">Actualizar</button></div><form id="formUsuarioAdmin" class="formulario mb-4"><div class="row g-2"><div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre" required></div><div class="col-md-3"><input class="form-control" name="correo" type="email" placeholder="Correo" required></div><div class="col-md-3"><input class="form-control" name="clave" type="password" minlength="8" placeholder="Contraseña (8 caracteres)" required></div><div class="col-md-2"><select class="form-select" name="rol"><option value="agente">Agente de ventas</option><option value="admin">Administrador</option></select></div><div class="col-md-1"><button class="btn btn-verde w-100">Crear</button></div></div></form><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tablaUsuariosAdmin"></tbody></table></div></div>
+                <div class="admin-panel" data-admin-panel="operaciones">
+                    <div class="admin-section-title"><div><h3>Operaciones</h3><p>Consulta los indicadores y registros disponibles.</p></div><button class="btn btn-outline-success" type="button" id="actualizarAdminOperaciones">Actualizar</button></div>
+                    <div class="formulario"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Indicador</th><th>Detalle</th></tr></thead><tbody id="tablaAdmin"><tr><td colspan="2">Inicia sesión como administrador para consultar.</td></tr></tbody></table></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion beneficios" id="cuenta">
+            <div class="auth-page">
+                <div class="auth-page-top">
+                    <a href="#inicio" class="auth-back">← Volver a Qhapaq Travel</a>
+                </div>
+                <div class="auth-layout">
+                    <aside class="auth-image-panel" aria-label="Paisaje de Machu Picchu">
+                        <div class="auth-image-caption">
+                            <span>PERÚ · DESTINOS QUE INSPIRAN</span>
+                            <h2>Un viaje nuevo te espera.</h2>
+                        </div>
+                    </aside>
+                    <div class="auth-card">
+                    <div class="auth-brand">Qhapaq<span>.</span>Travel</div>
+                    <div id="panelLogin">
+                        <span class="categoria">TU CUENTA</span>
+                        <h1 class="auth-heading">Iniciar sesión</h1>
+                        <p class="auth-description">Ingresa tus datos para continuar con tus reservas y viajes.</p>
+                        <form id="formLogin">
+                            <label class="form-label fw-semibold mt-2" for="loginCorreo">Correo electrónico</label>
+                            <input class="form-control" type="email" id="loginCorreo" autocomplete="email" required placeholder="tu@correo.com">
+                            <label class="form-label fw-semibold mt-3" for="loginClave">Contraseña</label>
+                            <input class="form-control" type="password" id="loginClave" minlength="8" autocomplete="current-password" required placeholder="Tu contraseña">
+                            <button class="btn btn-verde w-100 mt-4 py-3" type="submit">Iniciar sesión</button>
+                            <div id="mensajeLogin" class="alert mt-3 mb-0" hidden></div>
+                        </form>
+                        <div class="small mt-3 p-3 rounded" style="background:#eef5ef;color:#244b38;">
+                            <strong>Acceso de administrador (demo):</strong><br>
+                            Correo: <code>admin@qhapaqtravel.pe</code><br>
+                            Contraseña: <code>QhapaqAdmin2026!</code><br>
+                            <span>El servidor Flask debe estar activo para iniciar sesión.</span>
+                        </div>
+                        <p class="auth-switch">¿No tienes una cuenta? <button type="button" id="mostrarRegistro">Crear cuenta</button></p>
+                    </div>
+                    <div id="panelRegistro" hidden>
+                        <span class="categoria">ÚNETE A QHAPAQ TRAVEL</span>
+                        <h1 class="auth-heading">Crear cuenta</h1>
+                        <p class="auth-description">Regístrate para guardar tus datos y gestionar tus reservas.</p>
+                        <form id="formRegistro">
+                            <label class="form-label fw-semibold mt-2" for="registroNombre">Nombre completo</label>
+                            <input class="form-control" id="registroNombre" required maxlength="100" autocomplete="name" placeholder="Tu nombre completo">
+                            <label class="form-label fw-semibold mt-3" for="registroCorreo">Correo electrónico</label>
+                            <input class="form-control" type="email" id="registroCorreo" required autocomplete="email" placeholder="tu@correo.com">
+                            <label class="form-label fw-semibold mt-3" for="registroClave">Contraseña</label>
+                            <input class="form-control" type="password" id="registroClave" minlength="8" required autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+                            <button class="btn btn-verde w-100 mt-4 py-3" type="submit">Crear cuenta</button>
+                            <div id="mensajeRegistro" class="alert mt-3 mb-0" hidden></div>
+                        </form>
+                        <p class="auth-switch">¿Ya tienes una cuenta? <button type="button" id="mostrarLogin">Iniciar sesión</button></p>
+                    </div>
+                    <p class="auth-security">Tus datos se utilizan para gestionar tu cuenta y tus solicitudes de viaje.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pago simulado -->
+        <section class="seccion" id="pago">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <form class="formulario" id="formPago">
+                            <span class="categoria">PASO FINAL</span><h2 class="titulo-seccion mt-3">Pago de reserva</h2>
+                            <p class="subtitulo">Selecciona un método para simular la confirmación. No se realizará ningún cobro real ni se solicitarán datos bancarios.</p>
+                            <div class="resumen-reserva mb-4"><div class="d-flex justify-content-between"><span>Reserva seleccionada</span><strong id="pagoDestino">Aún no hay reserva</strong></div><div class="d-flex justify-content-between mt-2"><span>Total</span><strong class="total-estimado" id="pagoTotal">S/ 0</strong></div></div>
+                            <label class="form-label fw-semibold" for="metodoPago">Método de pago de demostración</label>
+                            <select class="form-select" id="metodoPago"><option value="Tarjeta (simulación)">Tarjeta (simulación)</option><option value="Yape (simulación)">Yape (simulación)</option><option value="Pago en agencia (simulación)">Pago en agencia (simulación)</option></select>
+                            <button class="btn btn-verde w-100 mt-4" id="confirmarPago" type="submit" disabled>Confirmar pago simulado</button>
+                            <div id="mensajePago" class="alert mt-3 mb-0" hidden></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="seccion" id="actores">
+            <div class="container">
+                <span class="categoria">CÓMO FUNCIONA</span>
+                <h2 class="titulo-seccion mt-3">Un espacio para cada persona</h2>
+                <p class="subtitulo">Qhapaq Travel organiza las tareas según el tipo de usuario que participa en el servicio.</p>
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6 col-lg-3"><article class="beneficio h-100"><div class="beneficio-icono">🌎</div><h3 class="h5 fw-bold">Visitante</h3><p>Consulta el catálogo público, revisa información, fotografías, ubicación y servicios de cada destino. No puede registrar ni modificar reservas internas.</p></article></div>
+                    <div class="col-md-6 col-lg-3"><article class="beneficio h-100"><div class="beneficio-icono">🧳</div><h3 class="h5 fw-bold">Cliente</h3><p>Proporciona sus datos, solicita reservas para uno o varios viajeros, consulta el estado de sus solicitudes y puede pedir la cancelación según las condiciones.</p></article></div>
+                    <div class="col-md-6 col-lg-3"><article class="beneficio h-100"><div class="beneficio-icono">🎫</div><h3 class="h5 fw-bold">Agente de ventas</h3><p>Atiende a los clientes, registra sus datos, crea y consulta reservas, verifica disponibilidad y apoya la gestión de la lista de espera. No administra usuarios ni configura el sistema.</p></article></div>
+                    <div class="col-md-6 col-lg-3"><article class="beneficio h-100"><div class="beneficio-icono">🛠️</div><h3 class="h5 fw-bold">Administrador</h3><p>Gestiona destinos, servicios y paquetes; administra cuentas y permisos, supervisa reservas y lista de espera, y consulta los indicadores generales del sistema.</p></article></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion" id="contacto">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-5">
+                        <span class="categoria">CONTÁCTANOS</span>
+                        <h2 class="titulo-seccion mt-3">Estamos para ayudarte a planificar tu viaje.</h2>
+                        <p class="subtitulo">¿Tienes dudas sobre un destino, un servicio o una reserva? Escríbenos y nuestro equipo podrá orientarte.</p>
+                        <p class="mb-2"><strong>Correo:</strong> contacto@qhapaqtravel.pe</p>
+                        <p class="mb-2"><strong>Atención:</strong> Lunes a sábado, 9:00 a. m. – 6:00 p. m.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <form class="formulario" id="formContacto">
+                            <label class="form-label fw-semibold">Nombre</label><input class="form-control mb-3" name="nombre" required>
+                            <label class="form-label fw-semibold">Correo electrónico</label><input class="form-control mb-3" type="email" name="correo" required>
+                            <label class="form-label fw-semibold">Motivo de consulta</label><select class="form-select mb-3" name="motivo"><option>Consulta general</option><option>Destinos y servicios</option><option>Reservas</option><option>Atención posventa</option></select>
+                            <label class="form-label fw-semibold">Mensaje</label><textarea class="form-control mb-3" name="mensaje" rows="4" required></textarea>
+                            <button class="btn btn-verde" type="submit">Enviar consulta</button><div id="mensajeContacto" class="alert mt-3" hidden></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <a class="marca text-white" href="#inicio">Qhapaq<span>.</span>Travel</a>
+                    <p class="mt-3 mb-0">
+                        Descubre el Perú. Vive la aventura. Crea recuerdos.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h6 fw-bold">Explora</h3>
+                    <p><a href="#destinos">Destinos</a></p>
+                    <p><a href="#nosotros">Nosotros</a></p>
+                    <p><a href="#reservar">Reservas</a></p>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h6 fw-bold">Información</h3>
+                    <p><a href="#beneficios">Beneficios</a></p>
+                    <p><a href="#contacto">Contacto</a></p>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="small text-center mb-0">
+                © <span id="anioActual"></span> Qhapaq Travel. Proyecto académico.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const API_URL = window.QHAPAQ_API_URL || "";
+
+
+        const menuLateral = document.getElementById("menuLateral");
+        const fondoMenu = document.getElementById("fondoMenu");
+        const botonAbrirMenu = document.getElementById("abrirMenu");
+        const botonCerrarMenu = document.getElementById("cerrarMenu");
+
+        function abrirMenuLateral() {
+            menuLateral.classList.add("menu-abierto");
+            fondoMenu.classList.add("menu-visible");
+
+            menuLateral.setAttribute("aria-hidden", "false");
+            botonAbrirMenu.setAttribute("aria-expanded", "true");
+            document.body.style.overflow = "hidden";
+        }
+
+        function cerrarMenuLateral() {
+            menuLateral.classList.remove("menu-abierto");
+            fondoMenu.classList.remove("menu-visible");
+
+            menuLateral.setAttribute("aria-hidden", "true");
+            botonAbrirMenu.setAttribute("aria-expanded", "false");
+            document.body.style.overflow = "";
+        }
+
+        botonAbrirMenu.addEventListener("click", abrirMenuLateral);
+        botonCerrarMenu.addEventListener("click", cerrarMenuLateral);
+        fondoMenu.addEventListener("click", cerrarMenuLateral);
+
+        menuLateral.querySelectorAll("a").forEach(enlace => {
+            enlace.addEventListener("click", cerrarMenuLateral);
+        });
+
+        document.addEventListener("keydown", evento => {
+            if (evento.key === "Escape") {
+                cerrarMenuLateral();
+            }
+        });
+
+
+        const listaDestinos = document.getElementById("listaDestinos");
+        const mensajeDestinos = document.getElementById("mensajeDestinos");
+        const selectorDestino = document.getElementById("destinoReserva");
+        let destinosCargados = [];
+
+        // Catálogo de respaldo: permite explorar los destinos aunque Flask aún no esté conectado.
+        // Las reservas siguen requiriendo el backend activo.
+        const destinosRespaldo = [
+            {id:"DST-001", nombre:"Machu Picchu", ubicacion:"Cusco, Perú", categoria:"Arqueológico", precio:1250, disponibles:8, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-002", nombre:"Reserva Nacional Pacaya Samiria", ubicacion:"Loreto, Perú", categoria:"Naturaleza", precio:890, disponibles:6, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-003", nombre:"Cañón del Colca", ubicacion:"Arequipa, Perú", categoria:"Aventura", precio:650, disponibles:5, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-004", nombre:"Montaña de 7 Colores", ubicacion:"Cusco, Perú", categoria:"Aventura", precio:420, disponibles:10, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-005", nombre:"Lago Titicaca", ubicacion:"Puno, Perú", categoria:"Naturaleza", precio:560, disponibles:7, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-006", nombre:"Centro Histórico de Lima", ubicacion:"Lima, Perú", categoria:"Cultural", precio:180, disponibles:15, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-007", nombre:"Líneas de Nazca", ubicacion:"Ica, Perú", categoria:"Arqueológico", precio:740, disponibles:4, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-008", nombre:"Paracas y Huacachina", ubicacion:"Ica, Perú", categoria:"Aventura", precio:390, disponibles:12, estado:"Disponible", imagen:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"},
+            {id:"DST-009", nombre:"Kuélap", ubicacion:"Amazonas, Perú", categoria:"Arqueológico", precio:680, disponibles:0, estado:"Agotado", imagen:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1000&q=85"}
+        ];
+
+        document.getElementById("anioActual").textContent = new Date().getFullYear();
+
+        function escaparHTML(valor) {
+            return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[caracter]);
+        }
+
+        function formatoPrecio(precio) {
+            return Number(precio).toLocaleString("es-PE", {
+                style: "currency",
+                currency: "PEN",
+                maximumFractionDigits: 0
+            });
+        }
+
+        function mostrarDestinos(destinos) {
+            const busqueda = document.getElementById("buscarDestino").value
+                .trim().toLowerCase();
+            const categoria = document.getElementById("filtroCategoria").value;
+            const disponibilidad = document.getElementById("filtroDisponibilidad").value;
+            const orden = document.getElementById("ordenPrecio").value;
+
+            let filtrados = destinos.filter(destino => {
+                const texto = [
+                    destino.nombre,
+                    destino.ubicacion,
+                    destino.categoria
+                ].join(" ").toLowerCase();
+
+                const tieneCupos = Number(destino.disponibles) > 0;
+                return texto.includes(busqueda) &&
+                    (!categoria || destino.categoria === categoria) &&
+                    (!disponibilidad || (disponibilidad === "disponible" ? tieneCupos : !tieneCupos));
+            });
+
+            if (orden === "menor") filtrados.sort((a, b) => Number(a.precio) - Number(b.precio));
+            if (orden === "mayor") filtrados.sort((a, b) => Number(b.precio) - Number(a.precio));
+            if (orden === "nombre") filtrados.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+
+            const contador = document.getElementById("contadorDestinos");
+            if (contador) contador.textContent = `${filtrados.length} destino(s) encontrado(s)`;
+
+            if (filtrados.length === 0) {
+                listaDestinos.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-warning">
+                            No encontramos destinos con esos filtros.
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            listaDestinos.innerHTML = filtrados.map(destino => {
+                const agotado = Number(destino.disponibles) <= 0;
+                const imagen = destino.imagen || "";
+                const estado = agotado ? "Agotado" : "Disponible";
+
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <article class="tarjeta-destino">
+                            <img class="destino-imagen"
+                                 src="${escaparHTML(imagen)}"
+                                 alt="${escaparHTML(destino.nombre)}"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/700x450/eaf5ed/176b45?text=Qhapaq+Travel'">
+
+                            <div class="destino-contenido">
+                                <span class="categoria">${escaparHTML(destino.categoria)}</span>
+                                <h3 class="h4 fw-bold mt-3">${escaparHTML(destino.nombre)}</h3>
+                                <p class="text-secondary mb-3">📍 ${escaparHTML(destino.ubicacion)}</p>
+
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="precio">
+                                        ${formatoPrecio(destino.precio)}
+                                        <small>/ persona</small>
+                                    </div>
+                                    <span class="estado ${agotado ? "estado-agotado" : "estado-disponible"}">
+                                        ${estado}
+                                    </span>
+                                </div>
+
+                                <p class="small text-secondary">
+                                    ${agotado
+                        ? "Puedes registrarte en la lista de espera."
+                        : `Cupos disponibles: ${Number(destino.disponibles)}`}
+                                </p>
+
+                                <a class="btn btn-outline-success rounded-pill w-100 mb-2"
+                                   href="destino.html?id=${encodeURIComponent(destino.id)}" target="_blank" rel="noopener">
+                                    Explorar este lugar ↗
+                                </a>
+                                <button class="btn btn-verde w-100"
+                                        type="button"
+                                        data-reservar="${escaparHTML(destino.id)}">
+                                    ${agotado ? "Unirme a la espera" : "Reservar destino"}
+                                </button>
+                            </div>
+                        </article>
+                    </div>`;
+            }).join("");
+
+            listaDestinos.querySelectorAll("[data-reservar]").forEach(boton => {
+                boton.addEventListener("click", () => {
+                    selectorDestino.value = boton.dataset.reservar;
+                    document.getElementById("reservar").scrollIntoView({
+                        behavior: "smooth"
+                    });
+                    document.getElementById("cliente").focus({ preventScroll: true });
+                });
+            });
+        }
+
+        async function cargarDatos() {
+            mensajeDestinos.className = "alert alert-info";
+            mensajeDestinos.textContent = "Cargando destinos...";
+            mensajeDestinos.style.display = "block";
+
+            try {
+                const respuesta = await fetch(`${API_URL}/api/dashboard`);
+
+                if (!respuesta.ok) {
+                    throw new Error(`El servidor respondió con código ${respuesta.status}.`);
+                }
+
+                const datos = await respuesta.json();
+
+                destinosCargados = Array.isArray(datos.destinos)
+                    ? datos.destinos
+                    : [];
+
+                document.getElementById("totalDestinos").textContent =
+                    datos.total_destinos ?? destinosCargados.length;
+
+                document.getElementById("destinosDisponibles").textContent =
+                    datos.disponibles ?? "—";
+
+                document.getElementById("totalReservas").textContent =
+                    datos.reservas_activas ?? "—";
+
+                selectorDestino.innerHTML =
+                    '<option value="">Selecciona un destino</option>' +
+                    destinosCargados.map(destino => `
+                        <option value="${escaparHTML(destino.id)}">
+                            ${escaparHTML(destino.nombre)} — ${formatoPrecio(destino.precio)}
+                            (${Number(destino.disponibles) > 0
+                            ? `${Number(destino.disponibles)} cupos`
+                            : "Lista de espera"})
+                        </option>
+                    `).join("");
+
+                mostrarDestinos(destinosCargados);
+                mensajeDestinos.style.display = "none";
+
+            } catch (error) {
+                console.error("Error al cargar destinos:", error);
+                // Mostrar catálogo de demostración en vez de dejar la sección vacía.
+                destinosCargados = destinosRespaldo;
+                document.getElementById("totalDestinos").textContent = destinosCargados.length;
+                document.getElementById("destinosDisponibles").textContent =
+                    destinosCargados.filter(destino => Number(destino.disponibles) > 0).length;
+                document.getElementById("totalReservas").textContent = "—";
+                selectorDestino.innerHTML =
+                    '<option value="">Selecciona un destino</option>' +
+                    destinosCargados.map(destino => `
+                        <option value="${escaparHTML(destino.id)}">
+                            ${escaparHTML(destino.nombre)} — ${formatoPrecio(destino.precio)}
+                            (${Number(destino.disponibles) > 0 ? `${Number(destino.disponibles)} cupos` : "Lista de espera"})
+                        </option>
+                    `).join("");
+                mostrarDestinos(destinosCargados);
+                mensajeDestinos.className = "alert alert-warning";
+                mensajeDestinos.textContent =
+                    "Mostrando destinos de demostración. Para registrar reservas, conecta el servidor Flask mediante su URL pública.";
+            }
+        }
+
+        document.getElementById("buscarDestino").addEventListener("input", () => {
+            mostrarDestinos(destinosCargados);
+        });
+
+        ["filtroCategoria", "filtroDisponibilidad", "ordenPrecio"].forEach(id => {
+            document.getElementById(id).addEventListener("change", () => mostrarDestinos(destinosCargados));
+        });
+
+        document.getElementById("limpiarFiltros").addEventListener("click", () => {
+            document.getElementById("buscarDestino").value = "";
+            document.getElementById("filtroCategoria").value = "";
+            document.getElementById("filtroDisponibilidad").value = "";
+            document.getElementById("ordenPrecio").value = "relevancia";
+            mostrarDestinos(destinosCargados);
+        });
+
+        document.getElementById("recargarDestinos").addEventListener("click", cargarDatos);
+
+        const fechaViaje = document.getElementById("fechaViaje");
+        const ayudaFechas = document.getElementById("ayudaFechas");
+        async function cargarFechasDisponibles(idDestino) {
+            fechaViaje.innerHTML = '<option value="">Consultando fechas disponibles...</option>';
+            fechaViaje.disabled = true;
+            if (!idDestino) {
+                fechaViaje.innerHTML = '<option value="">Primero selecciona un destino</option>';
+                return;
+            }
+            try {
+                const r = await fetch(`${API_URL}/api/fechas-disponibles?destino=${encodeURIComponent(idDestino)}`);
+                const d = await r.json();
+                const fechas = d.fechas || [];
+                if (!fechas.length) {
+                    fechaViaje.innerHTML = '<option value="">No hay fechas publicadas</option>';
+                    ayudaFechas.textContent = "El administrador debe crear un paquete activo con fechas y cupos para este destino.";
+                    return;
+                }
+                fechaViaje.innerHTML = '<option value="">Selecciona una fecha disponible</option>' +
+                    fechas.map(x => `<option value="${x.fecha}" data-paquete="${escaparHTML(x.id_paquete)}">${new Date(x.fecha+"T12:00:00").toLocaleDateString("es-PE",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})} · ${escaparHTML(x.paquete)}</option>`).join("");
+                fechaViaje.disabled = false;
+                ayudaFechas.textContent = `${fechas.length} fecha(s) habilitada(s) según los paquetes publicados.`;
+            } catch (e) {
+                fechaViaje.innerHTML = '<option value="">No se pudieron consultar las fechas</option>';
+                ayudaFechas.textContent = "Comprueba la conexión con el servidor.";
+            }
+        }
+        selectorDestino.addEventListener("change", () => cargarFechasDisponibles(selectorDestino.value));
+
+        const telefonoInput = document.getElementById("telefono");
+        telefonoInput.addEventListener("input", () => {
+            telefonoInput.value = telefonoInput.value.replace(/\\D/g, "").slice(0, 9);
+        });
+
+        function actualizarResumenReserva() {
+            const destino = destinosCargados.find(item => String(item.id) === String(selectorDestino.value));
+            const viajeros = Math.max(1, Number(document.getElementById("viajeros").value) || 1);
+            const precioPersona = document.getElementById("precioPersona");
+            const precioTotal = document.getElementById("precioTotal");
+            if (!destino) {
+                precioPersona.textContent = "Selecciona un destino";
+                precioTotal.textContent = "—";
+                return;
+            }
+            precioPersona.textContent = formatoPrecio(destino.precio);
+            precioTotal.textContent = formatoPrecio(Number(destino.precio) * viajeros);
+        }
+
+        selectorDestino.addEventListener("change", actualizarResumenReserva);
+        document.getElementById("viajeros").addEventListener("input", actualizarResumenReserva);
+
+        document.getElementById("formularioReserva").addEventListener("submit", async evento => {
+            evento.preventDefault();
+
+            const sesion = JSON.parse(localStorage.getItem("qhapaq_usuario") || "null");
+            const token = localStorage.getItem(tokenKey);
+            if (!sesion || !token) {
+                const mensajeAcceso = document.getElementById("mensajeReserva");
+                mensajeAcceso.className = "alert alert-warning mt-3 mensaje";
+                mensajeAcceso.textContent = "Para reservar, primero inicia sesión o crea una cuenta.";
+                mensajeAcceso.style.display = "block";
+                mostrarVista("cuenta");
+                return;
+            }
+            const cliente = sesion.nombre;
+            const idDestino = selectorDestino.value;
+            const esVip = document.getElementById("esVip").checked;
+            const correo = document.getElementById("correo").value.trim();
+            const telefono = document.getElementById("telefono").value.trim();
+            const viajeros = Number(document.getElementById("viajeros").value);
+            const fecha = fechaViaje.value;
+            const boton = document.getElementById("botonReservar");
+            const mensaje = document.getElementById("mensajeReserva");
+
+            mensaje.style.display = "none";
+
+            if (!cliente || !idDestino || !correo || !/^9[0-9]{8}$/.test(telefono) || !fecha || !Number.isInteger(viajeros) || viajeros < 1) {
+                mensaje.className = "alert alert-warning mt-3 mensaje";
+                mensaje.textContent = "Completa los campos y verifica que el celular peruano tenga 9 dígitos y empiece por 9.";
+                mensaje.style.display = "block";
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = "Procesando...";
+
+            try {
+                const respuesta = await fetch(`${API_URL}/api/reservas`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+                    body: JSON.stringify({
+                        cliente: cliente,
+                        correo: correo,
+                        telefono: telefono,
+                        fecha_viaje: fecha,
+                        viajeros: viajeros,
+                        id_destino: idDestino,
+                        id_paquete: fechaViaje.selectedOptions[0]?.dataset.paquete || null,
+                        es_vip: esVip
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(resultado.error || "No se pudo procesar la reserva.");
+                }
+
+                mensaje.className = `alert mt-3 mensaje ${resultado.status === "confirmada" ? "alert-success" : "alert-warning"
+                    }`;
+                mensaje.textContent = resultado.mensaje || "Solicitud procesada.";
+                mensaje.style.display = "block";
+
+                const destinoSeleccionado = destinosCargados.find(item => String(item.id) === String(idDestino));
+                const totalReserva = Number(destinoSeleccionado?.precio || 0) * viajeros;
+                window.reservaPendientePago = { destino: destinoSeleccionado?.nombre || idDestino, total: totalReserva, id: resultado.reserva?.id || resultado.id || null };
+                document.getElementById("pagoDestino").textContent = window.reservaPendientePago.destino;
+                document.getElementById("pagoTotal").textContent = formatoPrecio(totalReserva);
+                document.getElementById("confirmarPago").disabled = false;
+                document.getElementById("pago").scrollIntoView({ behavior: "smooth" });
+                await cargarDatos();
+
+            } catch (error) {
+                console.error("Error al reservar:", error);
+                mensaje.className = "alert alert-danger mt-3 mensaje";
+                mensaje.textContent = error.message.includes("Failed to fetch")
+                    ? "No hay conexión con Flask. Comprueba que el backend esté encendido."
+                    : error.message;
+                mensaje.style.display = "block";
+            } finally {
+                boton.disabled = false;
+                boton.textContent = "Confirmar solicitud";
+            }
+        });
+
+        document.getElementById("botonTema").addEventListener("click", () => {
+            document.body.classList.toggle("modo-oscuro");
+            const oscuro = document.body.classList.contains("modo-oscuro");
+            document.getElementById("botonTema").textContent =
+                oscuro ? "☀️" : "🌙";
+        });
+
+        cargarDatos();
+    
+        // Autenticación real contra Flask. El token se conserva para las operaciones protegidas.
+        const tokenKey = "qhapaq_token";
+        const authHeaders = () => ({ "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem(tokenKey) || ""}` });
+        document.getElementById("formRegistro").addEventListener("submit", async e => {
+            e.preventDefault(); const box=document.getElementById("mensajeRegistro"); box.hidden=false;
+            try {
+                const r=await fetch(`${API_URL}/api/auth/registro`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre:document.getElementById("registroNombre").value.trim(),correo:document.getElementById("registroCorreo").value.trim(),clave:document.getElementById("registroClave").value})});
+                const d=await r.json(); if(!r.ok) throw new Error(d.error||"No se pudo crear la cuenta.");
+                box.className="alert alert-success mt-3 mb-0"; box.textContent=d.mensaje; document.getElementById("loginCorreo").value=document.getElementById("registroCorreo").value;
+            } catch(err) { box.className="alert alert-danger mt-3 mb-0"; box.textContent=err.message; }
+        });
+        const panelLogin = document.getElementById("panelLogin");
+        const panelRegistro = document.getElementById("panelRegistro");
+        document.getElementById("mostrarRegistro").addEventListener("click", () => {
+            panelLogin.hidden = true; panelRegistro.hidden = false;
+            document.getElementById("registroNombre").focus();
+        });
+        document.getElementById("mostrarLogin").addEventListener("click", () => {
+            panelRegistro.hidden = true; panelLogin.hidden = false;
+            document.getElementById("loginCorreo").focus();
+        });
+        document.getElementById("formLogin").addEventListener("submit", async e => {
+            e.preventDefault(); const box=document.getElementById("mensajeLogin"); box.hidden=false;
+            try {
+                const r=await fetch(`${API_URL}/api/auth/login`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({correo:document.getElementById("loginCorreo").value.trim(),clave:document.getElementById("loginClave").value})});
+                const d=await r.json(); if(!r.ok) throw new Error(d.error||"No se pudo iniciar sesión.");
+                localStorage.setItem(tokenKey,d.token); localStorage.setItem("qhapaq_usuario",JSON.stringify(d.usuario)); actualizarSesion(d.usuario); box.className="alert alert-success mt-3"; box.textContent=`Bienvenido/a, ${d.usuario.nombre}. Sesión iniciada.`;
+                const esPersonal = ["admin","agente"].includes(d.usuario.rol);
+                document.getElementById("gestion").style.display=esPersonal?"block":"none";
+                if(d.usuario.rol==="admin") await cargarPanelAdmin();
+                else if(d.usuario.rol==="agente") await cargarPanelAgente();
+                document.getElementById("cliente").value=d.usuario.nombre;
+                document.getElementById("correo").value=d.usuario.correo;
+                if(["admin","agente"].includes(d.usuario.rol)) {
+                    const esAdmin=d.usuario.rol==="admin";
+                    document.getElementById("adminNombreSesion").textContent=d.usuario.nombre || (esAdmin?"Administrador":"Agente de ventas");
+                    document.getElementById("adminNombreMenu").textContent=d.usuario.nombre || (esAdmin?"Administrador":"Agente de ventas");
+                    configurarEntornoPersonal(d.usuario);
+                    activarPestanaAdmin(esAdmin?"resumen":"clientes");
+                }
+                mostrarVista(["admin","agente"].includes(d.usuario.rol)?"gestion":"mis-reservas");
+            } catch(err) { box.className="alert alert-danger mt-3"; box.textContent=err.message; }
+        });
+        function configurarEntornoPersonal(usuario) {
+            const esAgente = usuario?.rol === "agente";
+            const small = document.querySelector("#gestion .admin-brand small");
+            const heading = document.querySelector("#gestion .admin-heading h2");
+            const kicker = document.querySelector("#gestion .admin-heading .categoria");
+            const label = document.querySelector("#gestion .admin-drawer-label");
+            if (small) small.textContent = esAgente ? "VENTAS" : "ADMINISTRACIÓN";
+            if (heading) heading.textContent = esAgente ? "Panel de ventas" : "Administración";
+            if (kicker) kicker.textContent = esAgente ? "ÁREA DE ATENCIÓN" : "PANEL INTERNO";
+            if (label) label.textContent = esAgente ? "OPERACIONES DE VENTA" : "ADMINISTRACIÓN";
+            document.querySelectorAll("#gestion [data-admin-tab]").forEach(b => b.classList.toggle("active", b.dataset.adminTab === (esAgente ? "clientes" : "resumen")));
+        }
+        function abrirMenuAdmin() {
+            document.getElementById("menuAdmin").classList.add("abierto");
+            document.getElementById("fondoMenuAdmin").classList.add("visible");
+            document.getElementById("menuAdmin").setAttribute("aria-hidden","false");
+            document.getElementById("abrirMenuAdmin").setAttribute("aria-expanded","true");
+            document.body.style.overflow="hidden";
+        }
+        function cerrarMenuAdmin() {
+            document.getElementById("menuAdmin").classList.remove("abierto");
+            document.getElementById("fondoMenuAdmin").classList.remove("visible");
+            document.getElementById("menuAdmin").setAttribute("aria-hidden","true");
+            document.getElementById("abrirMenuAdmin").setAttribute("aria-expanded","false");
+            document.body.style.overflow="";
+        }
+        document.getElementById("abrirMenuAdmin").addEventListener("click",abrirMenuAdmin);
+        const volverMenuPrincipal=document.getElementById("volverMenuPrincipal");
+        if(volverMenuPrincipal) volverMenuPrincipal.addEventListener("click",()=>mostrarVista("inicio"));
+        document.getElementById("cerrarMenuAdmin").addEventListener("click",cerrarMenuAdmin);
+        document.getElementById("fondoMenuAdmin").addEventListener("click",cerrarMenuAdmin);
+        function activarPestanaAdmin(nombre) {
+            document.querySelectorAll("#gestion [data-admin-tab]").forEach(b => b.classList.toggle("active", b.dataset.adminTab === nombre));
+            document.querySelectorAll("#gestion [data-admin-panel]").forEach(p => p.classList.toggle("active", p.dataset.adminPanel === nombre));
+            cerrarMenuAdmin();
+        }
+        document.querySelectorAll("#gestion [data-admin-tab]").forEach(b => {
+            b.addEventListener("click", () => activarPestanaAdmin(b.dataset.adminTab));
+        });
+        document.addEventListener("keydown",e=>{if(e.key==="Escape") cerrarMenuAdmin();});
+        const actualizarOperacionesAdmin = document.getElementById("actualizarAdminOperaciones");
+        if (actualizarOperacionesAdmin) actualizarOperacionesAdmin.addEventListener("click", async () => {
+            await cargarPanelAdmin();
+            activarPestanaAdmin("operaciones");
+        });
+
+        document.getElementById("cerrarSesionAdmin").addEventListener("click", () => {
+            localStorage.removeItem(tokenKey);
+            localStorage.removeItem("qhapaq_usuario");
+            actualizarSesion(null);
+            document.body.classList.remove("admin-mode","agent-mode");
+            document.getElementById("gestion").style.display="none";
+            document.getElementById("formLogin").reset();
+            document.getElementById("mensajeLogin").hidden=true;
+            mostrarVista("inicio");
+        });
+
+        async function adminFetch(path, options={}) {
+            const method=(options.method||'GET').toUpperCase();
+            let r;
+            try {
+                r=await fetch(`${API_URL}${path}`,{
+                    ...options, credentials:'same-origin',
+                    cache:method==='GET'?'no-store':(options.cache||'no-store'),
+                    headers:{...authHeaders(),...(options.headers||{})}
+                });
+            } catch (error) {
+                throw new Error(`No se pudo conectar con el servidor local: ${error.message}`);
+            }
+            const texto=await r.text(); let d={};
+            try { d=texto?JSON.parse(texto):{}; }
+            catch(_) {
+                const detalle=texto.replace(/\s+/g,' ').slice(0,180);
+                throw new Error(`Respuesta no JSON en ${path} (HTTP ${r.status}): ${detalle||'sin contenido'}`);
+            }
+            if(!r.ok) throw new Error(d.error||`Error HTTP ${r.status}.`);
+            return d;
+        }
+        async function cargarPanelAdmin() {
+            try {
+                const [sum,dest,serv,paq]=await Promise.all([adminFetch("/api/administracion/resumen"),adminFetch("/api/dashboard"),adminFetch("/api/servicios"),adminFetch("/api/paquetes")]);
+                document.getElementById("adminIndicadores").innerHTML=Object.entries(sum).map(([k,v])=>`<div class="col-6 col-md-3"><div class="beneficio text-center"><div class="h3 fw-bold mb-1">${Number(v)}</div><div class="small text-secondary">${escaparHTML(k.replaceAll("_"," "))}</div></div></div>`).join("");
+                const options=(dest.destinos||[]).map(x=>`<option value="${escaparHTML(x.id)}">${escaparHTML(x.nombre)}</option>`).join(""); document.getElementById("adminDestinoServicio").innerHTML=options; document.getElementById("adminDestinoPaquete").innerHTML=options;
+                document.getElementById("adminServiciosPaquete").innerHTML=serv.items.map(x=>`<option value="${escaparHTML(x.id)}">${escaparHTML(x.nombre)} · ${formatoPrecio(x.precio)}</option>`).join("");
+                document.getElementById("tablaAdmin").innerHTML=[...(dest.destinos||[]).map(x=>({tipo:"Destino",nombre:x.nombre,detalle:`${x.ubicacion} · ${x.disponibles} cupos`})),...serv.items.map(x=>({tipo:"Servicio",nombre:x.nombre,detalle:`${x.tipo} · ${formatoPrecio(x.precio)} · ${x.estado}`})),...paq.items.map(x=>({tipo:"Paquete",nombre:x.nombre,detalle:`${formatoPrecio(x.precio_total)} · ${x.disponibles} cupos`}))].map(x=>`<tr><td>${escaparHTML(x.tipo)}</td><td><strong>${escaparHTML(x.nombre)}</strong><div class="small text-secondary">${escaparHTML(x.detalle)}</div></td></tr>`).join("")||'<tr><td colspan="2">Todavía no hay registros.</td></tr>';
+            } catch(err) { document.getElementById("tablaAdmin").innerHTML=`<tr><td colspan="2" class="text-danger">${escaparHTML(err.message)}</td></tr>`; }
+        }
+        async function cargarClientesAdmin(){const d=await adminFetch('/api/clientes');document.getElementById('tablaClientesAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>${escaparHTML(x.nombre)}</td><td>${escaparHTML(x.documento)}</td><td>${escaparHTML(x.correo)}<div class="small text-secondary">${escaparHTML(x.telefono)}</div></td><td>${escaparHTML(x.tipo)}</td><td>${x.activo?'Activo':'Inactivo'}</td><td><button class="btn btn-sm btn-outline-success" onclick="editarClienteAdmin('${x.id}')">Editar</button> <button class="btn btn-sm btn-outline-danger" onclick="desactivarClienteAdmin('${x.id}')">Dar de baja</button></td></tr>`).join('')||'<tr><td colspan="6">Sin clientes registrados.</td></tr>';}
+        window.editarClienteAdmin=async id=>{const d=await adminFetch('/api/clientes');const x=d.items.find(v=>v.id===id);if(!x)return;const nombre=prompt('Nombre completo:',x.nombre);if(nombre===null)return;const telefono=prompt('Teléfono:',x.telefono);if(telefono===null)return;const correo=prompt('Correo:',x.correo);if(correo===null)return;await adminFetch('/api/clientes/'+id,{method:'PUT',body:JSON.stringify({nombre,telefono,correo})});await cargarClientesAdmin();};
+        window.desactivarClienteAdmin=async id=>{if(!confirm('¿Desactivar este cliente?'))return;await adminFetch('/api/clientes/'+id,{method:'DELETE'});await cargarClientesAdmin();};
+        async function cargarReservasAdmin(){const q=document.getElementById('filtroEstadoReservas').value;const d=await adminFetch('/api/reservas'+(q?'?estado='+encodeURIComponent(q):''));document.getElementById('tablaReservasAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>RES-${String(Number(x.id)+1000).padStart(4,'0')}</td><td>${escaparHTML(x.cliente)}</td><td>${escaparHTML(x.paquete||x.destino)}</td><td>${escaparHTML(x.fecha_viaje||'—')}</td><td>${Number(x.viajeros||1)}</td><td>${escaparHTML(x.estado)}</td><td>${x.estado!=='cancelada'?`<button class="btn btn-sm btn-outline-danger" onclick="cancelarReservaAdmin(${Number(x.id)})">Cancelar</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7">Sin reservas.</td></tr>';}
+        window.cancelarReservaAdmin=async id=>{if(!confirm('¿Cancelar esta reserva?'))return;await adminFetch('/api/reservas/'+id+'/cancelar',{method:'POST'});await cargarReservasAdmin();};
+        async function cargarEsperaAdmin(){const d=await adminFetch('/api/lista-espera');document.getElementById('tablaEsperaAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>${escaparHTML(x.cliente)}</td><td>${escaparHTML(x.paquete||x.destino||'—')}</td><td>${escaparHTML(x.fecha_viaje||'—')}</td><td>${Number(x.viajeros||1)}</td><td>${x.prioridad===1?'VIP':x.prioridad===2?'Frecuente':'Regular'}</td></tr>`).join('')||'<tr><td colspan="5">No hay solicitudes en espera.</td></tr>';}
+        async function cargarUsuariosAdmin(){
+            const tabla=document.getElementById('tablaUsuariosAdmin');
+            tabla.innerHTML='<tr><td colspan="5">Actualizando usuarios...</td></tr>';
+            try{
+                const d=await adminFetch('/api/usuarios?_='+Date.now());
+                const filas=Array.isArray(d.items)?d.items:[];
+                tabla.innerHTML=filas.map(x=>`<tr><td>${escaparHTML(x.nombre||'')}</td><td>${escaparHTML(x.correo||'')}</td><td>${x.rol==='admin'?'Administrador':x.rol==='agente'?'Agente':'Cliente'}</td><td>${x.activo?'Activo':'Inactivo'}</td><td>${x.activo?`<button class="btn btn-sm btn-outline-danger" onclick="desactivarUsuarioAdmin('${x.id}')">Dar de baja</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="5">Todavía no hay usuarios registrados.</td></tr>';
+            }catch(error){
+                console.error('Error al cargar usuarios:',error);
+                tabla.innerHTML=`<tr><td colspan="5" class="text-danger">No se pudieron cargar los usuarios: ${escaparHTML(error.message)}</td></tr>`;
+                throw error;
+            }
+        }
+        window.desactivarUsuarioAdmin=async id=>{if(!confirm('¿Desactivar esta cuenta?'))return;await adminFetch('/api/usuarios/'+id,{method:'DELETE'});await cargarUsuariosAdmin();};
+        async function cargarReportesAdmin(){const f=new FormData(document.getElementById('filtroReportesAdmin'));const q=new URLSearchParams();if(f.get('desde'))q.set('desde',f.get('desde'));if(f.get('hasta'))q.set('hasta',f.get('hasta'));const d=await adminFetch('/api/reportes?'+q.toString());document.getElementById('contenidoReportesAdmin').innerHTML=`<div class="col-md-4"><div class="beneficio"><h3>${d.total_reservas}</h3><p>Reservas en el periodo</p></div></div><div class="col-md-4"><div class="beneficio"><h3>${d.confirmadas}</h3><p>Reservas confirmadas</p></div></div><div class="col-md-4"><div class="beneficio"><h3>${d.en_espera}</h3><p>Solicitudes en espera</p></div></div><div class="col-12"><div class="formulario"><h4>Reservas por destino</h4>${Object.entries(d.por_destino||{}).map(([k,v])=>`<p class="mb-1">${escaparHTML(k)}: <strong>${v}</strong></p>`).join('')||'Sin datos para el periodo.'}</div></div>`;}
+        document.getElementById('formClienteAdmin').addEventListener('submit',async e=>{e.preventDefault();try{await adminFetch('/api/clientes',{method:'POST',body:JSON.stringify(formObject(e.currentTarget))});e.currentTarget.reset();await cargarClientesAdmin();alert('Cliente registrado.');}catch(err){alert(err.message);}});
+        document.getElementById('formUsuarioAdmin').addEventListener('submit',async e=>{
+            e.preventDefault(); const form=e.currentTarget; const boton=form.querySelector('button[type="submit"],button:not([type])'); if(boton)boton.disabled=true;
+            try{
+                const creado=await adminFetch('/api/usuarios',{method:'POST',body:JSON.stringify(formObject(form))});
+                form.reset();
+                await cargarUsuariosAdmin();
+                alert(`Usuario ${creado.nombre||''} creado y guardado correctamente.`);
+            }catch(err){alert('No se pudo completar el registro/actualización: '+err.message);}
+            finally{if(boton)boton.disabled=false;}
+        });
+        document.getElementById('buscarClienteAdmin').addEventListener('input',async e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#tablaClientesAdmin tr').forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(q));});
+        document.getElementById('recargarClientes').addEventListener('click',cargarClientesAdmin);document.getElementById('recargarReservas').addEventListener('click',cargarReservasAdmin);document.getElementById('filtroEstadoReservas').addEventListener('change',cargarReservasAdmin);document.getElementById('recargarEspera').addEventListener('click',cargarEsperaAdmin);document.getElementById('recargarUsuarios').addEventListener('click',cargarUsuariosAdmin);document.getElementById('filtroReportesAdmin').addEventListener('submit',e=>{e.preventDefault();cargarReportesAdmin();});
+        const cargarPanelOriginal=cargarPanelAdmin; cargarPanelAdmin=async function(){await cargarPanelOriginal();try{await Promise.all([cargarClientesAdmin(),cargarReservasAdmin(),cargarEsperaAdmin(),cargarUsuariosAdmin(),cargarReportesAdmin()]);}catch(e){console.warn('No se pudieron cargar todos los módulos:',e.message);}};
+
+        async function cargarPanelAgente() {
+            try {
+                await Promise.all([cargarClientesAdmin(), cargarReservasAdmin(), cargarEsperaAdmin()]);
+            } catch (err) {
+                console.warn("No se pudieron cargar los módulos del agente:", err.message);
+            }
+        }
+
+        function formObject(form) { return Object.fromEntries(new FormData(form).entries()); }
+        async function enviarFormulario(id,path,transform=x=>x) {
+            const form=document.getElementById(id); form.addEventListener("submit",async e=>{e.preventDefault(); try { const payload=transform(formObject(form),form); await adminFetch(path,{method:"POST",body:JSON.stringify(payload)}); form.reset(); await cargarPanelAdmin(); alert("Registro guardado correctamente."); } catch(err) { alert(err.message); }});
+        }
+        enviarFormulario("formDestinoAdmin","/api/destinos");
+        enviarFormulario("formServicioAdmin","/api/servicios",x=>({...x,precio:Number(x.precio),capacidad:Number(x.capacidad)}));
+        enviarFormulario("formPaqueteAdmin","/api/paquetes",(x,f)=>({...x,servicios:Array.from(f.elements.servicios.selectedOptions).map(o=>o.value),capacidad:x.capacidad?Number(x.capacidad):undefined}));
+        document.getElementById("actualizarAdmin").addEventListener("click",cargarPanelAdmin);
+        const loggedUser=JSON.parse(localStorage.getItem("qhapaq_usuario")||"null"); if(localStorage.getItem(tokenKey)&&loggedUser?.rol==="admin"){document.getElementById("gestion").style.display="block"; cargarPanelAdmin();}
+        const leerHistorial = () => JSON.parse(localStorage.getItem("qhapaq_historial") || "[]");
+        function pintarHistorial() {
+            const caja = document.getElementById("historialReservas"); const items = leerHistorial();
+            caja.innerHTML = items.length ? items.slice().reverse().map(item => `<div class="col-md-6"><article class="beneficio"><span class="categoria">${escaparHTML(item.estado)}</span><h3 class="h5 fw-bold mt-3">${escaparHTML(item.destino)}</h3><p class="text-secondary mb-1">${escaparHTML(item.fecha || "Fecha no indicada")} · ${Number(item.viajeros)} viajero(s)</p><strong>${formatoPrecio(item.total)}</strong><p class="small text-secondary mt-2 mb-0">Pago: ${escaparHTML(item.pago || "Pendiente")}</p></article></div>`).join("") : '<div class="col-12"><div class="beneficio text-secondary">Todavía no tienes reservas guardadas en este navegador.</div></div>';
+        }
+        document.getElementById("formPago").addEventListener("submit", e => {
+            e.preventDefault(); const pending = window.reservaPendientePago;
+            const box = document.getElementById("mensajePago"); box.hidden = false;
+            if (!pending) { box.className = "alert alert-warning mt-3"; box.textContent = "Primero registra una reserva para continuar."; return; }
+            const item = { ...pending, fecha: document.getElementById("fechaViaje").value, viajeros: Number(document.getElementById("viajeros").value), pago: document.getElementById("metodoPago").value, estado: "Pago simulado completado" };
+            const history = leerHistorial(); history.push(item); localStorage.setItem("qhapaq_historial", JSON.stringify(history));
+            box.className = "alert alert-success mt-3"; box.textContent = "¡Listo! El pago de demostración se registró localmente. No se realizó ningún cobro real.";
+            document.getElementById("confirmarPago").disabled = true; window.reservaPendientePago = null; pintarHistorial();
+        });
+        pintarHistorial();
+
+        // Navegación por vistas independientes: el menú no despliega todo el sitio en una sola página.
+        const seccionesVista = Array.from(document.querySelectorAll("main > section[id]"));
+        function mostrarVista(id, actualizarHash=true) {
+            const usuarioEnSesion = JSON.parse(localStorage.getItem("qhapaq_usuario") || "null");
+            const rolPersonal = usuarioEnSesion && ["admin","agente"].includes(usuarioEnSesion.rol) && localStorage.getItem(tokenKey);
+            const esAdminActivo = rolPersonal && usuarioEnSesion.rol === "admin";
+            const esAgenteActivo = rolPersonal && usuarioEnSesion.rol === "agente";
+            const destinoSolicitado = document.getElementById(id) && seccionesVista.some(s=>s.id===id) ? id : "inicio";
+            const destino = destinoSolicitado;
+            seccionesVista.forEach(s=>s.classList.toggle("pagina-activa",s.id===destino));
+            document.body.classList.toggle("auth-mode", destino === "cuenta");
+            document.body.classList.toggle("admin-mode", destino === "gestion" && esAdminActivo);
+            document.body.classList.toggle("agent-mode", destino === "gestion" && esAgenteActivo);
+            if (actualizarHash && location.hash !== "#"+destino) history.pushState(null,"","#"+destino);
+            window.scrollTo({top:0,behavior:"instant"});
+            const menu=document.getElementById("menuLateral");
+            if(menu && menu.classList.contains("activo")) cerrarMenu();
+            if(destino==="mis-reservas") pintarHistorial();
+            if(destino==="gestion" && localStorage.getItem(tokenKey)) {
+                if(esAdminActivo) { activarPestanaAdmin("resumen"); cargarPanelAdmin(); }
+                else if(esAgenteActivo) { activarPestanaAdmin("clientes"); cargarPanelAgente(); }
+            }
+            return destino;
+        }
+        document.addEventListener("click", e=>{
+            const a=e.target.closest('a[href^="#"]');
+            if(!a) return;
+            const id=a.getAttribute("href").slice(1);
+            if(document.getElementById(id) && seccionesVista.some(s=>s.id===id)){
+                e.preventDefault(); mostrarVista(id);
+            }
+        });
+        window.addEventListener("popstate",()=>mostrarVista(location.hash.slice(1)||"inicio",false));
+        const usuarioInicial = JSON.parse(localStorage.getItem("qhapaq_usuario") || "null");
+        mostrarVista(location.hash.slice(1)||"inicio",false);
+
+        // El usuario se dirige según el rol que devuelve el servidor, no por el texto del correo.
+        function actualizarSesion(usuario) {
+            const boton=document.getElementById("btnAcceso");
+            // El encabezado conserva siempre el texto solicitado, incluso con sesión activa.
+            if(boton) boton.textContent = "Iniciar sesión";
+            // Los accesos internos siguen dependiendo del rol autenticado.
+            document.querySelectorAll(".enlace-admin").forEach(x=>x.hidden=!(usuario && ["admin","agente"].includes(usuario.rol)));
+        }
+        const sesionActual=JSON.parse(localStorage.getItem("qhapaq_usuario")||"null");
+        actualizarSesion(sesionActual);
+        if (["admin","agente"].includes(sesionActual?.rol) && localStorage.getItem(tokenKey)) {
+            document.getElementById("adminNombreSesion").textContent=sesionActual.nombre || "Administrador";
+            document.getElementById("adminNombreMenu").textContent=sesionActual.nombre || (sesionActual.rol==="admin"?"Administrador":"Agente de ventas");
+            configurarEntornoPersonal(sesionActual);
+            document.getElementById("gestion").style.display="block";
+        }
+        if (sesionActual) {
+            const campoNombre=document.getElementById("cliente");
+            const campoCorreo=document.getElementById("correo");
+            if(campoNombre) campoNombre.value=sesionActual.nombre||"";
+            if(campoCorreo) campoCorreo.value=sesionActual.correo||"";
+        }
+        document.getElementById("formContacto").addEventListener("submit",e=>{
+            e.preventDefault();
+            const f=e.currentTarget, data=Object.fromEntries(new FormData(f).entries());
+            const box=document.getElementById("mensajeContacto");
+            const consultas=JSON.parse(localStorage.getItem("qhapaq_consultas")||"[]");
+            consultas.push({...data,fecha:new Date().toISOString()});
+            localStorage.setItem("qhapaq_consultas",JSON.stringify(consultas));
+            box.hidden=false;box.className="alert alert-success mt-3";
+            box.textContent="Gracias por escribirnos. Tu consulta quedó registrada en esta demostración.";
+            f.reset();
+        });
+        // Ubicación de cada destino: abre el mapa con la ubicación textual disponible en el catálogo.
+        function agregarEnlacesMapa(){
+            document.querySelectorAll("#listaDestinos .tarjeta-destino").forEach(card=>{
+                if(card.querySelector(".mapa-destino")) return;
+                const titulo=card.querySelector("h3,h4,.destino-titulo");
+                const texto=[titulo?.textContent,card.innerText].filter(Boolean).join(" ");
+                const link=document.createElement("a");
+                link.className="mapa-destino";link.target="_blank";link.rel="noopener";
+                link.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(texto+" Perú");
+                link.textContent="⌖ Ver ubicación en el mapa";
+                const cont=card.querySelector(".destino-contenido")||card;
+                cont.appendChild(link);
+            });
+        }
+        const observerMapa=new MutationObserver(agregarEnlacesMapa);
+        const listaMapa=document.getElementById("listaDestinos");
+        if(listaMapa){observerMapa.observe(listaMapa,{childList:true,subtree:true});agregarEnlacesMapa();}
+
+</script>
+</body>
+
+</html>

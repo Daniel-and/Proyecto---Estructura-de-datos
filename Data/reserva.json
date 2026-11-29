@@ -1,0 +1,20 @@
+[
+  {
+    "id_reserva": "RES-1001",
+    "cliente": "Jose Daniel Portillo",
+    "destino": "Machu Picchu Explorer",
+    "id_destino": "DST-001",
+    "precio": 1250,
+    "fecha": "2026-09-29 10:30",
+    "estado": "Confirmada"
+  },
+  {
+    "id_reserva": "RES-1002",
+    "cliente": "Nayeli Taipe",
+    "destino": "Amazonas Profundo",
+    "id_destino": "DST-002",
+    "precio": 890,
+    "fecha": "2026-09-29 11:15",
+    "estado": "Confirmada"
+  }
+]
