@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "cliente": "Mario Hinostroza",
+        "destino": "Machu Picchu Explorer",
+        "viajeros": 1,
+        "estado": "confirmada"
+    },
+    {
+        "id": 2,
+        "cliente": "Mario Hinostroza",
+        "destino": "Machu Picchu Explorer",
+        "viajeros": 1,
+        "estado": "confirmada"
+    }
+]

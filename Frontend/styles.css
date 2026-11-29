@@ -1,0 +1,193 @@
+
+/* Barra superior de Qhapaq Travel */
+.navbar-qhapaq {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #e7eee7;
+    z-index: 1040;
+}
+
+.btn-menu-lateral {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e0e9e1;
+    border-radius: 13px;
+    background: #f0f7f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.btn-menu-lateral:hover {
+    background: #dceede;
+    transform: translateY(-1px);
+}
+
+.btn-menu-lateral span {
+    width: 21px;
+    height: 2px;
+    border-radius: 5px;
+    background: #176b45;
+}
+
+.btn-tema {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #e0e9e1;
+    background: #f0f7f0;
+    color: #176b45;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Fondo que aparece detrás del menú */
+.fondo-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 24, 15, .56);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1090;
+    transition: opacity .3s, visibility .3s;
+}
+
+.fondo-menu.menu-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Panel lateral */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(340px, 88vw);
+    height: 100dvh;
+    padding: 28px 22px;
+    background: #123d2b;
+    color: #fff;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform .3s ease, visibility .3s;
+    box-shadow: 15px 0 40px rgba(0, 0, 0, .16);
+}
+
+.menu-lateral.menu-abierto {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.menu-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+
+.menu-etiqueta {
+    color: #c4d9c9;
+    font-size: .68rem;
+    letter-spacing: 1.4px;
+}
+
+.menu-cabecera h2 {
+    margin: 8px 0 0;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 1.65rem;
+    font-weight: 800;
+}
+
+.menu-cabecera h2 span {
+    color: #e5bb69;
+}
+
+.btn-cerrar-menu {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    color: white;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.menu-titulo {
+    margin: 26px 0 12px;
+    color: #b8d0bf;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.enlace-menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    color: #edf6ef;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: background .2s, padding-left .2s;
+}
+
+.enlace-menu span {
+    width: 24px;
+    text-align: center;
+    color: #e5bb69;
+    font-size: 1.25rem;
+}
+
+.enlace-menu:hover,
+.enlace-menu:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,.11);
+    padding-left: 20px;
+}
+
+.menu-pie {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #c4d9c9;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.menu-pie span {
+    font-size: 1.5rem;
+}
+
+.menu-pie p {
+    margin: 8px 0 0;
+    font-size: .9rem;
+}
+
+/* Tema oscuro */
+body.modo-oscuro .navbar-qhapaq {
+    background: rgba(20, 35, 26, .97);
+    border-bottom-color: #34483a;
+}
+
+body.modo-oscuro .btn-menu-lateral,
+body.modo-oscuro .btn-tema {
+    background: #263b2c;
+    border-color: #405743;
+    color: #e5eee7;
+}
+
+body.modo-oscuro .btn-menu-lateral span {
+    background: #e5eee7;
+}

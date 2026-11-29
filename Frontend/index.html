@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d2b">
+    <meta name="description" content="Descubre destinos increíbles del Perú con Qhapaq Travel.">
+    <title>Qhapaq Travel | Explora el Perú</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        :root {
+            --verde: #176b45;
+            --verde-oscuro: #123d2b;
+            --verde-claro: #eaf5ed;
+            --texto: #20352a;
+            --fondo: #f8faf7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        .marca {
+            font-family: "Playfair Display", serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .97);
+            box-shadow: 0 2px 18px rgba(0, 0, 0, .06);
+        }
+
+        .marca {
+            color: var(--verde-oscuro);
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .marca span {
+            color: #d09b43;
+        }
+
+        .nav-link {
+            color: #34473c;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: var(--verde);
+        }
+
+        .btn-verde {
+            background: var(--verde);
+            border: 1px solid var(--verde);
+            border-radius: 999px;
+            color: white;
+            padding: 11px 22px;
+            font-weight: 700;
+        }
+
+        .btn-verde:hover {
+            background: var(--verde-oscuro);
+            color: white;
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(8, 36, 24, .85), rgba(8, 36, 24, .18)),
+                url("https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=2000&q=85") center 45% / cover;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 90px 0;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: rgba(255, 255, 255, .15);
+            border: 1px solid rgba(255, 255, 255, .35);
+            padding: 8px 15px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-size: .9rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.7rem, 6vw, 5rem);
+            line-height: 1.08;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 570px;
+        }
+
+        .seccion {
+            padding: 80px 0;
+        }
+
+        .titulo-seccion {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--verde-oscuro);
+        }
+
+        .subtitulo {
+            color: #6c7b70;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .tarjeta-destino {
+            height: 100%;
+            background: white;
+            border: 1px solid #e7ece6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(20, 50, 30, .05);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .tarjeta-destino:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(20, 50, 30, .12);
+        }
+
+        .destino-imagen {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            background: #dce8dc;
+        }
+
+        .destino-contenido {
+            padding: 22px;
+        }
+
+        .categoria {
+            display: inline-block;
+            padding: 6px 10px;
+            background: var(--verde-claro);
+            color: var(--verde);
+            border-radius: 50px;
+            font-size: .78rem;
+            font-weight: 700;
+        }
+
+        .precio {
+            font-size: 1.45rem;
+            color: var(--verde);
+            font-weight: 800;
+        }
+
+        .precio small {
+            color: #79867c;
+            font-size: .8rem;
+            font-weight: 500;
+        }
+
+        .estado {
+            font-size: .82rem;
+            font-weight: 700;
+        }
+
+        .estado-disponible {
+            color: #21834e;
+        }
+
+        .estado-agotado {
+            color: #c44747;
+        }
+
+        .beneficios {
+            background: #edf5ed;
+        }
+
+        .beneficio {
+            height: 100%;
+            padding: 27px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #e3ece2;
+        }
+
+        .beneficio-icono {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: var(--verde-claro);
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+        .banner {
+            padding: 60px 30px;
+            border-radius: 24px;
+            color: white;
+            background:
+                linear-gradient(100deg, rgba(13, 55, 36, .94), rgba(13, 55, 36, .68)),
+                url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=80") center / cover;
+        }
+
+        .formulario {
+            padding: 30px;
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #e7ece6;
+            box-shadow: 0 8px 25px rgba(20, 50, 30, .05);
+        }
+
+        .form-control,
+        .form-select {
+            padding: 12px;
+            border-radius: 10px;
+            border-color: #dce5dc;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 .2rem rgba(23, 107, 69, .12);
+        }
+
+        .footer {
+            padding: 45px 0 25px;
+            background: #102f22;
+            color: #dce9df;
+        }
+
+        .footer a {
+            color: #dce9df;
+        }
+
+        .footer a:hover {
+            color: #d6b16a;
+        }
+
+        .mensaje {
+            display: none;
+        }
+
+        body.modo-oscuro {
+            --fondo: #101a14;
+            --texto: #e5eee7;
+            --verde-claro: #233b2b;
+        }
+
+        body.modo-oscuro .navbar,
+        body.modo-oscuro .tarjeta-destino,
+        body.modo-oscuro .beneficio,
+        body.modo-oscuro .formulario {
+            background: #1a2920;
+            color: #e5eee7;
+            border-color: #34483a;
+        }
+
+        body.modo-oscuro .nav-link,
+        body.modo-oscuro .marca,
+        body.modo-oscuro .titulo-seccion,
+        body.modo-oscuro .destino-contenido h3 {
+            color: #e5eee7;
+        }
+
+        body.modo-oscuro .beneficios {
+            background: #17251b;
+        }
+
+        body.modo-oscuro .form-control,
+        body.modo-oscuro .form-select {
+            background: #24372a;
+            color: white;
+            border-color: #435847;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 510px;
+            }
+
+            .hero-content {
+                padding: 70px 0;
+            }
+
+            .seccion {
+                padding: 58px 0;
+            }
+
+            .destino-imagen {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navegación -->
+
+    <nav class="navbar navbar-expand-lg sticky-top navbar-qhapaq">
+        <div class="container py-2">
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn-menu-lateral" type="button" id="abrirMenu" aria-label="Abrir menú de navegación"
+                    aria-controls="menuLateral" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <a class="navbar-brand marca mb-0" href="#inicio">
+                    Qhapaq<span>.</span>Travel
+                </a>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn-tema" type="button" id="botonTema" aria-label="Cambiar tema" title="Cambiar tema">
+                    ☾
+                </button>
+                <a class="btn btn-verde d-none d-sm-inline-block" href="#reservar">
+                    Reservar viaje
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fondo oscuro al abrir el menú -->
+    <div class="fondo-menu" id="fondoMenu"></div>
+
+    <!-- Menú lateral -->
+    <aside class="menu-lateral" id="menuLateral" aria-label="Menú principal" aria-hidden="true">
+
+        <div class="menu-cabecera">
+            <div>
+                <span class="menu-etiqueta">TU PRÓXIMA AVENTURA</span>
+                <h2>Qhapaq<span>.</span>Travel</h2>
+            </div>
+
+            <button type="button" class="btn-cerrar-menu" id="cerrarMenu" aria-label="Cerrar menú">
+                &times;
+            </button>
+        </div>
+
+        <p class="menu-titulo">NAVEGACIÓN</p>
+
+        <a href="#inicio" class="enlace-menu">
+            <span>⌂</span> Inicio
+        </a>
+
+        <a href="#destinos" class="enlace-menu">
+            <span>◎</span> Explorar destinos
+        </a>
+
+        <a href="#nosotros" class="enlace-menu">
+            <span>✧</span> Sobre nosotros
+        </a>
+
+        <a href="#beneficios" class="enlace-menu">
+            <span>♡</span> Beneficios
+        </a>
+
+        <a href="#promociones" class="enlace-menu">
+            <span>✦</span> Promociones
+        </a>
+
+        <a href="#reservar" class="enlace-menu">
+            <span>▤</span> Reservar viaje
+        </a>
+
+        <a href="#contacto" class="enlace-menu">
+            <span>✉</span> Contacto
+        </a>
+
+        <div class="menu-pie">
+            <span>🌿</span>
+            <p>Descubre el Perú a tu manera.</p>
+        </div>
+    </aside>
+
+
+    <main>
+        <!-- Portada -->
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="etiqueta">🌿 Vive el Perú de una forma diferente</span>
+                    <h1>Tu próxima aventura comienza aquí.</h1>
+                    <p class="my-4">
+                        Descubre paisajes extraordinarios, culturas increíbles
+                        y experiencias que recordarás toda la vida.
+                        Nosotros te ayudamos a planificar el viaje.
+                    </p>
+                    <a href="#destinos" class="btn btn-verde me-2">Descubrir destinos ↗</a>
+                    <a href="#nosotros" class="btn btn-outline-light rounded-pill px-4 py-2">Conócenos</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinos dinámicos -->
+        <section class="seccion" id="destinos">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                    <div>
+                        <span class="categoria mb-3">NUESTROS DESTINOS</span>
+                        <h2 class="titulo-seccion mt-3">Encuentra tu próximo viaje</h2>
+                        <p class="subtitulo mb-0">
+                            Desde maravillas arqueológicas hasta aventuras en plena naturaleza.
+                        </p>
+                    </div>
+                    <button class="btn btn-outline-success rounded-pill px-4" type="button" id="recargarDestinos">↻
+                        Actualizar</button>
+                </div>
+
+                <div class="row g-4 mb-4" id="estadisticas">
+                    <div class="col-6 col-lg-4">
+                        <div class="beneficio">
+                            <div class="text-secondary small">Destinos registrados</div>
+                            <div class="fs-2 fw-bold" id="totalDestinos">—</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="beneficio">
+                            <div class="text-secondary small">Destinos con cupos</div>
+                            <div class="fs-2 fw-bold" id="destinosDisponibles">—</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="beneficio">
+                            <div class="text-secondary small">Reservas registradas</div>
+                            <div class="fs-2 fw-bold" id="totalReservas">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-8">
+                        <input class="form-control" type="search" id="buscarDestino"
+                            placeholder="Buscar por destino, ubicación o categoría..." aria-label="Buscar destino">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select" id="filtroCategoria" aria-label="Filtrar por categoría">
+                            <option value="">Todas las categorías</option>
+                            <option value="Arqueológico">Arqueológico</option>
+                            <option value="Naturaleza">Naturaleza</option>
+                            <option value="Aventura">Aventura</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="mensajeDestinos" class="alert alert-info" role="status">
+                    Cargando destinos...
+                </div>
+                <div class="row g-4" id="listaDestinos"></div>
+            </div>
+        </section>
+
+        <!-- Nosotros -->
+        <section class="seccion beneficios" id="nosotros">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <span class="categoria">SOBRE QHAPAQ TRAVEL</span>
+                        <h2 class="titulo-seccion mt-3">Viajar es descubrir nuevas formas de ver el mundo.</h2>
+                        <p class="subtitulo mt-3">
+                            Queremos ayudarte a conocer los rincones más especiales del Perú,
+                            con información clara sobre los destinos, sus precios y la
+                            disponibilidad de cada experiencia.
+                        </p>
+                        <a href="#reservar" class="btn btn-verde mt-3">Planificar mi viaje</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img class="img-fluid rounded-4 shadow"
+                            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
+                            alt="Paisaje montañoso del Perú" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beneficios -->
+        <section class="seccion" id="beneficios">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="titulo-seccion">Viaja con tranquilidad</h2>
+                    <p class="subtitulo mx-auto">
+                        Todo lo que necesitas para empezar a organizar tu siguiente aventura.
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="beneficio">
+                            <div class="beneficio-icono">🧭</div>
+                            <h3 class="h5 fw-bold">Destinos seleccionados</h3>
+                            <p class="text-secondary mb-0">Encuentra experiencias de aventura, naturaleza y cultura.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="beneficio">
+                            <div class="beneficio-icono">🎟️</div>
+                            <h3 class="h5 fw-bold">Reservas sencillas</h3>
+                            <p class="text-secondary mb-0">Envía tu solicitud y recibe una respuesta del sistema.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="beneficio">
+                            <div class="beneficio-icono">🌱</div>
+                            <h3 class="h5 fw-bold">Aventuras memorables</h3>
+                            <p class="text-secondary mb-0">Prepara tu próxima experiencia y descubre nuevos lugares.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner -->
+        <section class="container mb-5" id="promociones">
+            <div class="banner">
+                <span class="etiqueta">TU SIGUIENTE HISTORIA</span>
+                <h2 class="display-5 fw-bold mt-2">El Perú te espera.</h2>
+                <p class="mt-3 mb-4">Elige un destino, prepara tu mochila y comienza a explorar.</p>
+                <a href="#destinos" class="btn btn-light rounded-pill px-4 py-3 fw-bold">Ver destinos</a>
+            </div>
+        </section>
+
+        <!-- Formulario de reserva -->
+        <section class="seccion beneficios" id="reservar">
+            <div class="container">
+                <div class="row justify-content-center align-items-center g-5">
+                    <div class="col-lg-5">
+                        <span class="categoria">EMPIEZA TU AVENTURA</span>
+                        <h2 class="titulo-seccion mt-3">Reserva tu próximo destino</h2>
+                        <p class="subtitulo mt-3">
+                            Selecciona el lugar que quieres visitar y registra tu nombre.
+                            Si ya no quedan cupos, podrás entrar en la lista de espera.
+                        </p>
+                        <p class="text-secondary small">
+                            Las solicitudes se procesan mediante nuestro sistema de reservas.
+                        </p>
+                    </div>
+                    <div class="col-lg-7">
+                        <form class="formulario" id="formularioReserva">
+                            <h3 class="h4 fw-bold mb-4">Datos de tu reserva</h3>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="cliente">Nombre completo</label>
+                                <input class="form-control" type="text" id="cliente" name="cliente" maxlength="100"
+                                    placeholder="Escribe tu nombre" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="destinoReserva">Destino</label>
+                                <select class="form-select" id="destinoReserva" name="id_destino" required>
+                                    <option value="">Primero selecciona un destino</option>
+                                </select>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="esVip">
+                                <label class="form-check-label" for="esVip">
+                                    Solicitar prioridad VIP en la lista de espera
+                                </label>
+                                <div class="form-text">
+                                    La prioridad VIP solo se aplica si el destino está agotado.
+                                </div>
+                            </div>
+
+                            <button class="btn btn-verde w-100 py-3" type="submit" id="botonReservar">
+                                Confirmar solicitud
+                            </button>
+
+                            <div class="alert mt-3 mensaje" id="mensajeReserva" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="seccion" id="contacto">
+            <div class="container text-center">
+                <h2 class="titulo-seccion">¿Listo para explorar?</h2>
+                <p class="subtitulo mx-auto">
+                    Revisa nuestros destinos y comienza a organizar tu siguiente viaje por el Perú.
+                </p>
+                <a href="#destinos" class="btn btn-verde mt-3">Explorar destinos</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <a class="marca text-white" href="#inicio">Qhapaq<span>.</span>Travel</a>
+                    <p class="mt-3 mb-0">
+                        Descubre el Perú. Vive la aventura. Crea recuerdos.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h6 fw-bold">Explora</h3>
+                    <p><a href="#destinos">Destinos</a></p>
+                    <p><a href="#nosotros">Nosotros</a></p>
+                    <p><a href="#reservar">Reservas</a></p>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h6 fw-bold">Información</h3>
+                    <p><a href="#beneficios">Beneficios</a></p>
+                    <p><a href="#contacto">Contacto</a></p>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <p class="small text-center mb-0">
+                © <span id="anioActual"></span> Qhapaq Travel. Proyecto académico.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const API_URL = "";
+
+
+        const menuLateral = document.getElementById("menuLateral");
+        const fondoMenu = document.getElementById("fondoMenu");
+        const botonAbrirMenu = document.getElementById("abrirMenu");
+        const botonCerrarMenu = document.getElementById("cerrarMenu");
+
+        function abrirMenuLateral() {
+            menuLateral.classList.add("menu-abierto");
+            fondoMenu.classList.add("menu-visible");
+
+            menuLateral.setAttribute("aria-hidden", "false");
+            botonAbrirMenu.setAttribute("aria-expanded", "true");
+            document.body.style.overflow = "hidden";
+        }
+
+        function cerrarMenuLateral() {
+            menuLateral.classList.remove("menu-abierto");
+            fondoMenu.classList.remove("menu-visible");
+
+            menuLateral.setAttribute("aria-hidden", "true");
+            botonAbrirMenu.setAttribute("aria-expanded", "false");
+            document.body.style.overflow = "";
+        }
+
+        botonAbrirMenu.addEventListener("click", abrirMenuLateral);
+        botonCerrarMenu.addEventListener("click", cerrarMenuLateral);
+        fondoMenu.addEventListener("click", cerrarMenuLateral);
+
+        menuLateral.querySelectorAll("a").forEach(enlace => {
+            enlace.addEventListener("click", cerrarMenuLateral);
+        });
+
+        document.addEventListener("keydown", evento => {
+            if (evento.key === "Escape") {
+                cerrarMenuLateral();
+            }
+        });
+
+
+        const listaDestinos = document.getElementById("listaDestinos");
+        const mensajeDestinos = document.getElementById("mensajeDestinos");
+        const selectorDestino = document.getElementById("destinoReserva");
+        let destinosCargados = [];
+
+        document.getElementById("anioActual").textContent = new Date().getFullYear();
+
+        function escaparHTML(valor) {
+            return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[caracter]);
+        }
+
+        function formatoPrecio(precio) {
+            return Number(precio).toLocaleString("es-PE", {
+                style: "currency",
+                currency: "PEN",
+                maximumFractionDigits: 0
+            });
+        }
+
+        function mostrarDestinos(destinos) {
+            const busqueda = document.getElementById("buscarDestino").value
+                .trim().toLowerCase();
+            const categoria = document.getElementById("filtroCategoria").value;
+
+            const filtrados = destinos.filter(destino => {
+                const texto = [
+                    destino.nombre,
+                    destino.ubicacion,
+                    destino.categoria
+                ].join(" ").toLowerCase();
+
+                return texto.includes(busqueda) &&
+                    (!categoria || destino.categoria === categoria);
+            });
+
+            if (filtrados.length === 0) {
+                listaDestinos.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-warning">
+                            No encontramos destinos con esos filtros.
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            listaDestinos.innerHTML = filtrados.map(destino => {
+                const agotado = Number(destino.disponibles) <= 0;
+                const imagen = destino.imagen || "";
+                const estado = agotado ? "Agotado" : "Disponible";
+
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <article class="tarjeta-destino">
+                            <img class="destino-imagen"
+                                 src="${escaparHTML(imagen)}"
+                                 alt="${escaparHTML(destino.nombre)}"
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/700x450/eaf5ed/176b45?text=Qhapaq+Travel'">
+
+                            <div class="destino-contenido">
+                                <span class="categoria">${escaparHTML(destino.categoria)}</span>
+                                <h3 class="h4 fw-bold mt-3">${escaparHTML(destino.nombre)}</h3>
+                                <p class="text-secondary mb-3">📍 ${escaparHTML(destino.ubicacion)}</p>
+
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="precio">
+                                        ${formatoPrecio(destino.precio)}
+                                        <small>/ persona</small>
+                                    </div>
+                                    <span class="estado ${agotado ? "estado-agotado" : "estado-disponible"}">
+                                        ${estado}
+                                    </span>
+                                </div>
+
+                                <p class="small text-secondary">
+                                    ${agotado
+                        ? "Puedes registrarte en la lista de espera."
+                        : `Cupos disponibles: ${Number(destino.disponibles)}`}
+                                </p>
+
+                                <button class="btn btn-verde w-100"
+                                        type="button"
+                                        data-reservar="${escaparHTML(destino.id)}">
+                                    ${agotado ? "Unirme a la espera" : "Reservar destino"}
+                                </button>
+                            </div>
+                        </article>
+                    </div>`;
+            }).join("");
+
+            listaDestinos.querySelectorAll("[data-reservar]").forEach(boton => {
+                boton.addEventListener("click", () => {
+                    selectorDestino.value = boton.dataset.reservar;
+                    document.getElementById("reservar").scrollIntoView({
+                        behavior: "smooth"
+                    });
+                    document.getElementById("cliente").focus({ preventScroll: true });
+                });
+            });
+        }
+
+        async function cargarDatos() {
+            mensajeDestinos.className = "alert alert-info";
+            mensajeDestinos.textContent = "Cargando destinos...";
+            mensajeDestinos.style.display = "block";
+
+            try {
+                const respuesta = await fetch(`${API_URL}/api/dashboard`);
+
+                if (!respuesta.ok) {
+                    throw new Error(`El servidor respondió con código ${respuesta.status}.`);
+                }
+
+                const datos = await respuesta.json();
+
+                destinosCargados = Array.isArray(datos.destinos)
+                    ? datos.destinos
+                    : [];
+
+                document.getElementById("totalDestinos").textContent =
+                    datos.total_destinos ?? destinosCargados.length;
+
+                document.getElementById("destinosDisponibles").textContent =
+                    datos.disponibles ?? "—";
+
+                document.getElementById("totalReservas").textContent =
+                    datos.reservas_activas ?? "—";
+
+                selectorDestino.innerHTML =
+                    '<option value="">Selecciona un destino</option>' +
+                    destinosCargados.map(destino => `
+                        <option value="${escaparHTML(destino.id)}">
+                            ${escaparHTML(destino.nombre)} — ${formatoPrecio(destino.precio)}
+                            (${Number(destino.disponibles) > 0
+                            ? `${Number(destino.disponibles)} cupos`
+                            : "Lista de espera"})
+                        </option>
+                    `).join("");
+
+                mostrarDestinos(destinosCargados);
+                mensajeDestinos.style.display = "none";
+
+            } catch (error) {
+                console.error("Error al cargar destinos:", error);
+                mensajeDestinos.className = "alert alert-warning";
+                mensajeDestinos.textContent =
+                    "No pudimos conectar con el servidor. Comprueba que Flask esté ejecutándose en el puerto 5000 y vuelve a actualizar.";
+                listaDestinos.innerHTML = "";
+            }
+        }
+
+        document.getElementById("buscarDestino").addEventListener("input", () => {
+            mostrarDestinos(destinosCargados);
+        });
+
+        document.getElementById("filtroCategoria").addEventListener("change", () => {
+            mostrarDestinos(destinosCargados);
+        });
+
+        document.getElementById("recargarDestinos").addEventListener("click", cargarDatos);
+
+        document.getElementById("formularioReserva").addEventListener("submit", async evento => {
+            evento.preventDefault();
+
+            const cliente = document.getElementById("cliente").value.trim();
+            const idDestino = selectorDestino.value;
+            const esVip = document.getElementById("esVip").checked;
+            const boton = document.getElementById("botonReservar");
+            const mensaje = document.getElementById("mensajeReserva");
+
+            mensaje.style.display = "none";
+
+            if (!cliente || !idDestino) {
+                mensaje.className = "alert alert-warning mt-3 mensaje";
+                mensaje.textContent = "Escribe tu nombre y selecciona un destino.";
+                mensaje.style.display = "block";
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = "Procesando...";
+
+            try {
+                const respuesta = await fetch(`${API_URL}/api/reservas`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        cliente: cliente,
+                        id_destino: idDestino,
+                        es_vip: esVip
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(resultado.error || "No se pudo procesar la reserva.");
+                }
+
+                mensaje.className = `alert mt-3 mensaje ${resultado.status === "confirmada" ? "alert-success" : "alert-warning"
+                    }`;
+                mensaje.textContent = resultado.mensaje || "Solicitud procesada.";
+                mensaje.style.display = "block";
+
+                await cargarDatos();
+
+            } catch (error) {
+                console.error("Error al reservar:", error);
+                mensaje.className = "alert alert-danger mt-3 mensaje";
+                mensaje.textContent = error.message.includes("Failed to fetch")
+                    ? "No hay conexión con Flask. Comprueba que el backend esté encendido."
+                    : error.message;
+                mensaje.style.display = "block";
+            } finally {
+                boton.disabled = false;
+                boton.textContent = "Confirmar solicitud";
+            }
+        });
+
+        document.getElementById("botonTema").addEventListener("click", () => {
+            document.body.classList.toggle("modo-oscuro");
+            const oscuro = document.body.classList.contains("modo-oscuro");
+            document.getElementById("botonTema").textContent =
+                oscuro ? "☀️" : "🌙";
+        });
+
+        cargarDatos();
+    </script>
+</body>
+
+</html>
