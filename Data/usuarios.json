@@ -6,5 +6,29 @@
     "password_hash": "",
     "rol": "admin",
     "activo": true
+  },
+  {
+    "id": "USR-002",
+    "nombre": "Jeanfranco",
+    "correo": "jean@gmail.com",
+    "password_hash": "scrypt:32768:8:1$mIw6LeiNmE52evLv$47ae50203791bf720f2c5b82694c14704b94d77896b3c731515da7e4e4009ff24449d009ded2059707e29bbfc6902196067a6cda2c299df77d2d719c005d9ffa",
+    "rol": "cliente",
+    "activo": true
+  },
+  {
+    "id": "USR-003",
+    "nombre": "Andrea",
+    "correo": "andrea@gmail.com",
+    "password_hash": "scrypt:32768:8:1$gsKpXo9IrbDPazA2$14cc8ae209b3f040773391362530e11399fe777ee5aff9647feb33884d52148d19c2bce049451625bd607d464572d1f9441d14389bec7f41461c1786cdc18303",
+    "rol": "agente",
+    "activo": true
+  },
+  {
+    "id": "USR-004",
+    "nombre": "Daniel",
+    "correo": "daniel@gmail.com",
+    "password_hash": "scrypt:32768:8:1$WSDCMG8WsLix8VwV$5c8feb0ca3968acdab6e39e214ec58550c662762d92a57feb58d16eb72085d1f0d60994e8290c4055efd2d5e39a0a2303655fdd597a5815bbd2690274f743c59",
+    "rol": "cliente",
+    "activo": true
   }
 ]

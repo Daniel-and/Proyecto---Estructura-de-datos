@@ -10,3 +10,5 @@ venv/
 Thumbs.db
 
 Backups/
+# Respaldos locales con datos de prueba
+auditoria_backups/

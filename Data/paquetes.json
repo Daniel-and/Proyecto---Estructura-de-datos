@@ -1,1 +1,155 @@
-[]
+[
+  {
+    "id": "PAQ-001",
+    "nombre": "Machu Picchu Explorer",
+    "id_destino": "DST-001",
+    "servicios": [
+      "SER-001"
+    ],
+    "fecha_inicio": "2026-12-15",
+    "fecha_fin": "2026-12-17",
+    "duracion_dias": 3,
+    "precio_total": 1250,
+    "capacidad": 8,
+    "disponibles": 6,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-002",
+    "nombre": "Amazonas Profundo",
+    "id_destino": "DST-002",
+    "servicios": [
+      "SER-002"
+    ],
+    "fecha_inicio": "2026-12-20",
+    "fecha_fin": "2026-12-24",
+    "duracion_dias": 5,
+    "precio_total": 890,
+    "capacidad": 5,
+    "disponibles": 3,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-003",
+    "nombre": "Colca Canyon Trek",
+    "id_destino": "DST-003",
+    "servicios": [
+      "SER-003"
+    ],
+    "fecha_inicio": "2027-01-10",
+    "fecha_fin": "2027-01-12",
+    "duracion_dias": 3,
+    "precio_total": 650,
+    "capacidad": 0,
+    "disponibles": 0,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-004",
+    "nombre": "Montaña de 7 Colores",
+    "id_destino": "DST-004",
+    "servicios": [
+      "SER-004"
+    ],
+    "fecha_inicio": "2026-12-27",
+    "fecha_fin": "2026-12-29",
+    "duracion_dias": 3,
+    "precio_total": 420,
+    "capacidad": 10,
+    "disponibles": 9,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-005",
+    "nombre": "Aventura en el Titicaca",
+    "id_destino": "DST-005",
+    "servicios": [
+      "SER-005"
+    ],
+    "fecha_inicio": "2027-01-05",
+    "fecha_fin": "2027-01-07",
+    "duracion_dias": 3,
+    "precio_total": 560,
+    "capacidad": 7,
+    "disponibles": 6,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-006",
+    "nombre": "Lima Cultural",
+    "id_destino": "DST-006",
+    "servicios": [
+      "SER-006"
+    ],
+    "fecha_inicio": "2026-12-12",
+    "fecha_fin": "2026-12-13",
+    "duracion_dias": 2,
+    "precio_total": 180,
+    "capacidad": 15,
+    "disponibles": 15,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-007",
+    "nombre": "Misterios de Nazca",
+    "id_destino": "DST-007",
+    "servicios": [
+      "SER-007"
+    ],
+    "fecha_inicio": "2027-01-15",
+    "fecha_fin": "2027-01-17",
+    "duracion_dias": 3,
+    "precio_total": 740,
+    "capacidad": 4,
+    "disponibles": 4,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-008",
+    "nombre": "Paracas y Huacachina Explorer",
+    "id_destino": "DST-008",
+    "servicios": [
+      "SER-008"
+    ],
+    "fecha_inicio": "2026-12-19",
+    "fecha_fin": "2026-12-21",
+    "duracion_dias": 3,
+    "precio_total": 390,
+    "capacidad": 12,
+    "disponibles": 12,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-009",
+    "nombre": "Fortaleza de Kuélap",
+    "id_destino": "DST-009",
+    "servicios": [
+      "SER-009"
+    ],
+    "fecha_inicio": "2027-02-05",
+    "fecha_fin": "2027-02-07",
+    "duracion_dias": 3,
+    "precio_total": 680,
+    "capacidad": 0,
+    "disponibles": 0,
+    "estado": "activo"
+  },
+  {
+    "id": "PAQ-010",
+    "nombre": "Viaje",
+    "id_destino": "DST-010",
+    "servicios": [
+      "SER-010"
+    ],
+    "fecha_inicio": "2026-12-03",
+    "fecha_fin": "2026-12-06",
+    "duracion_dias": 4,
+    "precio_total": 150.0,
+    "capacidad": 5,
+    "disponibles": 5,
+    "estado": "activo",
+    "itinerario": "Almuerzo turístico",
+    "servicios_no_incluidos": "Wifi",
+    "recomendaciones": ""
+  }
+]

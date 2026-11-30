@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "SIM-98BF590205",
+    "reserva_id": 4,
+    "estado": "aprobado",
+    "proveedor": "simulacion_academica",
+    "importe": null,
+    "metodo": "yape",
+    "metodo_nombre": "Yape simulado",
+    "actualizado_en": "2026-11-29T22:08:08+00:00"
+  },
+  {
+    "id": "SIM-A2E9C18D84",
+    "reserva_id": 6,
+    "estado": "aprobado",
+    "proveedor": "simulacion_academica",
+    "importe": null,
+    "metodo": "yape",
+    "metodo_nombre": "Yape",
+    "actualizado_en": "2026-11-30T01:30:24+00:00"
+  },
+  {
+    "id": "SIM-0FC5C167BA",
+    "reserva_id": 7,
+    "estado": "aprobado",
+    "proveedor": "simulacion_academica",
+    "importe": null,
+    "metodo": "yape",
+    "metodo_nombre": "Yape",
+    "actualizado_en": "2026-11-30T01:37:47+00:00"
+  },
+  {
+    "id": "SIM-2D3037786E",
+    "reserva_id": 11,
+    "estado": "aprobado",
+    "proveedor": "simulacion_academica",
+    "importe": 420.0,
+    "metodo": "yape",
+    "metodo_nombre": "Yape",
+    "actualizado_en": "2026-11-30T02:17:23+00:00"
+  },
+  {
+    "id": "SIM-65D84F0C3E",
+    "reserva_id": 5,
+    "estado": "aprobado",
+    "proveedor": "simulacion_academica",
+    "importe": 890.0,
+    "metodo": "plin",
+    "metodo_nombre": "Plin",
+    "actualizado_en": "2026-11-30T02:44:57+00:00"
+  },
+  {
+    "id": "SIM-BE0D1C189D",
+    "reserva_id": 8,
+    "estado": "aprobado",
+    "proveedor": "simulacion_academica",
+    "importe": 560.0,
+    "metodo": "yape",
+    "metodo_nombre": "Yape",
+    "actualizado_en": "2026-11-30T05:14:51+00:00"
+  }
+]

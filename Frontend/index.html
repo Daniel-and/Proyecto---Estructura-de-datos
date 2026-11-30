@@ -14,7 +14,8 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="styles.css?v=20">
 
     <style>
         :root {
@@ -31,13 +32,24 @@
 
         html {
             scroll-behavior: smooth;
+            min-height: 100%;
         }
 
         body {
             margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             background: var(--fondo);
             color: var(--texto);
             font-family: "DM Sans", sans-serif;
+        }
+
+        /* El layout principal no debe depender de que el navegador conserve
+           el selector descendiente body > main al recalcular el viewport. */
+        main {
+            width: 100%;
+            flex: 1 0 auto;
         }
 
         h1,
@@ -56,14 +68,30 @@
             box-shadow: 0 2px 18px rgba(0, 0, 0, .06);
         }
 
+        .navbar-qhapaq > .container {width:min(1680px,94%);max-width:none;display:flex;justify-content:space-between;align-items:center}
+        main > section > .container {width:min(1520px,94%);max-width:none}
+        .footer > .container {width:min(1520px,94%);max-width:none}
+
         .marca {
             color: var(--verde-oscuro);
-            font-size: 1.6rem;
+            font-size: clamp(1.6rem, 1.7vw, 2rem);
             font-weight: 800;
         }
 
         .marca span {
             color: #d09b43;
+        }
+
+        /* El clic no deja un marco nativo alrededor del logotipo; el foco de
+           teclado sigue siendo visible y accesible. */
+        .navbar-qhapaq .marca:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .navbar-qhapaq .marca:focus-visible {
+            outline: 3px solid #d09b43;
+            outline-offset: 4px;
+            border-radius: 6px;
         }
 
         .nav-link {
@@ -73,20 +101,6 @@
 
         .nav-link:hover {
             color: var(--verde);
-        }
-
-        .btn-verde {
-            background: var(--verde);
-            border: 1px solid var(--verde);
-            border-radius: 999px;
-            color: white;
-            padding: 11px 22px;
-            font-weight: 700;
-        }
-
-        .btn-verde:hover {
-            background: var(--verde-oscuro);
-            color: white;
         }
 
         .hero {
@@ -100,8 +114,9 @@
         }
 
         .hero-content {
-            max-width: 700px;
-            padding: 90px 0;
+            width: min(100%, 820px);
+            max-width: min(820px, 54vw);
+            padding: clamp(70px, 6.5vw, 120px) 0;
         }
 
         .etiqueta {
@@ -121,9 +136,14 @@
         }
 
         .hero p {
-            font-size: 1.1rem;
+            font-size: clamp(1.1rem, 1.25vw, 1.35rem);
             line-height: 1.8;
-            max-width: 570px;
+            max-width: 680px;
+        }
+
+        .hero .btn {
+            font-size: clamp(1rem, 1.05vw, 1.15rem);
+            padding: clamp(11px, 1vw, 16px) clamp(22px, 1.6vw, 30px);
         }
 
         .seccion {
@@ -257,6 +277,7 @@
         }
 
         .footer {
+            margin-top: auto;
             padding: 45px 0 25px;
             background: #102f22;
             color: #dce9df;
@@ -323,6 +344,25 @@
             .destino-imagen {
                 height: 200px;
             }
+            .navbar-qhapaq > .container {width:100%;padding-left:18px!important;padding-right:18px!important}
+        }
+
+        /* Escala editorial para escritorios grandes: el contenido crece de
+           forma gradual sin desbordarse ni convertir la portada en una
+           columna demasiado ancha. */
+        @media (min-width: 1400px) {
+            .hero {
+                min-height: max(570px, calc(100vh - 81px));
+            }
+
+            .hero h1 {
+                font-size: clamp(5rem, 5.9vw, 6.5rem);
+            }
+
+            .hero-content {
+                padding-top: clamp(90px, 7vw, 130px);
+                padding-bottom: clamp(90px, 7vw, 130px);
+            }
         }
     </style>
 
@@ -332,7 +372,7 @@
       main > section { display:none; }
       main > section.pagina-activa { display:block; animation:entradaVista .22s ease-out; }
       @keyframes entradaVista { from {opacity:.35; transform:translateY(7px)} to {opacity:1; transform:none} }
-      .enlace-menu[hidden], .enlace-admin[hidden] {display:none!important}
+      .enlace-menu[hidden], .enlace-admin[hidden], .enlace-sesion[hidden], #sesionHeader[hidden], #btnAcceso[hidden] {display:none!important}
       #cuenta .formulario {min-height:100%}
       #formContacto textarea {resize:vertical}
       .mapa-destino {display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--verde);font-weight:700}
@@ -357,6 +397,19 @@
 .carrusel-editorial img {width:100%;height:220px;object-fit:cover}
 .carrusel-editorial .contenido {padding:26px}
 .btn-reserva-bloqueado {opacity:.7}
+        body > main {flex: 1 0 auto}
+        .banner {min-height: 265px;display:flex;flex-direction:column;justify-content:center}
+        .modal-app[hidden] {display:none!important}
+        .modal-app {position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;background:rgba(16,47,34,.64);opacity:0;pointer-events:none;transition:opacity .2s ease}
+        .modal-app.is-open {opacity:1;pointer-events:auto}
+        .modal-app-card {position:relative;width:min(560px,100%);max-height:min(760px,calc(100vh - 40px));overflow:auto;background:#fff;border:1px solid #e4ece5;border-radius:24px;padding:30px;box-shadow:0 24px 80px rgba(0,0,0,.24);transform:translateY(14px);transition:transform .2s ease}
+        .modal-app.is-open .modal-app-card {transform:none}
+        .modal-app-close {position:absolute;top:14px;right:16px;width:36px;height:36px;border:0;border-radius:50%;background:#eef5ef;color:#176b45;font-size:1.4rem;line-height:1}
+        .modal-app-close:hover {background:#dcecdf}
+        .modal-app-eyebrow {display:inline-block;color:#176b45;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+        .modal-app-actions {display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:24px}
+        .modal-app-actions .btn {min-width:120px}
+        @media(max-width:600px){.modal-app-card{padding:24px 20px;border-radius:18px}.modal-app-actions .btn{width:100%}}
 </style>
 <style>
 /* Acceso dividido: panel editorial lateral y formulario */
@@ -613,7 +666,198 @@ body.agent-mode #gestion .admin-heading .categoria{font-size:.68rem}
 body.agent-mode #gestion .admin-heading h2{font-family:"Playfair Display",serif;color:#174e37}
 body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
 @media(max-width:600px){body.agent-mode #gestion .admin-topbar{padding:16px 20px}body.agent-mode #gestion .admin-container{padding-top:24px}}
-</style></head>
+
+/* Rediseño visual aislado del panel privado. No afecta la navegación pública ni destino.html. */
+body.admin-mode #gestion .admin-container,
+body.agent-mode #gestion .admin-container{
+    width:min(1400px,calc(100% - clamp(28px,6vw,96px)));
+    max-width:1400px;
+    margin-inline:auto;
+    padding-top:clamp(28px,4vw,52px);
+}
+body.admin-mode #gestion .admin-heading,
+body.agent-mode #gestion .admin-heading{
+    padding:0 0 28px;
+    margin-bottom:30px;
+}
+body.admin-mode #gestion .admin-heading p,
+body.agent-mode #gestion .admin-heading p{max-width:720px;font-size:1.02rem}
+body.admin-mode #gestion .admin-panel,
+body.agent-mode #gestion .admin-panel{width:100%}
+body.admin-mode #gestion .admin-section-title,
+body.agent-mode #gestion .admin-section-title{
+    margin-bottom:22px;
+    padding:20px 24px;
+    border:1px solid #e1e9e1;
+    border-radius:18px;
+    background:linear-gradient(135deg,#fff,#f7fbf7);
+}
+body.admin-mode #gestion .admin-section-title p,
+body.agent-mode #gestion .admin-section-title p{margin-bottom:0}
+body.admin-mode #gestion .admin-panel > .col-lg-4,
+body.admin-mode #gestion .admin-panel > .col-12,
+body.agent-mode #gestion .admin-panel > .col-lg-4,
+body.agent-mode #gestion .admin-panel > .col-12{
+    width:100%;
+    max-width:none;
+    padding-inline:0;
+}
+body.admin-mode #gestion .admin-panel .formulario,
+body.agent-mode #gestion .admin-panel .formulario{
+    padding:clamp(22px,2.5vw,34px);
+    border-radius:20px;
+    box-shadow:0 12px 32px rgba(20,55,38,.07);
+}
+body.admin-mode #gestion .admin-panel .formulario > h3,
+body.agent-mode #gestion .admin-panel .formulario > h3{margin-bottom:22px}
+body.admin-mode #gestion #formDestinoAdmin,
+body.admin-mode #gestion #formServicioAdmin,
+body.admin-mode #gestion #formPaqueteAdmin,
+body.agent-mode #gestion #formDestinoAdmin,
+body.agent-mode #gestion #formServicioAdmin,
+body.agent-mode #gestion #formPaqueteAdmin{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 20px;
+    align-content:start;
+}
+body.admin-mode #gestion #formDestinoAdmin > *,
+body.admin-mode #gestion #formServicioAdmin > *,
+body.admin-mode #gestion #formPaqueteAdmin > *,
+body.agent-mode #gestion #formDestinoAdmin > *,
+body.agent-mode #gestion #formServicioAdmin > *,
+body.agent-mode #gestion #formPaqueteAdmin > *{margin:0!important;min-width:0}
+body.admin-mode #gestion #formDestinoAdmin > h3,
+body.admin-mode #gestion #formDestinoAdmin > textarea,
+body.admin-mode #gestion #formDestinoAdmin > .row,
+body.admin-mode #gestion #formDestinoAdmin > .border-top,
+body.admin-mode #gestion #formDestinoAdmin > button,
+body.admin-mode #gestion #formServicioAdmin > h3,
+body.admin-mode #gestion #formServicioAdmin > .row,
+body.admin-mode #gestion #formServicioAdmin > button,
+body.admin-mode #gestion #formPaqueteAdmin > h3,
+body.admin-mode #gestion #formPaqueteAdmin > #adminServiciosPaquete,
+body.admin-mode #gestion #formPaqueteAdmin > .row,
+body.admin-mode #gestion #formPaqueteAdmin > textarea,
+body.admin-mode #gestion #formPaqueteAdmin > button,
+body.agent-mode #gestion #formDestinoAdmin > h3,
+body.agent-mode #gestion #formDestinoAdmin > textarea,
+body.agent-mode #gestion #formDestinoAdmin > .row,
+body.agent-mode #gestion #formDestinoAdmin > .border-top,
+body.agent-mode #gestion #formDestinoAdmin > button,
+body.agent-mode #gestion #formServicioAdmin > h3,
+body.agent-mode #gestion #formServicioAdmin > .row,
+body.agent-mode #gestion #formServicioAdmin > button,
+body.agent-mode #gestion #formPaqueteAdmin > h3,
+body.agent-mode #gestion #formPaqueteAdmin > #adminServiciosPaquete,
+body.agent-mode #gestion #formPaqueteAdmin > .row,
+body.agent-mode #gestion #formPaqueteAdmin > textarea,
+body.agent-mode #gestion #formPaqueteAdmin > button{grid-column:1/-1}
+body.admin-mode #gestion #formDestinoAdmin > .border-top,
+body.agent-mode #gestion #formDestinoAdmin > .border-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+body.admin-mode #gestion #formDestinoAdmin > .border-top > *,
+body.agent-mode #gestion #formDestinoAdmin > .border-top > *{grid-column:1/-1}
+body.admin-mode #gestion #formDestinoAdmin > .border-top .row,
+body.agent-mode #gestion #formDestinoAdmin > .border-top .row{margin:0}
+body.admin-mode #gestion #formDestinoAdmin > .border-top .row > *,
+body.agent-mode #gestion #formDestinoAdmin > .border-top .row > *{padding-inline:0}
+body.admin-mode #gestion #formPaqueteAdmin #adminServiciosPaquete,
+body.agent-mode #gestion #formPaqueteAdmin #adminServiciosPaquete{min-height:150px!important}
+body.admin-mode #gestion #formDestinoAdmin > button,
+body.admin-mode #gestion #formServicioAdmin > button,
+body.admin-mode #gestion #formPaqueteAdmin > button,
+body.agent-mode #gestion #formDestinoAdmin > button,
+body.agent-mode #gestion #formServicioAdmin > button,
+body.agent-mode #gestion #formPaqueteAdmin > button{width:min(100%,280px)!important;justify-self:end}
+body.admin-mode #gestion #tablaDestinosAdmin,
+body.agent-mode #gestion #tablaDestinosAdmin{margin-top:24px}
+body.admin-mode #gestion #formClienteAdmin .row,
+body.admin-mode #gestion #formUsuarioAdmin .row,
+body.agent-mode #gestion #formClienteAdmin .row,
+body.agent-mode #gestion #formUsuarioAdmin .row{
+    display:grid;
+    grid-template-columns:2fr 1.25fr 1.35fr 2fr 1.15fr;
+    gap:14px;
+    margin:0;
+}
+body.admin-mode #gestion #formClienteAdmin .row > *,
+body.admin-mode #gestion #formUsuarioAdmin .row > *,
+body.agent-mode #gestion #formClienteAdmin .row > *,
+body.agent-mode #gestion #formUsuarioAdmin .row > *{width:100%;padding:0}
+body.admin-mode #gestion #formClienteAdmin > button{margin-top:20px!important}
+body.admin-mode #gestion #formUsuarioAdmin .row{grid-template-columns:1.4fr 1.8fr 1.5fr 1.2fr .8fr}
+body.agent-mode #gestion #formClienteAdmin > button{margin-top:20px!important}
+body.admin-mode #gestion #filtroReportesAdmin .row,
+body.agent-mode #gestion #filtroReportesAdmin .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:0}
+body.admin-mode #gestion #filtroReportesAdmin .row > *,
+body.agent-mode #gestion #filtroReportesAdmin .row > *{width:100%;padding:0}
+body.admin-mode #gestion .table-responsive,
+body.agent-mode #gestion .table-responsive{border-radius:14px}
+body.admin-mode #gestion .table,
+body.agent-mode #gestion .table{min-width:760px;margin-bottom:0}
+body.admin-mode #gestion .table thead th,
+body.agent-mode #gestion .table thead th{background:#f1f7f1;color:#315d45;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+body.admin-mode #gestion .table tbody tr:hover,
+body.agent-mode #gestion .table tbody tr:hover{background:#f8fbf8}
+body.admin-mode #gestion #adminIndicadores > *,
+body.agent-mode #gestion #adminIndicadores > *{min-width:220px;flex:1 1 220px}
+body.admin-mode #gestion #adminIndicadores,
+body.agent-mode #gestion #adminIndicadores{display:flex;flex-wrap:wrap}
+body.admin-mode #gestion .admin-panel > .formulario:not(.table-responsive),
+body.agent-mode #gestion .admin-panel > .formulario:not(.table-responsive){margin-bottom:24px}
+@media(max-width:900px){
+    body.admin-mode #gestion #formClienteAdmin .row,
+    body.admin-mode #gestion #formUsuarioAdmin .row,
+    body.agent-mode #gestion #formClienteAdmin .row,
+    body.agent-mode #gestion #formUsuarioAdmin .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    body.admin-mode #gestion #filtroReportesAdmin .row,
+    body.agent-mode #gestion #filtroReportesAdmin .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+    body.admin-mode #gestion .admin-container,
+    body.agent-mode #gestion .admin-container{width:calc(100% - 28px)}
+    body.admin-mode #gestion #formDestinoAdmin,
+    body.admin-mode #gestion #formServicioAdmin,
+    body.admin-mode #gestion #formPaqueteAdmin,
+    body.agent-mode #gestion #formDestinoAdmin,
+    body.agent-mode #gestion #formServicioAdmin,
+    body.agent-mode #gestion #formPaqueteAdmin,
+    body.admin-mode #gestion #formDestinoAdmin > .border-top,
+    body.agent-mode #gestion #formDestinoAdmin > .border-top{grid-template-columns:1fr}
+    body.admin-mode #gestion #formClienteAdmin .row,
+    body.admin-mode #gestion #formUsuarioAdmin .row,
+    body.agent-mode #gestion #formClienteAdmin .row,
+    body.agent-mode #gestion #formUsuarioAdmin .row,
+    body.admin-mode #gestion #filtroReportesAdmin .row,
+    body.agent-mode #gestion #filtroReportesAdmin .row{grid-template-columns:1fr}
+    body.admin-mode #gestion #formDestinoAdmin > button,
+    body.admin-mode #gestion #formServicioAdmin > button,
+    body.admin-mode #gestion #formPaqueteAdmin > button,
+    body.agent-mode #gestion #formDestinoAdmin > button,
+    body.agent-mode #gestion #formServicioAdmin > button,
+    body.agent-mode #gestion #formPaqueteAdmin > button{width:100%!important;justify-self:stretch}
+}
+        .qhapaq-profile { position:relative; }
+        .qhapaq-profile-trigger { display:flex; align-items:center; gap:8px; border:1px solid #cfe0d3; background:#fff; color:#123d2b; border-radius:999px; padding:5px 11px 5px 6px; font-weight:700; }
+        .qhapaq-avatar { width:32px; height:32px; display:grid; place-items:center; flex:0 0 32px; border-radius:50%; background:#176b45; color:#fff; font-size:.9rem; font-weight:800; overflow:hidden; }
+        .qhapaq-profile-name { max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .qhapaq-profile-chevron { font-size:1.1rem; line-height:1; transition:transform .2s ease; }
+        .qhapaq-profile.is-open .qhapaq-profile-chevron { transform:rotate(180deg); }
+        .qhapaq-profile-menu { position:absolute; right:0; top:calc(100% + 10px); width:250px; padding:9px; background:#fff; border:1px solid #dce9df; border-radius:16px; box-shadow:0 18px 42px rgba(18,61,43,.18); z-index:30; }
+        .qhapaq-profile-menu[hidden] { display:none!important; }
+        .qhapaq-profile-menu [hidden] { display:none!important; }
+        .qhapaq-profile-menu a, .qhapaq-profile-menu button { display:block; width:100%; padding:10px 12px; border:0; border-radius:10px; background:transparent; color:#234332; text-align:left; text-decoration:none; font:inherit; font-size:.92rem; }
+        .qhapaq-profile-menu a:hover, .qhapaq-profile-menu button:hover { background:#edf6ef; color:#176b45; }
+        .qhapaq-profile-summary { display:flex; align-items:center; gap:10px; padding:8px 8px 12px; }
+        .qhapaq-profile-summary strong, .qhapaq-profile-summary small { display:block; }
+        .qhapaq-profile-summary small { margin-top:2px; color:#718078; text-transform:capitalize; }
+        .qhapaq-profile-separator { height:1px; margin:7px 4px; background:#e3ece4; }
+        .qhapaq-profile-menu button { color:#a23d3d; }
+        #btnPerfilHeader, #sesionHeader > #btnCerrarSesion { display:none!important; }
+        body.modo-oscuro .qhapaq-profile-trigger, body.modo-oscuro .qhapaq-profile-menu { background:#1a2920; color:#e5eee7; border-color:#34483a; }
+        body.modo-oscuro .qhapaq-profile-menu a { color:#e5eee7; }
+        body.modo-oscuro .qhapaq-profile-menu a:hover { background:#263b2c; }
+    </style></head>
 
 <body>
     <!-- Navegación -->
@@ -638,7 +882,30 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                 <button class="btn-tema" type="button" id="botonTema" aria-label="Cambiar tema" title="Cambiar tema">
                     ☾
                 </button>
-                <a class="btn btn-verde d-none d-sm-inline-block" href="#cuenta" id="btnAcceso">Iniciar sesión</a>
+                <a class="btn btn-verde" href="#cuenta" id="btnAcceso">Iniciar sesión</a>
+                <div class="d-flex align-items-center gap-2" id="sesionHeader" hidden>
+                    <div class="qhapaq-profile">
+                        <button class="qhapaq-profile-trigger" type="button" id="profileTrigger" aria-haspopup="true" aria-expanded="false">
+                            <span class="qhapaq-avatar" id="profileAvatar" aria-hidden="true"></span>
+                            <span class="qhapaq-profile-name" id="nombrePerfilHeader"></span>
+                            <span class="qhapaq-profile-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <div class="qhapaq-profile-menu" id="profileMenu" role="menu" hidden>
+                            <div class="qhapaq-profile-summary"><span class="qhapaq-avatar" id="profileAvatarMenu" aria-hidden="true"></span><span><strong id="profileMenuName"></strong><small id="profileMenuRole"></small></span></div>
+                            <a class="qhapaq-client-option" href="#cuenta" role="menuitem">Mi perfil</a>
+                            <a class="qhapaq-client-option" href="#mis-reservas" role="menuitem">Mis reservas</a>
+                            <a class="qhapaq-client-option" href="#pago" role="menuitem">Mis pagos</a>
+                            <a class="qhapaq-client-option" href="#cuenta" role="menuitem">ConfiguraciÃ³n de cuenta</a>
+                            <a class="qhapaq-staff-option" href="#gestion" role="menuitem" hidden>AdministraciÃ³n</a>
+                            <div class="qhapaq-profile-separator"></div>
+                            <button type="button" id="profileLogout" role="menuitem">Cerrar sesiÃ³n</button>
+                        </div>
+                    </div>
+                    <a class="btn btn-outline-success btn-usuario-header" href="#mis-reservas" id="btnPerfilHeader">
+                        <span aria-hidden="true">◉</span> <span id="nombreUsuarioHeader"></span>
+                    </a>
+                    <button class="btn btn-outline-secondary" type="button" id="btnCerrarSesion">Cerrar sesión</button>
+                </div>
             </div>
         </div>
     </nav>
@@ -682,11 +949,7 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
             Promociones
         </a>
 
-        <a href="#reservar" class="enlace-menu">
-            Reservar viaje
-        </a>
-
-        <a href="#mis-reservas" class="enlace-menu">Mis reservas</a>
+        <a href="#mis-reservas" class="enlace-menu enlace-sesion" hidden>Mis reservas</a>
         <a href="#gestion" class="enlace-menu enlace-admin" hidden>Administración</a>
         <a href="#actores" class="enlace-menu">Tipos de usuario</a>
         <a href="#contacto" class="enlace-menu">
@@ -813,7 +1076,7 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                             con información clara sobre los destinos, sus precios y la
                             disponibilidad de cada experiencia.
                         </p>
-                        <a href="#reservar" class="btn btn-verde mt-3">Planificar mi viaje</a>
+                        <a href="#destinos" class="btn btn-verde mt-3">Explorar destinos</a>
                     </div>
                     <div class="col-lg-6">
                         <img class="img-fluid rounded-4 shadow"
@@ -862,10 +1125,10 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
         <!-- Banner -->
         <section class="container mb-5" id="promociones">
             <div class="banner">
-                <span class="etiqueta">TU SIGUIENTE HISTORIA</span>
-                <h2 class="display-5 fw-bold mt-2">El Perú te espera.</h2>
-                <p class="mt-3 mb-4">Elige un destino, prepara tu mochila y comienza a explorar.</p>
-                <a href="#destinos" class="btn btn-light rounded-pill px-4 py-3 fw-bold">Ver destinos</a>
+                <span class="etiqueta">OPORTUNIDADES DE VIAJE</span>
+                <h2 class="display-5 fw-bold mt-2">Explora las experiencias disponibles.</h2>
+                <p class="mt-3 mb-4">En este momento no hay promociones registradas. Consulta nuestros destinos y paquetes vigentes para planificar tu próxima salida.</p>
+                <a href="#destinos" class="btn btn-light rounded-pill px-4 py-3 fw-bold">Explorar destinos</a>
             </div>
         </section>
 
@@ -979,7 +1242,7 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                         <span></span><span></span><span></span>
                     </button>
                     <div class="admin-brand">Qhapaq<span>.</span>Travel <small>ADMINISTRACIÓN</small></div>
-                    <button type="button" class="btn btn-outline-success rounded-pill px-3" id="volverMenuPrincipal">← Menú principal</button>
+                    <button type="button" class="btn btn-outline-success rounded-pill px-3" id="volverMenuPrincipal">← Inicio del panel</button>
                 </div>
                 <div class="admin-session">
                     <span id="adminNombreSesion">Administrador</span>
@@ -1028,14 +1291,15 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                 </div>
                 <div class="admin-panel" data-admin-panel="paquetes">
                     <div class="admin-section-title"><div><h3>Paquetes turísticos</h3><p>Combina servicios y define periodos y capacidad.</p></div></div>
-                    <div class="col-lg-4"><form class="formulario h-100" id="formPaqueteAdmin"><h3 class="h5 fw-bold">Nuevo paquete</h3><input class="form-control mb-2" name="nombre" placeholder="Nombre del paquete" required><select class="form-select mb-2" name="id_destino" id="adminDestinoPaquete" required></select><select class="form-select mb-2" name="servicios" id="adminServiciosPaquete" multiple required aria-label="Servicios del paquete" style="min-height:100px"></select><div class="row"><div class="col"><label class="small">Desde</label><input class="form-control mb-2" name="fecha_inicio" type="date" required></div><div class="col"><label class="small">Hasta</label><input class="form-control mb-2" name="fecha_fin" type="date" required></div></div><input class="form-control mb-2" name="capacidad" type="number" min="0" placeholder="Capacidad"><button class="btn btn-verde w-100">Crear paquete</button></form></div>
+                    <div class="col-lg-4"><form class="formulario h-100" id="formPaqueteAdmin"><h3 class="h5 fw-bold">Nuevo paquete</h3><input class="form-control mb-2" name="nombre" placeholder="Nombre del paquete" required><select class="form-select mb-2" name="id_destino" id="adminDestinoPaquete" required></select><select class="form-select mb-2" name="servicios" id="adminServiciosPaquete" multiple required aria-label="Servicios del paquete" style="min-height:100px"></select><div class="row"><div class="col"><label class="small">Desde</label><input class="form-control mb-2" name="fecha_inicio" type="date" required></div><div class="col"><label class="small">Hasta</label><input class="form-control mb-2" name="fecha_fin" type="date" required></div></div><input class="form-control mb-2" name="capacidad" type="number" min="0" placeholder="Capacidad"><textarea class="form-control mb-2" name="itinerario" placeholder="Itinerario administrable"></textarea><textarea class="form-control mb-2" name="servicios_no_incluidos" placeholder="Servicios no incluidos (opcional)"></textarea><textarea class="form-control mb-2" name="recomendaciones" placeholder="Recomendaciones (opcional)"></textarea><button class="btn btn-verde w-100">Crear paquete</button></form></div>
+                    <div class="col-12"><div class="formulario table-responsive"><h3 class="h5 fw-bold">Paquetes publicados</h3><table class="table align-middle"><thead><tr><th>Paquete</th><th>Salida y retorno</th><th>Duración</th><th>Cupos</th><th>Estado</th><th></th></tr></thead><tbody id="tablaPaquetesAdmin"></tbody></table></div></div>
                 </div>
                 <div class="admin-panel" data-admin-panel="clientes">
                     <div class="admin-section-title"><div><h3>Clientes</h3><p>Registro, búsqueda y actualización de clientes.</p></div><button class="btn btn-outline-success" type="button" id="recargarClientes">Actualizar</button></div>
                     <form class="formulario mb-4" id="formClienteAdmin"><div class="row g-2"><div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre completo" required></div><div class="col-md-2"><input class="form-control" name="documento" placeholder="Documento" required></div><div class="col-md-2"><input class="form-control" name="telefono" placeholder="Celular peruano" pattern="9[0-9]{8}" maxlength="9" required></div><div class="col-md-3"><input class="form-control" name="correo" type="email" placeholder="Correo" required></div><div class="col-md-2"><select class="form-select" name="tipo"><option value="regular">Regular</option><option value="frecuente">Frecuente</option><option value="vip">VIP</option></select></div></div><button class="btn btn-verde mt-3">Registrar cliente</button></form>
                     <input id="buscarClienteAdmin" class="form-control mb-3" placeholder="Buscar por nombre o documento"><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Cliente</th><th>Documento</th><th>Contacto</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaClientesAdmin"></tbody></table></div>
                 </div>
-                <div class="admin-panel" data-admin-panel="reservas"><div class="admin-section-title"><div><h3>Reservas</h3><p>Consulta, filtra y cancela reservas registradas.</p></div><button class="btn btn-outline-success" id="recargarReservas" type="button">Actualizar</button></div><select id="filtroEstadoReservas" class="form-select mb-3" style="max-width:260px"><option value="">Todos los estados</option><option value="confirmada">Confirmadas</option><option value="pendiente">Pendientes</option><option value="cancelada">Canceladas</option></select><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Código</th><th>Cliente</th><th>Destino/paquete</th><th>Fecha</th><th>Viajeros</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tablaReservasAdmin"></tbody></table></div></div>
+                <div class="admin-panel" data-admin-panel="reservas"><div class="admin-section-title"><div><h3>Reservas</h3><p>Consulta, filtra y cancela reservas registradas.</p></div><button class="btn btn-outline-success" id="recargarReservas" type="button">Actualizar</button></div><select id="filtroEstadoReservas" class="form-select mb-3" style="max-width:260px"><option value="">Todos los estados</option><option value="confirmada">Confirmadas</option><option value="pendiente_pago">Pendientes de pago</option><option value="pago_rechazado">Pago rechazado</option><option value="pendiente_revision">Pendientes de revisión</option><option value="cancelada">Canceladas</option></select><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Código</th><th>Cliente</th><th>Destino/paquete</th><th>Fecha</th><th>Viajeros</th><th>Reserva</th><th>Pago</th><th>Acción</th></tr></thead><tbody id="tablaReservasAdmin"></tbody></table></div></div>
                 <div class="admin-panel" data-admin-panel="espera"><div class="admin-section-title"><div><h3>Lista de espera</h3><p>Solicitudes ordenadas por prioridad y antigüedad.</p></div><button class="btn btn-outline-success" id="recargarEspera" type="button">Actualizar</button></div><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Cliente</th><th>Paquete</th><th>Fecha</th><th>Viajeros</th><th>Prioridad</th></tr></thead><tbody id="tablaEsperaAdmin"></tbody></table></div></div>
                 <div class="admin-panel" data-admin-panel="reportes"><div class="admin-section-title"><div><h3>Reportes</h3><p>Resumen de reservas por periodo, destino y estado.</p></div></div><form id="filtroReportesAdmin" class="formulario mb-3"><div class="row g-2"><div class="col-md-4"><label class="form-label">Desde</label><input type="date" name="desde" class="form-control"></div><div class="col-md-4"><label class="form-label">Hasta</label><input type="date" name="hasta" class="form-control"></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-verde w-100">Generar reporte</button></div></div></form><div id="contenidoReportesAdmin" class="row g-3"></div></div>
                 <div class="admin-panel" data-admin-panel="usuarios"><div class="admin-section-title"><div><h3>Usuarios del sistema</h3><p>Altas, cambios de rol y desactivación de cuentas. Solo administrador.</p></div><button class="btn btn-outline-success" id="recargarUsuarios" type="button">Actualizar</button></div><form id="formUsuarioAdmin" class="formulario mb-4"><div class="row g-2"><div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre" required></div><div class="col-md-3"><input class="form-control" name="correo" type="email" placeholder="Correo" required></div><div class="col-md-3"><input class="form-control" name="clave" type="password" minlength="8" placeholder="Contraseña (8 caracteres)" required></div><div class="col-md-2"><select class="form-select" name="rol"><option value="agente">Agente de ventas</option><option value="admin">Administrador</option></select></div><div class="col-md-1"><button class="btn btn-verde w-100">Crear</button></div></div></form><div class="formulario table-responsive"><table class="table align-middle"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tablaUsuariosAdmin"></tbody></table></div></div>
@@ -1072,12 +1336,6 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                             <button class="btn btn-verde w-100 mt-4 py-3" type="submit">Iniciar sesión</button>
                             <div id="mensajeLogin" class="alert mt-3 mb-0" hidden></div>
                         </form>
-                        <div class="small mt-3 p-3 rounded" style="background:#eef5ef;color:#244b38;">
-                            <strong>Acceso de administrador (demo):</strong><br>
-                            Correo: <code>admin@qhapaqtravel.pe</code><br>
-                            Contraseña: <code>QhapaqAdmin2026!</code><br>
-                            <span>El servidor Flask debe estar activo para iniciar sesión.</span>
-                        </div>
                         <p class="auth-switch">¿No tienes una cuenta? <button type="button" id="mostrarRegistro">Crear cuenta</button></p>
                     </div>
                     <div id="panelRegistro" hidden>
@@ -1102,18 +1360,17 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
             </div>
         </section>
 
-        <!-- Pago simulado -->
+        <!-- Estado del pago: el checkout real se inicia desde la página del destino. -->
         <section class="seccion" id="pago">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-8">
                         <form class="formulario" id="formPago">
                             <span class="categoria">PASO FINAL</span><h2 class="titulo-seccion mt-3">Pago de reserva</h2>
-                            <p class="subtitulo">Selecciona un método para simular la confirmación. No se realizará ningún cobro real ni se solicitarán datos bancarios.</p>
+                            <p class="subtitulo">El proceso de pago se inicia dentro de la página del destino, después de registrar la solicitud.</p>
                             <div class="resumen-reserva mb-4"><div class="d-flex justify-content-between"><span>Reserva seleccionada</span><strong id="pagoDestino">Aún no hay reserva</strong></div><div class="d-flex justify-content-between mt-2"><span>Total</span><strong class="total-estimado" id="pagoTotal">S/ 0</strong></div></div>
-                            <label class="form-label fw-semibold" for="metodoPago">Método de pago de demostración</label>
-                            <select class="form-select" id="metodoPago"><option value="Tarjeta (simulación)">Tarjeta (simulación)</option><option value="Yape (simulación)">Yape (simulación)</option><option value="Pago en agencia (simulación)">Pago en agencia (simulación)</option></select>
-                            <button class="btn btn-verde w-100 mt-4" id="confirmarPago" type="submit" disabled>Confirmar pago simulado</button>
+                            <p class="text-secondary mb-0">El pago se gestiona únicamente dentro de la página del destino después de registrar una solicitud.</p>
+                            <button class="btn btn-verde w-100 mt-4" id="confirmarPago" type="submit" disabled>Continuar al checkout seguro</button>
                             <div id="mensajePago" class="alert mt-3 mb-0" hidden></div>
                         </form>
                     </div>
@@ -1174,7 +1431,7 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                     <h3 class="h6 fw-bold">Explora</h3>
                     <p><a href="#destinos">Destinos</a></p>
                     <p><a href="#nosotros">Nosotros</a></p>
-                    <p><a href="#reservar">Reservas</a></p>
+                    <p><a href="#mis-reservas" class="enlace-sesion" hidden>Mis reservas</a></p>
                 </div>
                 <div class="col-md-3">
                     <h3 class="h6 fw-bold">Información</h3>
@@ -1189,10 +1446,26 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
         </div>
     </footer>
 
+    <div id="modalApp" class="modal-app" hidden aria-hidden="true">
+        <div class="modal-app-card" role="dialog" aria-modal="true" aria-labelledby="modalAppTitle">
+            <button type="button" class="modal-app-close" id="modalAppClose" aria-label="Cerrar">&times;</button>
+            <span class="modal-app-eyebrow" id="modalAppEyebrow">Qhapaq Travel</span>
+            <h2 class="h3 mb-2" id="modalAppTitle"></h2>
+            <p class="text-secondary mb-0" id="modalAppMessage"></p>
+            <div id="modalAppFields" class="mt-4"></div>
+            <div id="modalAppActions" class="modal-app-actions"></div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <script>
-        const API_URL = window.QHAPAQ_API_URL || "";
+        const API_URL = window.QHAPAQ_API_URL || (
+            location.protocol === "file:" || ["5500", "5501", "5502"].includes(location.port)
+                ? "http://127.0.0.1:5055"
+                : location.origin
+        );
 
 
         const menuLateral = document.getElementById("menuLateral");
@@ -1272,6 +1545,26 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
             });
         }
 
+        function imagenURLDestino(valor) {
+            const url = typeof valor === "string" ? valor.trim() : "";
+            return /^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(url) ? url : "";
+        }
+
+        function imagenPortadaDestino(destino) {
+            const galeria = Array.isArray(destino?.galeria) ? destino.galeria : [];
+            const obtenerImagen = entrada => {
+                if (typeof entrada === "string") return imagenURLDestino(entrada);
+                return imagenURLDestino(entrada?.url || entrada?.src || entrada?.imagen);
+            };
+            const portada = galeria.find(entrada => entrada && typeof entrada === "object" && entrada.portada && obtenerImagen(entrada));
+            if (portada) return obtenerImagen(portada);
+
+            const independiente = imagenURLDestino(destino?.imagen);
+            if (independiente) return independiente;
+
+            return galeria.map(obtenerImagen).find(Boolean) || "";
+        }
+
         function mostrarDestinos(destinos) {
             const busqueda = document.getElementById("buscarDestino").value
                 .trim().toLowerCase();
@@ -1311,7 +1604,7 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
 
             listaDestinos.innerHTML = filtrados.map(destino => {
                 const agotado = Number(destino.disponibles) <= 0;
-                const imagen = destino.imagen || "";
+                const imagen = imagenPortadaDestino(destino);
                 const estado = agotado ? "Agotado" : "Disponible";
 
                 return `
@@ -1345,28 +1638,14 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                                 </p>
 
                                 <a class="btn btn-outline-success rounded-pill w-100 mb-2"
-                                   href="destino.html?id=${encodeURIComponent(destino.id)}" target="_blank" rel="noopener">
+                                   href="destino.html?id=${encodeURIComponent(destino.id)}">
                                     Explorar este lugar ↗
                                 </a>
-                                <button class="btn btn-verde w-100"
-                                        type="button"
-                                        data-reservar="${escaparHTML(destino.id)}">
-                                    ${agotado ? "Unirme a la espera" : "Reservar destino"}
-                                </button>
                             </div>
                         </article>
                     </div>`;
             }).join("");
 
-            listaDestinos.querySelectorAll("[data-reservar]").forEach(boton => {
-                boton.addEventListener("click", () => {
-                    selectorDestino.value = boton.dataset.reservar;
-                    document.getElementById("reservar").scrollIntoView({
-                        behavior: "smooth"
-                    });
-                    document.getElementById("cliente").focus({ preventScroll: true });
-                });
-            });
         }
 
         async function cargarDatos() {
@@ -1564,13 +1843,9 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                 mensaje.textContent = resultado.mensaje || "Solicitud procesada.";
                 mensaje.style.display = "block";
 
-                const destinoSeleccionado = destinosCargados.find(item => String(item.id) === String(idDestino));
-                const totalReserva = Number(destinoSeleccionado?.precio || 0) * viajeros;
-                window.reservaPendientePago = { destino: destinoSeleccionado?.nombre || idDestino, total: totalReserva, id: resultado.reserva?.id || resultado.id || null };
-                document.getElementById("pagoDestino").textContent = window.reservaPendientePago.destino;
-                document.getElementById("pagoTotal").textContent = formatoPrecio(totalReserva);
-                document.getElementById("confirmarPago").disabled = false;
-                document.getElementById("pago").scrollIntoView({ behavior: "smooth" });
+                if (resultado.pago_error) {
+                    mensaje.innerHTML += `<div class="small mt-2">${escaparHTML(resultado.pago_error)}</div>`;
+                }
                 await cargarDatos();
 
             } catch (error) {
@@ -1598,6 +1873,46 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
         // Autenticación real contra Flask. El token se conserva para las operaciones protegidas.
         const tokenKey = "qhapaq_token";
         const authHeaders = () => ({ "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem(tokenKey) || ""}` });
+        const modalApp = document.getElementById("modalApp");
+        const modalAppCard = modalApp.querySelector(".modal-app-card");
+        const modalAppClose = document.getElementById("modalAppClose");
+        let modalResolver = null;
+        function cerrarModalApp(resultado = { confirmed: false }) {
+            if (!modalApp || !modalResolver) return;
+            const resolver = modalResolver;
+            modalResolver = null;
+            modalApp.classList.remove("is-open");
+            modalApp.setAttribute("aria-hidden", "true");
+            setTimeout(() => { modalApp.hidden = true; }, 180);
+            resolver(resultado);
+        }
+        function abrirModalApp({title, message = "", fields = [], confirmText = "Confirmar", cancelText = "Cancelar", danger = false, eyebrow = "Qhapaq Travel"}) {
+            return new Promise(resolve => {
+                modalResolver = resolve;
+                document.getElementById("modalAppEyebrow").textContent = eyebrow;
+                document.getElementById("modalAppTitle").textContent = title;
+                document.getElementById("modalAppMessage").textContent = message;
+                const fieldsBox = document.getElementById("modalAppFields");
+                fieldsBox.innerHTML = fields.map(field => `<div class="mb-3"><label class="form-label fw-semibold" for="modalField_${escaparHTML(field.name)}">${escaparHTML(field.label)}</label><input class="form-control" id="modalField_${escaparHTML(field.name)}" name="${escaparHTML(field.name)}" type="${field.type || "text"}" value="${escaparHTML(field.value ?? "")}" ${field.required === false ? "" : "required"} ${field.min !== undefined ? `min="${field.min}"` : ""}></div>`).join("");
+                const actions = document.getElementById("modalAppActions");
+                actions.innerHTML = `<button type="button" class="btn btn-outline-secondary" id="modalAppCancel">${escaparHTML(cancelText)}</button><button type="button" class="btn ${danger ? "btn-danger" : "btn-verde"}" id="modalAppConfirm">${escaparHTML(confirmText)}</button>`;
+                modalApp.hidden = false;
+                requestAnimationFrame(() => modalApp.classList.add("is-open"));
+                document.getElementById("modalAppCancel").onclick = () => cerrarModalApp();
+                document.getElementById("modalAppConfirm").onclick = () => {
+                    const values = Object.fromEntries(fields.map(field => [field.name, document.getElementById(`modalField_${field.name}`)?.value ?? ""]));
+                    cerrarModalApp({confirmed: true, values});
+                };
+                const firstField = fields[0] && document.getElementById(`modalField_${fields[0].name}`);
+                (firstField || document.getElementById("modalAppConfirm")).focus();
+            });
+        }
+        function mostrarModalMensaje(title, message, danger = false) {
+            return abrirModalApp({title, message, confirmText: "Entendido", cancelText: "Cerrar", danger, eyebrow: danger ? "Aviso" : "Qhapaq Travel"}).then(() => undefined);
+        }
+        modalAppClose.addEventListener("click", () => cerrarModalApp());
+        modalApp.addEventListener("click", event => { if (event.target === modalApp) cerrarModalApp(); });
+        document.addEventListener("keydown", event => { if (event.key === "Escape" && modalResolver) cerrarModalApp(); });
         document.getElementById("formRegistro").addEventListener("submit", async e => {
             e.preventDefault(); const box=document.getElementById("mensajeRegistro"); box.hidden=false;
             try {
@@ -1622,20 +1937,27 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                 const r=await fetch(`${API_URL}/api/auth/login`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({correo:document.getElementById("loginCorreo").value.trim(),clave:document.getElementById("loginClave").value})});
                 const d=await r.json(); if(!r.ok) throw new Error(d.error||"No se pudo iniciar sesión.");
                 localStorage.setItem(tokenKey,d.token); localStorage.setItem("qhapaq_usuario",JSON.stringify(d.usuario)); actualizarSesion(d.usuario); box.className="alert alert-success mt-3"; box.textContent=`Bienvenido/a, ${d.usuario.nombre}. Sesión iniciada.`;
-                const esPersonal = ["admin","agente"].includes(d.usuario.rol);
+                usuarioValidado = d.usuario;
+                const rol = String(d.usuario.rol || "").trim().toLowerCase();
+                const esAdmin = rol === "admin" || rol === "administrador";
+                const esAgente = rol === "agente";
+                const esPersonal = esAdmin || esAgente;
                 document.getElementById("gestion").style.display=esPersonal?"block":"none";
-                if(d.usuario.rol==="admin") await cargarPanelAdmin();
-                else if(d.usuario.rol==="agente") await cargarPanelAgente();
-                document.getElementById("cliente").value=d.usuario.nombre;
-                document.getElementById("correo").value=d.usuario.correo;
-                if(["admin","agente"].includes(d.usuario.rol)) {
-                    const esAdmin=d.usuario.rol==="admin";
+                const campoCliente=document.getElementById("cliente");
+                const campoCorreo=document.getElementById("correo");
+                if(campoCliente) campoCliente.value=d.usuario.nombre || "";
+                if(campoCorreo) campoCorreo.value=d.usuario.correo || "";
+                if(esPersonal) {
                     document.getElementById("adminNombreSesion").textContent=d.usuario.nombre || (esAdmin?"Administrador":"Agente de ventas");
                     document.getElementById("adminNombreMenu").textContent=d.usuario.nombre || (esAdmin?"Administrador":"Agente de ventas");
-                    configurarEntornoPersonal(d.usuario);
+                    configurarEntornoPersonal({...d.usuario, rol: esAdmin ? "admin" : "agente"});
                     activarPestanaAdmin(esAdmin?"resumen":"clientes");
+                    mostrarVista("gestion");
+                    const cargaPanel = esAdmin ? cargarPanelAdmin() : cargarPanelAgente();
+                    cargaPanel.catch(err => mostrarModalMensaje("No se pudo cargar el panel",err.message,true));
+                } else {
+                    mostrarVista("mis-reservas");
                 }
-                mostrarVista(["admin","agente"].includes(d.usuario.rol)?"gestion":"mis-reservas");
             } catch(err) { box.className="alert alert-danger mt-3"; box.textContent=err.message; }
         });
         function configurarEntornoPersonal(usuario) {
@@ -1666,7 +1988,7 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
         }
         document.getElementById("abrirMenuAdmin").addEventListener("click",abrirMenuAdmin);
         const volverMenuPrincipal=document.getElementById("volverMenuPrincipal");
-        if(volverMenuPrincipal) volverMenuPrincipal.addEventListener("click",()=>mostrarVista("inicio"));
+        if(volverMenuPrincipal) volverMenuPrincipal.addEventListener("click",()=>activarPestanaAdmin("resumen"));
         document.getElementById("cerrarMenuAdmin").addEventListener("click",cerrarMenuAdmin);
         document.getElementById("fondoMenuAdmin").addEventListener("click",cerrarMenuAdmin);
         function activarPestanaAdmin(nombre) {
@@ -1684,25 +2006,32 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
             activarPestanaAdmin("operaciones");
         });
 
-        document.getElementById("cerrarSesionAdmin").addEventListener("click", () => {
+        async function cerrarSesionActual() {
+            const token = localStorage.getItem(tokenKey);
+            try { if (token) await fetch(`${API_URL}/api/auth/logout`, {method:"POST", headers:{"Authorization":`Bearer ${token}`}}); } catch (_) { }
             localStorage.removeItem(tokenKey);
             localStorage.removeItem("qhapaq_usuario");
+            usuarioValidado = null;
             actualizarSesion(null);
             document.body.classList.remove("admin-mode","agent-mode");
             document.getElementById("gestion").style.display="none";
             document.getElementById("formLogin").reset();
             document.getElementById("mensajeLogin").hidden=true;
             mostrarVista("inicio");
-        });
+        }
+        document.getElementById("cerrarSesionAdmin").addEventListener("click", cerrarSesionActual);
+        document.getElementById("btnCerrarSesion").addEventListener("click", cerrarSesionActual);
 
         async function adminFetch(path, options={}) {
             const method=(options.method||'GET').toUpperCase();
             let r;
             try {
+                const headers={...authHeaders(),...(options.headers||{})};
+                if(options.body instanceof FormData) delete headers['Content-Type'];
                 r=await fetch(`${API_URL}${path}`,{
                     ...options, credentials:'same-origin',
                     cache:method==='GET'?'no-store':(options.cache||'no-store'),
-                    headers:{...authHeaders(),...(options.headers||{})}
+                    headers
                 });
             } catch (error) {
                 throw new Error(`No se pudo conectar con el servidor local: ${error.message}`);
@@ -1722,15 +2051,32 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                 document.getElementById("adminIndicadores").innerHTML=Object.entries(sum).map(([k,v])=>`<div class="col-6 col-md-3"><div class="beneficio text-center"><div class="h3 fw-bold mb-1">${Number(v)}</div><div class="small text-secondary">${escaparHTML(k.replaceAll("_"," "))}</div></div></div>`).join("");
                 const options=(dest.destinos||[]).map(x=>`<option value="${escaparHTML(x.id)}">${escaparHTML(x.nombre)}</option>`).join(""); document.getElementById("adminDestinoServicio").innerHTML=options; document.getElementById("adminDestinoPaquete").innerHTML=options;
                 document.getElementById("adminServiciosPaquete").innerHTML=serv.items.map(x=>`<option value="${escaparHTML(x.id)}">${escaparHTML(x.nombre)} · ${formatoPrecio(x.precio)}</option>`).join("");
-                document.getElementById("tablaAdmin").innerHTML=[...(dest.destinos||[]).map(x=>({tipo:"Destino",nombre:x.nombre,detalle:`${x.ubicacion} · ${x.disponibles} cupos`})),...serv.items.map(x=>({tipo:"Servicio",nombre:x.nombre,detalle:`${x.tipo} · ${formatoPrecio(x.precio)} · ${x.estado}`})),...paq.items.map(x=>({tipo:"Paquete",nombre:x.nombre,detalle:`${formatoPrecio(x.precio_total)} · ${x.disponibles} cupos`}))].map(x=>`<tr><td>${escaparHTML(x.tipo)}</td><td><strong>${escaparHTML(x.nombre)}</strong><div class="small text-secondary">${escaparHTML(x.detalle)}</div></td></tr>`).join("")||'<tr><td colspan="2">Todavía no hay registros.</td></tr>';
+                document.getElementById("tablaAdmin").innerHTML=[...(dest.destinos||[]).map(x=>({tipo:"Destino",nombre:x.nombre,detalle:`${x.ubicacion} · ${x.disponibles} cupos`})),...serv.items.map(x=>({tipo:"Servicio",nombre:x.nombre,detalle:`${x.tipo} · ${formatoPrecio(x.precio)} · ${x.estado}`})),...paq.items.map(x=>({tipo:"Paquete",nombre:x.nombre,detalle:`${formatoPrecio(x.precio_total)} · ${x.duracion_dias || "—"} días · ${x.fecha_inicio || "—"} → ${x.fecha_fin || "—"} · ${x.disponibles} cupos`}))].map(x=>`<tr><td>${escaparHTML(x.tipo)}</td><td><strong>${escaparHTML(x.nombre)}</strong><div class="small text-secondary">${escaparHTML(x.detalle)}</div></td></tr>`).join("")||'<tr><td colspan="2">Todavía no hay registros.</td></tr>';
             } catch(err) { document.getElementById("tablaAdmin").innerHTML=`<tr><td colspan="2" class="text-danger">${escaparHTML(err.message)}</td></tr>`; }
         }
+        async function cargarPaquetesAdmin(){const d=await adminFetch('/api/paquetes');document.getElementById('tablaPaquetesAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td><strong>${escaparHTML(x.nombre)}</strong><div class="small text-secondary">${escaparHTML(x.id)}</div></td><td>${escaparHTML(x.fecha_inicio||'—')} → ${escaparHTML(x.fecha_fin||'—')}</td><td>${Number(x.duracion_dias||0)} días</td><td>${Number(x.disponibles||0)} / ${Number(x.capacidad||0)}</td><td>${escaparHTML(x.estado||'—')}</td><td><button class="btn btn-sm btn-outline-success" onclick="editarPaqueteAdmin('${x.id}')">Editar</button></td></tr>`).join('')||'<tr><td colspan="6">Sin paquetes publicados.</td></tr>';}
+        window.editarPaqueteAdmin=async id=>{try{const d=await adminFetch('/api/paquetes');const x=(d.items||[]).find(v=>v.id===id);if(!x)return;const r=await abrirModalApp({title:'Editar paquete',message:'Actualiza la programación y disponibilidad del paquete.',confirmText:'Guardar cambios',fields:[{name:'nombre',label:'Nombre del paquete',value:x.nombre},{name:'fecha_inicio',label:'Fecha de salida',value:x.fecha_inicio,type:'date'},{name:'fecha_fin',label:'Fecha de retorno',value:x.fecha_fin,type:'date'},{name:'capacidad',label:'Capacidad',value:x.capacidad,type:'number',min:1},{name:'estado',label:'Estado (activo/inactivo)',value:x.estado}]});if(!r.confirmed)return;const v=r.values;await adminFetch('/api/paquetes/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({nombre:v.nombre,fecha_inicio:v.fecha_inicio,fecha_fin:v.fecha_fin,capacidad:Number(v.capacidad),estado:v.estado})});await cargarPaquetesAdmin();await cargarPanelAdmin();await mostrarModalMensaje('Paquete actualizado','Los cambios se guardaron correctamente.');}catch(err){await mostrarModalMensaje('No se pudo actualizar el paquete',err.message,true);}};
         async function cargarClientesAdmin(){const d=await adminFetch('/api/clientes');document.getElementById('tablaClientesAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>${escaparHTML(x.nombre)}</td><td>${escaparHTML(x.documento)}</td><td>${escaparHTML(x.correo)}<div class="small text-secondary">${escaparHTML(x.telefono)}</div></td><td>${escaparHTML(x.tipo)}</td><td>${x.activo?'Activo':'Inactivo'}</td><td><button class="btn btn-sm btn-outline-success" onclick="editarClienteAdmin('${x.id}')">Editar</button> <button class="btn btn-sm btn-outline-danger" onclick="desactivarClienteAdmin('${x.id}')">Dar de baja</button></td></tr>`).join('')||'<tr><td colspan="6">Sin clientes registrados.</td></tr>';}
-        window.editarClienteAdmin=async id=>{const d=await adminFetch('/api/clientes');const x=d.items.find(v=>v.id===id);if(!x)return;const nombre=prompt('Nombre completo:',x.nombre);if(nombre===null)return;const telefono=prompt('Teléfono:',x.telefono);if(telefono===null)return;const correo=prompt('Correo:',x.correo);if(correo===null)return;await adminFetch('/api/clientes/'+id,{method:'PUT',body:JSON.stringify({nombre,telefono,correo})});await cargarClientesAdmin();};
-        window.desactivarClienteAdmin=async id=>{if(!confirm('¿Desactivar este cliente?'))return;await adminFetch('/api/clientes/'+id,{method:'DELETE'});await cargarClientesAdmin();};
-        async function cargarReservasAdmin(){const q=document.getElementById('filtroEstadoReservas').value;const d=await adminFetch('/api/reservas'+(q?'?estado='+encodeURIComponent(q):''));document.getElementById('tablaReservasAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>RES-${String(Number(x.id)+1000).padStart(4,'0')}</td><td>${escaparHTML(x.cliente)}</td><td>${escaparHTML(x.paquete||x.destino)}</td><td>${escaparHTML(x.fecha_viaje||'—')}</td><td>${Number(x.viajeros||1)}</td><td>${escaparHTML(x.estado)}</td><td>${x.estado!=='cancelada'?`<button class="btn btn-sm btn-outline-danger" onclick="cancelarReservaAdmin(${Number(x.id)})">Cancelar</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7">Sin reservas.</td></tr>';}
-        window.cancelarReservaAdmin=async id=>{if(!confirm('¿Cancelar esta reserva?'))return;await adminFetch('/api/reservas/'+id+'/cancelar',{method:'POST'});await cargarReservasAdmin();};
+        window.editarClienteAdmin=async id=>{try{const d=await adminFetch('/api/clientes');const x=d.items.find(v=>v.id===id);if(!x)return;const r=await abrirModalApp({title:'Editar cliente',message:'Revisa los datos de contacto antes de guardar.',confirmText:'Guardar cambios',fields:[{name:'nombre',label:'Nombre completo',value:x.nombre},{name:'telefono',label:'Teléfono',value:x.telefono},{name:'correo',label:'Correo',value:x.correo,type:'email'}]});if(!r.confirmed)return;await adminFetch('/api/clientes/'+id,{method:'PUT',body:JSON.stringify(r.values)});await cargarClientesAdmin();await mostrarModalMensaje('Cliente actualizado','Los datos se guardaron correctamente.');}catch(err){await mostrarModalMensaje('No se pudo actualizar el cliente',err.message,true);}};
+        window.desactivarClienteAdmin=async id=>{const r=await abrirModalApp({title:'Desactivar cliente',message:'La cuenta dejará de estar activa para las operaciones del sistema.',confirmText:'Dar de baja',danger:true});if(!r.confirmed)return;try{await adminFetch('/api/clientes/'+id,{method:'DELETE'});await cargarClientesAdmin();await mostrarModalMensaje('Cliente desactivado','La operación se completó correctamente.');}catch(err){await mostrarModalMensaje('No se pudo desactivar el cliente',err.message,true);}};
+        async function cargarReservasAdmin(){const q=document.getElementById('filtroEstadoReservas').value;const d=await adminFetch('/api/reservas'+(q?'?estado='+encodeURIComponent(q):''));document.getElementById('tablaReservasAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>RES-${String(Number(x.id)+1000).padStart(4,'0')}</td><td>${escaparHTML(x.cliente)}</td><td>${escaparHTML(x.paquete||x.destino)}</td><td>${escaparHTML(x.fecha_viaje||'—')}</td><td>${Number(x.viajeros||1)}</td><td>${escaparHTML(x.estado)}</td><td>${escaparHTML(x.pago_estado||'pendiente')}</td><td>${x.estado==='pendiente_pago_presencial'?`<button class="btn btn-sm btn-outline-success" onclick="confirmarEfectivoAdmin(${Number(x.id)})">Confirmar efectivo</button>`:x.estado!=='cancelada'?`<button class="btn btn-sm btn-outline-danger" onclick="cancelarReservaAdmin(${Number(x.id)})">Cancelar</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="8">Sin reservas.</td></tr>';}
+        window.cancelarReservaAdmin=async id=>{const r=await abrirModalApp({title:'Cancelar reserva',message:'La solicitud se marcará como cancelada y se aplicarán las reglas de disponibilidad existentes.',confirmText:'Cancelar reserva',danger:true});if(!r.confirmed)return;try{await adminFetch('/api/reservas/'+id+'/cancelar',{method:'POST'});await cargarReservasAdmin();await mostrarModalMensaje('Reserva cancelada','El estado se actualizó correctamente.');}catch(err){await mostrarModalMensaje('No se pudo cancelar la reserva',err.message,true);}};
+        window.confirmarEfectivoAdmin=async id=>{const r=await abrirModalApp({title:'Confirmar pago en oficina',message:'Confirma únicamente después de verificar el pago presencial del cliente.',confirmText:'Confirmar pago'});if(!r.confirmed)return;try{await adminFetch('/api/pagos/'+id+'/confirmar-efectivo',{method:'POST'});await cargarReservasAdmin();await mostrarModalMensaje('Pago confirmado','La reserva fue actualizada correctamente.');}catch(err){await mostrarModalMensaje('No se pudo confirmar el pago',err.message,true);}};
         async function cargarEsperaAdmin(){const d=await adminFetch('/api/lista-espera');document.getElementById('tablaEsperaAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>${escaparHTML(x.cliente)}</td><td>${escaparHTML(x.paquete||x.destino||'—')}</td><td>${escaparHTML(x.fecha_viaje||'—')}</td><td>${Number(x.viajeros||1)}</td><td>${x.prioridad===1?'VIP':x.prioridad===2?'Frecuente':'Regular'}</td></tr>`).join('')||'<tr><td colspan="5">No hay solicitudes en espera.</td></tr>';}
+        const cargarClientesAdminOriginal = cargarClientesAdmin;
+        cargarClientesAdmin = async function(){
+            const d=await adminFetch('/api/clientes');
+            document.getElementById('tablaClientesAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>${escaparHTML(x.nombre||'')}</td><td>${escaparHTML(x.documento||'—')}</td><td>${escaparHTML(x.correo||'')}<div class="small text-secondary">${escaparHTML(x.telefono||'—')}</div></td><td>${escaparHTML(x.tipo||'regular')}</td><td>${x.activo?'Activo':'Inactivo'}</td><td><button class="btn btn-sm btn-outline-secondary" onclick="verHistorialClienteAdmin('${x.id}')">Historial</button> ${x.origen==='usuario'?'<span class="small text-secondary">Cuenta vinculada</span>':`<button class="btn btn-sm btn-outline-success" onclick="editarClienteAdmin('${x.id}')">Editar</button> <button class="btn btn-sm btn-outline-danger" onclick="desactivarClienteAdmin('${x.id}')">Dar de baja</button>`}</td></tr>`).join('')||'<tr><td colspan="6">Sin clientes registrados.</td></tr>';
+        };
+        window.verHistorialClienteAdmin=async id=>{try{const d=await adminFetch('/api/clientes/'+encodeURIComponent(id)+'/reservas');const detalle=(d.items||[]).map(x=>`RES-${String(Number(x.id)+1000).padStart(4,'0')} · ${x.paquete||x.destino||'Reserva'} · ${x.estado||'—'} · ${x.fecha_viaje||'Fecha no indicada'}`).join('\n')||'No hay reservas asociadas.';await mostrarModalMensaje('Historial de reservas',detalle); }catch(err){await mostrarModalMensaje('No se pudo consultar el historial',err.message,true);}};
+        const cargarEsperaAdminOriginal = cargarEsperaAdmin;
+        cargarEsperaAdmin = async function(){
+            const d=await adminFetch('/api/lista-espera');
+            const cabecera=document.querySelector('#gestion [data-admin-panel="espera"] thead tr');
+            if(cabecera) cabecera.innerHTML='<th>Cliente</th><th>Paquete</th><th>Fecha solicitada</th><th>Viajeros</th><th>Prioridad</th><th>Registrada</th><th>Estado</th><th>Acciones</th>';
+            document.getElementById('tablaEsperaAdmin').innerHTML=(d.items||[]).map(x=>`<tr><td>${escaparHTML(x.cliente||'—')}</td><td>${escaparHTML(x.paquete||x.destino||'No especificado')}</td><td>${escaparHTML(x.fecha_viaje||'—')}</td><td>${Number(x.viajeros||1)}</td><td>${x.prioridad===1?'VIP':x.prioridad===2?'Frecuente':'Regular'}</td><td>${escaparHTML(x.fecha_registro||x.fecha_solicitud||'—')}</td><td>${escaparHTML(x.estado||'pendiente')}</td><td>${x.estado==='pendiente'?`<button class="btn btn-sm btn-outline-success" onclick="actualizarEsperaAdmin(${Number(x.indice)},'atendida')">Atender</button> <button class="btn btn-sm btn-outline-danger" onclick="actualizarEsperaAdmin(${Number(x.indice)},'cancelada')">Cancelar</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="8">No hay solicitudes en espera.</td></tr>';
+        };
+        window.actualizarEsperaAdmin=async (indice,estado)=>{try{await adminFetch('/api/lista-espera/'+indice+'/estado',{method:'POST',body:JSON.stringify({estado})});await cargarEsperaAdmin();await mostrarModalMensaje('Lista de espera','La solicitud fue actualizada correctamente.');}catch(err){await mostrarModalMensaje('No se pudo actualizar la solicitud',err.message,true);}};
         async function cargarUsuariosAdmin(){
             const tabla=document.getElementById('tablaUsuariosAdmin');
             tabla.innerHTML='<tr><td colspan="5">Actualizando usuarios...</td></tr>';
@@ -1744,22 +2090,66 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
                 throw error;
             }
         }
-        window.desactivarUsuarioAdmin=async id=>{if(!confirm('¿Desactivar esta cuenta?'))return;await adminFetch('/api/usuarios/'+id,{method:'DELETE'});await cargarUsuariosAdmin();};
+        window.desactivarUsuarioAdmin=async id=>{const r=await abrirModalApp({title:'Desactivar cuenta',message:'La cuenta ya no podrá iniciar nuevas operaciones.',confirmText:'Dar de baja',danger:true});if(!r.confirmed)return;try{await adminFetch('/api/usuarios/'+id,{method:'DELETE'});await cargarUsuariosAdmin();await mostrarModalMensaje('Cuenta desactivada','La operación se completó correctamente.');}catch(err){await mostrarModalMensaje('No se pudo desactivar la cuenta',err.message,true);}};
         async function cargarReportesAdmin(){const f=new FormData(document.getElementById('filtroReportesAdmin'));const q=new URLSearchParams();if(f.get('desde'))q.set('desde',f.get('desde'));if(f.get('hasta'))q.set('hasta',f.get('hasta'));const d=await adminFetch('/api/reportes?'+q.toString());document.getElementById('contenidoReportesAdmin').innerHTML=`<div class="col-md-4"><div class="beneficio"><h3>${d.total_reservas}</h3><p>Reservas en el periodo</p></div></div><div class="col-md-4"><div class="beneficio"><h3>${d.confirmadas}</h3><p>Reservas confirmadas</p></div></div><div class="col-md-4"><div class="beneficio"><h3>${d.en_espera}</h3><p>Solicitudes en espera</p></div></div><div class="col-12"><div class="formulario"><h4>Reservas por destino</h4>${Object.entries(d.por_destino||{}).map(([k,v])=>`<p class="mb-1">${escaparHTML(k)}: <strong>${v}</strong></p>`).join('')||'Sin datos para el periodo.'}</div></div>`;}
-        document.getElementById('formClienteAdmin').addEventListener('submit',async e=>{e.preventDefault();try{await adminFetch('/api/clientes',{method:'POST',body:JSON.stringify(formObject(e.currentTarget))});e.currentTarget.reset();await cargarClientesAdmin();alert('Cliente registrado.');}catch(err){alert(err.message);}});
+        document.getElementById('formClienteAdmin').addEventListener('submit',async e=>{e.preventDefault();try{await adminFetch('/api/clientes',{method:'POST',body:JSON.stringify(formObject(e.currentTarget))});e.currentTarget.reset();await cargarClientesAdmin();await mostrarModalMensaje('Cliente registrado','El cliente quedó guardado correctamente.');}catch(err){await mostrarModalMensaje('No se pudo registrar el cliente',err.message,true);}});
         document.getElementById('formUsuarioAdmin').addEventListener('submit',async e=>{
             e.preventDefault(); const form=e.currentTarget; const boton=form.querySelector('button[type="submit"],button:not([type])'); if(boton)boton.disabled=true;
             try{
                 const creado=await adminFetch('/api/usuarios',{method:'POST',body:JSON.stringify(formObject(form))});
                 form.reset();
                 await cargarUsuariosAdmin();
-                alert(`Usuario ${creado.nombre||''} creado y guardado correctamente.`);
-            }catch(err){alert('No se pudo completar el registro/actualización: '+err.message);}
+                await mostrarModalMensaje('Usuario creado',`La cuenta ${creado.nombre||''} se guardó correctamente.`);
+            }catch(err){await mostrarModalMensaje('No se pudo completar el registro',err.message,true);}
             finally{if(boton)boton.disabled=false;}
         });
         document.getElementById('buscarClienteAdmin').addEventListener('input',async e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#tablaClientesAdmin tr').forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(q));});
         document.getElementById('recargarClientes').addEventListener('click',cargarClientesAdmin);document.getElementById('recargarReservas').addEventListener('click',cargarReservasAdmin);document.getElementById('filtroEstadoReservas').addEventListener('change',cargarReservasAdmin);document.getElementById('recargarEspera').addEventListener('click',cargarEsperaAdmin);document.getElementById('recargarUsuarios').addEventListener('click',cargarUsuariosAdmin);document.getElementById('filtroReportesAdmin').addEventListener('submit',e=>{e.preventDefault();cargarReportesAdmin();});
-        const cargarPanelOriginal=cargarPanelAdmin; cargarPanelAdmin=async function(){await cargarPanelOriginal();try{await Promise.all([cargarClientesAdmin(),cargarReservasAdmin(),cargarEsperaAdmin(),cargarUsuariosAdmin(),cargarReportesAdmin()]);}catch(e){console.warn('No se pudieron cargar todos los módulos:',e.message);}};
+        const cargarPanelOriginal=cargarPanelAdmin; cargarPanelAdmin=async function(){await cargarPanelOriginal();try{await Promise.all([cargarPaquetesAdmin(),cargarClientesAdmin(),cargarReservasAdmin(),cargarEsperaAdmin(),cargarUsuariosAdmin(),cargarReportesAdmin()]);}catch(e){console.warn('No se pudieron cargar todos los módulos:',e.message);}};
+
+        async function prepararServiciosPaqueteAdmin(){
+            const destino=document.getElementById('adminDestinoPaquete');
+            let control=document.getElementById('adminServiciosPaquete');
+            if(!destino || !control) return;
+            if(control.tagName === 'SELECT'){
+                const box=document.createElement('div'); box.id=control.id; box.className='mb-2'; control.replaceWith(box); control=box;
+            }
+            const data=await adminFetch('/api/servicios');
+            const servicios=Array.isArray(data.items)?data.items:[];
+            const render=()=>{const id=destino.value; control.innerHTML=servicios.filter(s=>!id || s.id_destino===id).map(s=>`<label class="d-block border rounded p-2 mb-1"><input type="checkbox" name="servicios" value="${escaparHTML(s.id)}" class="me-2">${escaparHTML(s.nombre)} · ${formatoPrecio(s.precio)}</label>`).join('')||'<span class="small text-secondary">Selecciona un destino para ver sus servicios.</span>';};
+            if(!destino.dataset.serviciosBound){destino.addEventListener('change',render); destino.dataset.serviciosBound='1';}
+            render();
+            const form=document.getElementById('formPaqueteAdmin');
+            if(form && !form.dataset.packageBound){
+                const capacidad=form.elements.capacidad; if(capacidad){capacidad.min='1';capacidad.required=true;}
+                form.addEventListener('submit',async event=>{event.preventDefault();event.stopImmediatePropagation();try{const payload=formObject(form);payload.servicios=Array.from(form.querySelectorAll('input[name="servicios"]:checked')).map(x=>x.value);payload.capacidad=Number(payload.capacidad);if(!payload.servicios.length)throw new Error('Selecciona al menos un servicio.');if(!payload.capacidad || payload.capacidad<1)throw new Error('La capacidad debe ser positiva.');if(payload.fecha_fin<=payload.fecha_inicio)throw new Error('La fecha final debe ser posterior a la inicial.');await adminFetch('/api/paquetes',{method:'POST',body:JSON.stringify(payload)});form.reset();render();await cargarPanelAdmin();await mostrarModalMensaje('Paquete creado','El paquete se guardó correctamente.');}catch(err){await mostrarModalMensaje('No se pudo crear el paquete',err.message,true);}},true);form.dataset.packageBound='1';
+            }
+        }
+        const cargarPanelConSelector = cargarPanelAdmin;
+        cargarPanelAdmin = async function(){await cargarPanelConSelector(); await prepararServiciosPaqueteAdmin();};
+
+        let destinoAdminEditando = null;
+        let destinoAdminArchivos = [];
+        let destinoAdminGaleria = [];
+        function prepararFormularioDestinoAdmin(){
+            const form=document.getElementById('formDestinoAdmin'); if(!form || form.dataset.destinationBound) return;
+            const button=form.querySelector('button');
+            button.insertAdjacentHTML('beforebegin',`<div class="border-top pt-3 mt-3"><h4 class="h6">Información geográfica y contenido</h4><div class="row g-2"><div class="col-md-6"><input class="form-control" name="pais" placeholder="País"></div><div class="col-md-6"><input class="form-control" name="departamento" placeholder="Departamento"></div><div class="col-md-6"><input class="form-control" name="provincia" placeholder="Provincia"></div><div class="col-md-6"><input class="form-control" name="distrito" placeholder="Distrito"></div><div class="col-md-6"><input class="form-control" name="latitud" type="number" step="any" min="-90" max="90" placeholder="Latitud (-90 a 90)"></div><div class="col-md-6"><input class="form-control" name="longitud" type="number" step="any" min="-180" max="180" placeholder="Longitud (-180 a 180)"></div></div><textarea class="form-control mt-2" name="atractivos" placeholder="Atractivos turísticos"></textarea><textarea class="form-control mt-2" name="experiencias" placeholder="Experiencias disponibles"></textarea><label class="form-label fw-semibold mt-2">Galería del destino</label><input class="form-control" name="galeriaFiles" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,image/*" multiple><div id="destinoGaleriaPreview" class="row g-2 mt-2"></div><button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="btnGenerarImagenesDestino">Generar imágenes con IA</button><div class="small text-secondary mt-1">La generación requiere configurar un proveedor externo; las fotografías manuales se guardan de forma persistente.</div></div>`);
+            const gpsMap=document.createElement('div');gpsMap.id='destinoAdminMap';gpsMap.className='mt-2 rounded border';gpsMap.style.height='260px';gpsMap.setAttribute('aria-label','Mapa para seleccionar coordenadas');form.querySelector('[name="longitud"]').closest('.row').after(gpsMap);
+            let gpsLeaflet=null,gpsMarker=null;
+            if(window.L){gpsLeaflet=L.map(gpsMap).setView([-9.19,-75.02],5);window.destinoAdminGpsMap=gpsLeaflet;L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(gpsLeaflet);gpsLeaflet.on('click',event=>{const point=event.latlng;form.elements.latitud.value=point.lat.toFixed(6);form.elements.longitud.value=point.lng.toFixed(6);if(gpsMarker)gpsLeaflet.removeLayer(gpsMarker);gpsMarker=L.marker(point).addTo(gpsLeaflet);window.destinoAdminGpsMarker=gpsMarker;});}
+            const files=form.elements.galeriaFiles; files.addEventListener('change',()=>{destinoAdminArchivos=Array.from(files.files||[]); renderGaleriaAdmin([]);});
+            document.getElementById('btnGenerarImagenesDestino').addEventListener('click',async()=>{if(!destinoAdminEditando){await mostrarModalMensaje('Generación no disponible','Guarda primero el destino y configura un proveedor de imágenes con IA.');return;}try{await adminFetch('/api/destinos/'+encodeURIComponent(destinoAdminEditando)+'/imagenes/ia',{method:'POST',body:JSON.stringify({nombre:form.elements.nombre.value,descripcion:form.elements.descripcion.value,ubicacion:form.elements.ubicacion.value})});}catch(err){await mostrarModalMensaje('Generación de imágenes',err.message,true);}});
+            form.addEventListener('submit',async event=>{event.preventDefault();event.stopImmediatePropagation();const payload=formObject(form);delete payload.galeriaFiles;payload.precio=Number(payload.precio);payload.disponibles=Number(payload.disponibles);payload.latitud=payload.latitud===''?null:Number(payload.latitud);payload.longitud=payload.longitud===''?null:Number(payload.longitud);try{if(payload.latitud!==null && (payload.latitud<-90||payload.latitud>90)||payload.longitud!==null && (payload.longitud<-180||payload.longitud>180))throw new Error('Las coordenadas están fuera de rango.');if((payload.latitud===null)!==(payload.longitud===null))throw new Error('Indica latitud y longitud juntas, o deja ambas vacías.');let result;if(destinoAdminEditando){result=await adminFetch('/api/destinos/'+encodeURIComponent(destinoAdminEditando),{method:'PUT',body:JSON.stringify(payload)});}else{result=await adminFetch('/api/destinos',{method:'POST',body:JSON.stringify(payload)});destinoAdminEditando=result.id;}if(destinoAdminArchivos.length){const data=new FormData();destinoAdminArchivos.forEach(file=>data.append('imagenes',file));await adminFetch('/api/destinos/'+encodeURIComponent(destinoAdminEditando)+'/imagenes',{method:'POST',headers:{},body:data});}form.reset();destinoAdminArchivos=[];destinoAdminEditando=null;button.textContent='Guardar destino';renderGaleriaAdmin([]);await cargarDestinosAdmin();await cargarPanelConSelector();await mostrarModalMensaje('Destino guardado','La información del destino y su galería se guardaron correctamente.');}catch(err){await mostrarModalMensaje('No se pudo guardar el destino',err.message,true);}},true);form.dataset.destinationBound='1';}
+        function renderGaleriaAdmin(items){const box=document.getElementById('destinoGaleriaPreview');if(!box)return;destinoAdminGaleria=Array.isArray(items)?items:destinoAdminGaleria;const files=destinoAdminArchivos.map(f=>`<div class="col-6"><div class="border rounded p-1 small"><strong>${escaparHTML(f.name)}</strong><br><span class="text-secondary">Previsualización pendiente de guardar</span></div></div>`).join('');box.innerHTML=destinoAdminGaleria.map((x,i)=>`<div class="col-6"><div class="border rounded p-1"><img src="${escaparHTML(x.url||x.imagen||'')}" alt="" class="img-fluid rounded" style="max-height:110px;object-fit:cover;width:100%"><div class="small mt-1">${x.portada?'Portada · ':''}Orden ${i+1}</div><button type="button" class="btn btn-sm btn-outline-secondary mt-1" onclick="marcarPortadaDestinoAdmin('${escaparHTML(x.filename||'')}')">${x.portada?'Portada seleccionada':'Usar como portada'}</button> <button type="button" class="btn btn-sm btn-outline-secondary mt-1" onclick="moverImagenDestinoAdmin('${escaparHTML(x.filename||'')}',-1)">↑</button> <button type="button" class="btn btn-sm btn-outline-secondary mt-1" onclick="moverImagenDestinoAdmin('${escaparHTML(x.filename||'')}',1)">↓</button> <button type="button" class="btn btn-sm btn-outline-danger mt-1" onclick="eliminarImagenDestinoAdmin('${escaparHTML(x.filename||'')}')">Eliminar</button></div></div>`).join('')+files;}
+        window.marcarPortadaDestinoAdmin=filename=>{destinoAdminGaleria=destinoAdminGaleria.map(x=>({...x,portada:x.filename===filename}));renderGaleriaAdmin(destinoAdminGaleria);};
+        window.moverImagenDestinoAdmin=(filename,delta)=>{const index=destinoAdminGaleria.findIndex(x=>x.filename===filename);const next=index+delta;if(index<0||next<0||next>=destinoAdminGaleria.length)return;const copy=[...destinoAdminGaleria];[copy[index],copy[next]]=[copy[next],copy[index]];destinoAdminGaleria=copy.map((x,i)=>({...x,orden:i}));renderGaleriaAdmin(destinoAdminGaleria);};
+        async function cargarDestinosAdmin(){const data=await adminFetch('/api/destinos');let box=document.getElementById('tablaDestinosAdmin');if(!box){const form=document.getElementById('formDestinoAdmin');box=document.createElement('div');box.id='tablaDestinosAdmin';box.className='mt-3';form.parentElement.appendChild(box);}box.innerHTML=`<h4 class="h6">Destinos registrados</h4><div class="table-responsive"><table class="table table-sm"><tbody>${(data.destinos||[]).map(x=>`<tr><td><strong>${escaparHTML(x.nombre)}</strong><div class="small text-secondary">${escaparHTML(x.ubicacion||'')}</div></td><td>${Array.isArray(x.galeria)?x.galeria.length:0} imágenes</td><td><button type="button" class="btn btn-sm btn-outline-success" onclick="editarDestinoAdmin('${escaparHTML(x.id)}')">Editar</button></td></tr>`).join('')||'<tr><td>Sin destinos.</td></tr>'}</tbody></table></div>`;}
+        window.editarDestinoAdmin=async id=>{try{const data=await adminFetch('/api/destinos');const x=(data.destinos||[]).find(item=>item.id===id);if(!x)return;const form=document.getElementById('formDestinoAdmin');destinoAdminEditando=id;['nombre','ubicacion','categoria','descripcion','pais','departamento','provincia','distrito','atractivos','experiencias'].forEach(k=>{if(form.elements[k])form.elements[k].value=Array.isArray(x[k])?x[k].join(', '):(x[k]||'');});form.elements.precio.value=x.precio??0;form.elements.disponibles.value=x.disponibles??0;form.elements.latitud.value=x.latitud??x.lat??'';form.elements.longitud.value=x.longitud??x.lng??'';if(window.destinoAdminGpsMap && x.latitud!=null && x.longitud!=null){const point=[Number(x.latitud),Number(x.longitud)];window.destinoAdminGpsMap.setView(point,12);if(window.destinoAdminGpsMarker)window.destinoAdminGpsMap.removeLayer(window.destinoAdminGpsMarker);window.destinoAdminGpsMarker=L.marker(point).addTo(window.destinoAdminGpsMap);}form.querySelector('button').textContent='Guardar cambios';destinoAdminArchivos=[];renderGaleriaAdmin(Array.isArray(x.galeria)?x.galeria:[]);form.scrollIntoView({behavior:'smooth',block:'start'});}catch(err){await mostrarModalMensaje('No se pudo cargar el destino',err.message,true);}};
+        window.eliminarImagenDestinoAdmin=async filename=>{if(!destinoAdminEditando||!filename)return;try{const data=await adminFetch('/api/destinos/'+encodeURIComponent(destinoAdminEditando)+'/imagenes/'+encodeURIComponent(filename),{method:'DELETE'});renderGaleriaAdmin(data.galeria||[]);}catch(err){await mostrarModalMensaje('No se pudo eliminar la imagen',err.message,true);}};
+        document.addEventListener('click',event=>{const button=event.target.closest('#destinoGaleriaPreview button');if(!button||button.textContent.includes('Eliminar'))return;setTimeout(()=>{if(destinoAdminEditando)adminFetch('/api/destinos/'+encodeURIComponent(destinoAdminEditando),{method:'PUT',body:JSON.stringify({galeria:destinoAdminGaleria})}).catch(err=>mostrarModalMensaje('No se pudo guardar la galería',err.message,true));},0);});
+        const cargarPanelDestinosOriginal=cargarPanelAdmin;
+        cargarPanelAdmin=async function(){await cargarPanelDestinosOriginal();prepararFormularioDestinoAdmin();await cargarDestinosAdmin();};
 
         async function cargarPanelAgente() {
             try {
@@ -1771,37 +2161,69 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
 
         function formObject(form) { return Object.fromEntries(new FormData(form).entries()); }
         async function enviarFormulario(id,path,transform=x=>x) {
-            const form=document.getElementById(id); form.addEventListener("submit",async e=>{e.preventDefault(); try { const payload=transform(formObject(form),form); await adminFetch(path,{method:"POST",body:JSON.stringify(payload)}); form.reset(); await cargarPanelAdmin(); alert("Registro guardado correctamente."); } catch(err) { alert(err.message); }});
+            const form=document.getElementById(id); form.addEventListener("submit",async e=>{e.preventDefault(); try { const payload=transform(formObject(form),form); await adminFetch(path,{method:"POST",body:JSON.stringify(payload)}); form.reset(); await cargarPanelAdmin(); await mostrarModalMensaje("Registro guardado","La información se guardó correctamente."); } catch(err) { await mostrarModalMensaje("No se pudo guardar el registro",err.message,true); }});
         }
         enviarFormulario("formDestinoAdmin","/api/destinos");
         enviarFormulario("formServicioAdmin","/api/servicios",x=>({...x,precio:Number(x.precio),capacidad:Number(x.capacidad)}));
         enviarFormulario("formPaqueteAdmin","/api/paquetes",(x,f)=>({...x,servicios:Array.from(f.elements.servicios.selectedOptions).map(o=>o.value),capacidad:x.capacidad?Number(x.capacidad):undefined}));
         document.getElementById("actualizarAdmin").addEventListener("click",cargarPanelAdmin);
-        const loggedUser=JSON.parse(localStorage.getItem("qhapaq_usuario")||"null"); if(localStorage.getItem(tokenKey)&&loggedUser?.rol==="admin"){document.getElementById("gestion").style.display="block"; cargarPanelAdmin();}
+        // La vista de gestiÃ³n se habilita Ãºnicamente despuÃ©s de validar el token con el backend.
         const leerHistorial = () => JSON.parse(localStorage.getItem("qhapaq_historial") || "[]");
         function pintarHistorial() {
             const caja = document.getElementById("historialReservas"); const items = leerHistorial();
             caja.innerHTML = items.length ? items.slice().reverse().map(item => `<div class="col-md-6"><article class="beneficio"><span class="categoria">${escaparHTML(item.estado)}</span><h3 class="h5 fw-bold mt-3">${escaparHTML(item.destino)}</h3><p class="text-secondary mb-1">${escaparHTML(item.fecha || "Fecha no indicada")} · ${Number(item.viajeros)} viajero(s)</p><strong>${formatoPrecio(item.total)}</strong><p class="small text-secondary mt-2 mb-0">Pago: ${escaparHTML(item.pago || "Pendiente")}</p></article></div>`).join("") : '<div class="col-12"><div class="beneficio text-secondary">Todavía no tienes reservas guardadas en este navegador.</div></div>';
         }
+        async function cargarMisReservas() {
+            const caja = document.getElementById("historialReservas");
+            const token = localStorage.getItem(tokenKey);
+            if (!token) {
+                caja.innerHTML = '<div class="col-12"><div class="beneficio text-secondary">Inicia sesión para consultar tus reservas.</div></div>';
+                return;
+            }
+            caja.innerHTML = '<div class="col-12"><div class="beneficio text-secondary">Consultando tus reservas...</div></div>';
+            try {
+                const response = await fetch(`${API_URL}/api/reservas`, { headers: { "Authorization": `Bearer ${token}` } });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || "No se pudieron cargar tus reservas.");
+                const items = (Array.isArray(data.items) ? data.items : [])
+                    .filter(item => item.estado === "confirmada" && item.pago_estado === "aprobado");
+                caja.innerHTML = items.length ? items.slice().reverse().map(item => {
+                    const estado = item.estado || "pendiente_pago";
+                    const pago = item.pago_estado || "pendiente";
+                    const estadoClase = estado === "confirmada" ? "text-success" : estado === "cancelada" ? "text-danger" : "text-warning";
+                    const estadoTexto = estado === "confirmada" ? "Reserva confirmada" : estado === "cancelada" ? "Reserva cancelada" : "Pago pendiente";
+                    const pagoTexto = pago === "aprobado" ? "Pagado" : pago === "rechazado" ? "Pago rechazado" : "Pago pendiente";
+                    const destinoId = item.id_destino || "";
+                    const accion = destinoId && estado !== "cancelada" && pago !== "aprobado"
+                        ? `<a class="btn btn-sm btn-outline-success mt-3" href="destino.html?id=${encodeURIComponent(destinoId)}&reserva=${encodeURIComponent(item.id)}">Completar pago</a>`
+                        : (destinoId && pago === "aprobado" ? `<a class="btn btn-sm btn-outline-success mt-3" href="destino.html?id=${encodeURIComponent(destinoId)}&reserva=${encodeURIComponent(item.id)}&comprobante=1">Ver comprobante</a>` : "");
+                    return `<div class="col-md-6"><article class="beneficio"><span class="categoria ${estadoClase}">${escaparHTML(estadoTexto)}</span><h3 class="h5 fw-bold mt-3">${escaparHTML(item.paquete || item.destino || "Reserva")}</h3><p class="text-secondary mb-1">${escaparHTML(item.destino || "Destino no indicado")} · ${escaparHTML(item.fecha_viaje || "Fecha no indicada")} · ${Number(item.viajeros || 1)} viajero(s)</p><p class="mb-1"><strong>Código:</strong> RES-${String(Number(item.id) + 1000).padStart(4, "0")}</p><p class="mb-1"><strong>Precio:</strong> ${formatoPrecio(item.importe_total || 0)}</p><p class="small text-secondary mt-2 mb-0"><strong>Estado del pago:</strong> ${escaparHTML(pagoTexto)}</p>${accion}</article></div>`;
+                }).join("") : '<div class="col-12"><div class="beneficio text-secondary">Todavía no tienes reservas confirmadas con el pago aprobado.</div></div>';
+            } catch (error) {
+                caja.innerHTML = `<div class="col-12"><div class="beneficio text-danger">${escaparHTML(error.message)}</div></div>`;
+            }
+        }
         document.getElementById("formPago").addEventListener("submit", e => {
-            e.preventDefault(); const pending = window.reservaPendientePago;
-            const box = document.getElementById("mensajePago"); box.hidden = false;
-            if (!pending) { box.className = "alert alert-warning mt-3"; box.textContent = "Primero registra una reserva para continuar."; return; }
-            const item = { ...pending, fecha: document.getElementById("fechaViaje").value, viajeros: Number(document.getElementById("viajeros").value), pago: document.getElementById("metodoPago").value, estado: "Pago simulado completado" };
-            const history = leerHistorial(); history.push(item); localStorage.setItem("qhapaq_historial", JSON.stringify(history));
-            box.className = "alert alert-success mt-3"; box.textContent = "¡Listo! El pago de demostración se registró localmente. No se realizó ningún cobro real.";
-            document.getElementById("confirmarPago").disabled = true; window.reservaPendientePago = null; pintarHistorial();
+            e.preventDefault();
+            const box = document.getElementById("mensajePago");
+            box.hidden = false;
+            box.className = "alert alert-warning mt-3";
+            box.textContent = "El pago se habilita cuando la solicitud fue creada desde una página de destino.";
         });
-        pintarHistorial();
+        cargarMisReservas();
 
         // Navegación por vistas independientes: el menú no despliega todo el sitio en una sola página.
         const seccionesVista = Array.from(document.querySelectorAll("main > section[id]"));
+        let usuarioValidado = null;
         function mostrarVista(id, actualizarHash=true) {
-            const usuarioEnSesion = JSON.parse(localStorage.getItem("qhapaq_usuario") || "null");
+            const usuarioEnSesion = usuarioValidado;
             const rolPersonal = usuarioEnSesion && ["admin","agente"].includes(usuarioEnSesion.rol) && localStorage.getItem(tokenKey);
             const esAdminActivo = rolPersonal && usuarioEnSesion.rol === "admin";
             const esAgenteActivo = rolPersonal && usuarioEnSesion.rol === "agente";
-            const destinoSolicitado = document.getElementById(id) && seccionesVista.some(s=>s.id===id) ? id : "inicio";
+            const puedeGestionar = Boolean(esAdminActivo || esAgenteActivo);
+            const destinoSolicitado = id === "gestion" && !puedeGestionar
+                ? "inicio"
+                : (document.getElementById(id) && seccionesVista.some(s=>s.id===id) ? id : "inicio");
             const destino = destinoSolicitado;
             seccionesVista.forEach(s=>s.classList.toggle("pagina-activa",s.id===destino));
             document.body.classList.toggle("auth-mode", destino === "cuenta");
@@ -1811,7 +2233,7 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
             window.scrollTo({top:0,behavior:"instant"});
             const menu=document.getElementById("menuLateral");
             if(menu && menu.classList.contains("activo")) cerrarMenu();
-            if(destino==="mis-reservas") pintarHistorial();
+            if(destino==="mis-reservas") cargarMisReservas();
             if(destino==="gestion" && localStorage.getItem(tokenKey)) {
                 if(esAdminActivo) { activarPestanaAdmin("resumen"); cargarPanelAdmin(); }
                 else if(esAgenteActivo) { activarPestanaAdmin("clientes"); cargarPanelAgente(); }
@@ -1830,28 +2252,101 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
         const usuarioInicial = JSON.parse(localStorage.getItem("qhapaq_usuario") || "null");
         mostrarVista(location.hash.slice(1)||"inicio",false);
 
-        // El usuario se dirige según el rol que devuelve el servidor, no por el texto del correo.
+        // La interfaz solo considera autenticada una sesiÃ³n confirmada por el backend.
         function actualizarSesion(usuario) {
             const boton=document.getElementById("btnAcceso");
-            // El encabezado conserva siempre el texto solicitado, incluso con sesión activa.
-            if(boton) boton.textContent = "Iniciar sesión";
-            // Los accesos internos siguen dependiendo del rol autenticado.
-            document.querySelectorAll(".enlace-admin").forEach(x=>x.hidden=!(usuario && ["admin","agente"].includes(usuario.rol)));
+            const header=document.getElementById("sesionHeader");
+            const nombre=document.getElementById("nombreUsuarioHeader");
+            const autenticado=Boolean(usuario && localStorage.getItem(tokenKey));
+            if(boton) boton.hidden = autenticado;
+            if(header) header.hidden = !autenticado;
+            document.querySelectorAll("#nombreUsuarioHeader, #nombrePerfilHeader").forEach(x => x.textContent = autenticado ? (usuario.nombre || "Mi perfil") : "");
+            const inicial = autenticado ? String(usuario.nombre || "U").trim().charAt(0).toUpperCase() : "";
+            ["profileAvatar", "profileAvatarMenu"].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=inicial; });
+            const menuNombre=document.getElementById("profileMenuName");
+            const menuRol=document.getElementById("profileMenuRole");
+            if(menuNombre) menuNombre.textContent=autenticado ? (usuario.nombre || "Mi perfil") : "";
+            if(menuRol) menuRol.textContent=autenticado ? (usuario.rol || "cliente") : "";
+            document.querySelectorAll(".enlace-sesion").forEach(x=>x.hidden=!autenticado);
+            document.querySelectorAll(".enlace-admin").forEach(x=>x.hidden=!(autenticado && ["admin","agente"].includes(usuario.rol)));
+            document.querySelectorAll(".qhapaq-client-option").forEach(x=>x.hidden=!(autenticado && usuario.rol === "cliente"));
+            document.querySelectorAll(".qhapaq-staff-option").forEach(x=>x.hidden=!(autenticado && ["admin","agente"].includes(usuario.rol)));
+            const opcionesPerfil=document.querySelectorAll(".qhapaq-client-option");
+            if(opcionesPerfil[3]) opcionesPerfil[3].textContent="Configuración de cuenta";
+            const cerrarPerfil=document.getElementById("profileLogout");
+            if(cerrarPerfil) cerrarPerfil.textContent="Cerrar sesión";
+            if(!autenticado) cerrarMenuPerfil();
         }
-        const sesionActual=JSON.parse(localStorage.getItem("qhapaq_usuario")||"null");
-        actualizarSesion(sesionActual);
-        if (["admin","agente"].includes(sesionActual?.rol) && localStorage.getItem(tokenKey)) {
-            document.getElementById("adminNombreSesion").textContent=sesionActual.nombre || "Administrador";
-            document.getElementById("adminNombreMenu").textContent=sesionActual.nombre || (sesionActual.rol==="admin"?"Administrador":"Agente de ventas");
-            configurarEntornoPersonal(sesionActual);
+        function cerrarMenuPerfil() {
+            const perfil=document.querySelector("#sesionHeader .qhapaq-profile");
+            const menu=document.getElementById("profileMenu");
+            const trigger=document.getElementById("profileTrigger");
+            if(perfil) perfil.classList.remove("is-open");
+            if(menu) menu.hidden=true;
+            if(trigger) trigger.setAttribute("aria-expanded","false");
+        }
+        function alternarMenuPerfil() {
+            const perfil=document.querySelector("#sesionHeader .qhapaq-profile");
+            const menu=document.getElementById("profileMenu");
+            const trigger=document.getElementById("profileTrigger");
+            if(!perfil || !menu) return;
+            const abierto=perfil.classList.toggle("is-open");
+            menu.hidden=!abierto;
+            trigger?.setAttribute("aria-expanded", String(abierto));
+        }
+        document.getElementById("profileTrigger")?.addEventListener("click", alternarMenuPerfil);
+        document.addEventListener("click", event => {
+            if(!event.target.closest("#sesionHeader .qhapaq-profile")) cerrarMenuPerfil();
+        });
+        document.addEventListener("keydown", event => { if(event.key === "Escape") cerrarMenuPerfil(); });
+        document.getElementById("profileLogout")?.addEventListener("click", cerrarSesionActual);
+        async function validarSesionPersistida() {
+            const token = localStorage.getItem(tokenKey);
+            if (!token) { actualizarSesion(null); return null; }
+            try {
+                const response = await fetch(`${API_URL}/api/auth/session`, {headers:{"Authorization":`Bearer ${token}`} });
+                const data = await response.json().catch(() => ({}));
+                if (response.status === 401 || response.status === 403) {
+                    localStorage.removeItem(tokenKey);
+                    localStorage.removeItem("qhapaq_usuario");
+                    actualizarSesion(null);
+                    return null;
+                }
+                if (!response.ok) {
+                    console.warn(`No se pudo validar la sesiÃ³n (${response.status}); se conserva el token para reintentar.`);
+                    actualizarSesion(null);
+                    return null;
+                }
+                if (!data.usuario) {
+                    console.warn("El backend no devolviÃ³ un usuario de sesiÃ³n; se conserva el token para reintentar.");
+                    actualizarSesion(null);
+                    return null;
+                }
+                localStorage.setItem("qhapaq_usuario", JSON.stringify(data.usuario));
+                actualizarSesion(data.usuario);
+                return data.usuario;
+            } catch (error) {
+                console.warn("No se pudo contactar al backend para validar la sesiÃ³n; se conserva el token.", error);
+                actualizarSesion(null);
+                return null;
+            }
+        }
+        actualizarSesion(null);
+        validarSesionPersistida().then(usuarioConfirmado => {
+            usuarioValidado = usuarioConfirmado;
+            if (usuarioConfirmado) {
+                const campoNombre=document.getElementById("cliente");
+                const campoCorreo=document.getElementById("correo");
+                if(campoNombre) campoNombre.value=usuarioConfirmado.nombre||"";
+                if(campoCorreo) campoCorreo.value=usuarioConfirmado.correo||"";
+            }
+            if (!usuarioConfirmado || !["admin","agente"].includes(usuarioConfirmado.rol)) return;
+            document.getElementById("adminNombreSesion").textContent=usuarioConfirmado.nombre || "Administrador";
+            document.getElementById("adminNombreMenu").textContent=usuarioConfirmado.nombre || (usuarioConfirmado.rol==="admin"?"Administrador":"Agente de ventas");
+            configurarEntornoPersonal(usuarioConfirmado);
             document.getElementById("gestion").style.display="block";
-        }
-        if (sesionActual) {
-            const campoNombre=document.getElementById("cliente");
-            const campoCorreo=document.getElementById("correo");
-            if(campoNombre) campoNombre.value=sesionActual.nombre||"";
-            if(campoCorreo) campoCorreo.value=sesionActual.correo||"";
-        }
+            if (location.hash === "#gestion") mostrarVista("gestion", false);
+        });
         document.getElementById("formContacto").addEventListener("submit",e=>{
             e.preventDefault();
             const f=e.currentTarget, data=Object.fromEntries(new FormData(f).entries());
@@ -1863,24 +2358,6 @@ body.agent-mode #gestion .admin-heading h2::after{content:" de ventas"}
             box.textContent="Gracias por escribirnos. Tu consulta quedó registrada en esta demostración.";
             f.reset();
         });
-        // Ubicación de cada destino: abre el mapa con la ubicación textual disponible en el catálogo.
-        function agregarEnlacesMapa(){
-            document.querySelectorAll("#listaDestinos .tarjeta-destino").forEach(card=>{
-                if(card.querySelector(".mapa-destino")) return;
-                const titulo=card.querySelector("h3,h4,.destino-titulo");
-                const texto=[titulo?.textContent,card.innerText].filter(Boolean).join(" ");
-                const link=document.createElement("a");
-                link.className="mapa-destino";link.target="_blank";link.rel="noopener";
-                link.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(texto+" Perú");
-                link.textContent="⌖ Ver ubicación en el mapa";
-                const cont=card.querySelector(".destino-contenido")||card;
-                cont.appendChild(link);
-            });
-        }
-        const observerMapa=new MutationObserver(agregarEnlacesMapa);
-        const listaMapa=document.getElementById("listaDestinos");
-        if(listaMapa){observerMapa.observe(listaMapa,{childList:true,subtree:true});agregarEnlacesMapa();}
-
 </script>
 </body>
 

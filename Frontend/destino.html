@@ -1,7 +1,1330 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d2b"><title>Destino | Qhapaq Travel</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><style>:root{--green:#176b45;--dark:#123d2b;--gold:#d09b43}*{box-sizing:border-box}body{margin:0;background:#f8faf7;color:#20352a;font-family:'DM Sans',sans-serif}h1,h2,h3,.brand{font-family:'Playfair Display',serif}.top{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);box-shadow:0 2px 18px #0000000c}.brand{font-size:1.5rem;font-weight:800;color:var(--dark);text-decoration:none}.brand span{color:var(--gold)}.btn-main{background:var(--green);color:white;border:0;border-radius:30px;padding:12px 24px;font-weight:700;text-decoration:none}.hero{min-height:490px;display:flex;align-items:end;color:white;background-position:center;background-size:cover;position:relative}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071f16dc,#071f1640 75%),linear-gradient(0deg,#071f1680,transparent 60%)}.hero-inner{position:relative;z-index:1;width:min(1120px,90%);margin:0 auto;padding:85px 0 65px}.eyebrow{letter-spacing:.15em;font-size:.76rem;font-weight:700;color:#f1d69c}.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);max-width:800px}.hero p{font-size:1.1rem;max-width:680px;color:#f1f5f1}.wrap{width:min(1120px,90%);margin:0 auto}.section{padding:58px 0}.lead{font-size:1.08rem;line-height:1.8;color:#58685e}.feature{background:white;border:1px solid #e5ece5;border-radius:18px;padding:23px;height:100%;box-shadow:0 8px 24px #173b2010}.feature h3{font-size:1.2rem}.gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:15px}.gallery img:first-child{height:454px;grid-row:span 2}.map{width:100%;height:360px;border:0;border-radius:18px}.booking{background:#fff;border:1px solid #e5ece5;border-radius:20px;padding:26px;box-shadow:0 12px 32px #173b2010}.form-control{min-height:48px}.muted{color:#718078}.pill{display:inline-block;background:#eaf5ed;color:var(--green);border-radius:30px;padding:7px 13px;font-weight:700;font-size:.82rem}@media(max-width:700px){.hero{min-height:430px}.gallery{grid-template-columns:1fr 1fr}.gallery img:first-child{grid-column:span 2;grid-row:auto;height:250px}.gallery img{height:160px}.section{padding:42px 0}.top{height:66px}}</style></head><body><header class="top"><a class="brand" href="index.html">Qhapaq <span>Travel</span></a><a href="index.html#destinos" class="text-success fw-bold text-decoration-none">← Volver a destinos</a></header><main id="contenido"><div class="wrap py-5">Cargando información del destino…</div></main><script>
-const API=window.QHAPAQ_API_URL||'';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n||0).toLocaleString('es-PE',{style:'currency',currency:'PEN',maximumFractionDigits:0});let actual;
-async function init(){const id=new URLSearchParams(location.search).get('id');if(!id){error('No se indicó un destino.');return}let ds=[];try{const r=await fetch('destinos-detalle.json');if(r.ok)ds=await r.json()}catch(e){};let item=ds.find(x=>x.id===id);try{const r=await fetch(API+'/api/destinos');if(r.ok){const j=await r.json();const arr=Array.isArray(j)?j:(j.destinos||[]);const live=arr.find(x=>String(x.id)===id);if(live)item={...item,...live}}}catch(e){};if(!item){error('No encontramos este destino. Regresa al catálogo y selecciona otro lugar.');return}actual=item;render(item)}
-function error(msg){document.getElementById('contenido').innerHTML=`<div class="wrap py-5"><div class="alert alert-warning">${esc(msg)}</div><a class="btn-main" href="index.html#destinos">Volver al catálogo</a></div>`}
-function render(d){document.title=d.nombre+' | Qhapaq Travel';const imgs=d.galeria||[d.imagen,d.imagen,d.imagen];const lat=Number(d.lat??d.latitud??-13.1631),lng=Number(d.lng??d.longitud??-72.545);const map=`https://www.google.com/maps?q=${lat},${lng}&output=embed`;const mapsLink=`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;const servicios=(d.servicios||['Orientación turística','Recorrido guiado','Asistencia durante la visita']).map(x=>`<div class="col-md-4"><article class="feature"><div class="pill mb-3">Incluido / disponible</div><h3>${esc(x)}</h3><p class="muted mb-0">Consulta condiciones, horarios y disponibilidad al solicitar tu reserva.</p></article></div>`).join('');const actividades=(d.experiencias||d.actividades||[]).map(x=>`<li class="mb-2">${esc(x)}</li>`).join('');const price=Number(d.precio||0),slots=Number(d.disponibles||0);document.getElementById('contenido').innerHTML=`<section class="hero" style="background-image:url('${esc(d.imagen)}')"><div class="hero-inner"><div class="eyebrow">${esc(d.categoria||'DESTINO TURÍSTICO')} · ${esc(d.ubicacion)}</div><h1 class="mt-3">${esc(d.nombre)}</h1><p>${esc(d.frase||'Descubre una experiencia inolvidable en el Perú.')}</p><a class="btn-main" href="#reservar">Planear mi visita ↓</a></div></section><section class="section"><div class="wrap"><div class="row g-4 align-items-start"><div class="col-lg-8"><span class="pill">Conoce el destino</span><h2 class="mt-3">Una experiencia para recordar</h2><p class="lead">${esc(d.descripcion||'Descubre los atractivos, paisajes y cultura de este destino peruano.')}</p><h3 class="mt-4">¿Qué podrás disfrutar?</h3><ul class="lead">${actividades}</ul></div><div class="col-lg-4"><div class="feature"><div class="muted">Experiencia desde</div><div class="display-5 fw-bold">${money(price)}</div><div class="muted">por persona · precio referencial</div><hr><div class="d-flex justify-content-between"><span>Disponibilidad</span><strong>${slots>0?slots+' cupos':'Consultar lista de espera'}</strong></div><a class="btn-main d-block text-center mt-3" href="#reservar">${slots>0?'Reservar experiencia':'Solicitar lista de espera'}</a></div></div></div></div></section><section class="section pt-0"><div class="wrap"><h2 class="mb-4">Galería del lugar</h2><div class="gallery">${imgs.slice(0,3).map((u,i)=>`<img src="${esc(u)}" alt="${esc(d.nombre)} - fotografía ${i+1}" loading="lazy" onerror="this.src='${esc(d.imagen)}'">`).join('')}</div></div></section><section class="section pt-0"><div class="wrap"><h2 class="mb-4">Servicios y experiencias</h2><div class="row g-3">${servicios}</div></div></section><section class="section pt-0"><div class="wrap"><div class="row g-4"><div class="col-lg-5"><h2>Ubicación y GPS</h2><p class="lead">${esc(d.ubicacion)}. Consulta la ubicación y abre las indicaciones en Google Maps.</p><p><strong>Coordenadas:</strong> ${lat.toFixed(5)}, ${lng.toFixed(5)}</p><a class="btn-main" href="${mapsLink}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div><div class="col-lg-7"><iframe class="map" title="Mapa de ${esc(d.nombre)}" src="${map}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></div></section><section class="section pt-0" id="reservar"><div class="wrap"><div class="row g-4"><div class="col-lg-5"><span class="pill">Tu siguiente aventura</span><h2 class="mt-3">Solicita tu reserva</h2><p class="lead">Completa tus datos y la cantidad de viajeros. El sistema verificará los cupos al enviar la solicitud. Si no hay disponibilidad, podrás quedar en lista de espera cuando el backend lo permita.</p><div class="feature"><strong>${esc(d.nombre)}</strong><div class="muted">${esc(d.ubicacion)}</div><div class="mt-2">${money(price)} <small>/ persona</small></div></div></div><div class="col-lg-7"><form class="booking" id="formReserva"><div class="row g-3"><div class="col-md-6"><label class="form-label fw-semibold">Nombre completo</label><input class="form-control" name="cliente" required minlength="3" autocomplete="name"></div><div class="col-md-6"><label class="form-label fw-semibold">Correo electrónico</label><input class="form-control" name="correo" type="email" required autocomplete="email"></div><div class="col-md-6"><label class="form-label fw-semibold">Teléfono</label><input class="form-control" name="telefono" type="tel" required minlength="7" autocomplete="tel"></div><div class="col-md-6"><label class="form-label fw-semibold">Fecha de viaje</label><input class="form-control" name="fecha_viaje" type="date" min="${new Date().toISOString().slice(0,10)}" required></div><div class="col-md-6"><label class="form-label fw-semibold">Número de viajeros</label><input class="form-control" name="viajeros" type="number" min="1" max="20" value="1" required></div><div class="col-md-6"><label class="form-label fw-semibold">Total referencial</label><input class="form-control" id="total" value="${money(price)}" readonly></div><div class="col-12"><button class="btn-main w-100" type="submit">Enviar solicitud de reserva</button><div class="small muted mt-2">El envío requiere conexión con el servidor Flask. Esta página no procesa pagos.</div><div id="resultado" class="mt-3" role="status" aria-live="polite"></div></div></div></form></div></div></div></section>`;
-const f=document.getElementById('formReserva'),n=f.elements.viajeros;const total=()=>document.getElementById('total').value=money(price*Math.max(1,Math.min(20,Number(n.value)||1)));n.addEventListener('input',total);f.addEventListener('submit',async e=>{e.preventDefault();const out=document.getElementById('resultado'),btn=f.querySelector('button[type=submit]');if(!f.reportValidity())return;btn.disabled=true;btn.textContent='Enviando…';out.className='alert alert-info';out.textContent='Conectando con Qhapaq Travel…';const payload={cliente:f.elements.cliente.value.trim(),correo:f.elements.correo.value.trim(),telefono:f.elements.telefono.value.trim(),id_destino:d.id,destino:d.nombre,fecha_viaje:f.elements.fecha_viaje.value,viajeros:Number(n.value)};try{const r=await fetch(API+'/api/reservas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let j={};try{j=await r.json()}catch(_){}if(!r.ok)throw new Error(j.error||j.mensaje||'No se pudo registrar la solicitud.');out.className='alert alert-success';out.textContent=j.mensaje||j.message||'Solicitud enviada correctamente. Revisa la confirmación del agente de ventas.';f.reset();n.value=1;total()}catch(err){out.className='alert alert-warning';out.textContent='No se pudo enviar la reserva: '+err.message+'. Verifica que Flask esté activo y que la URL de API sea correcta.'}finally{btn.disabled=false;btn.textContent='Enviar solicitud de reserva'}})}
-init();</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d2b">
+    <title>Destino | Qhapaq Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css?v=20">
+    <style>
+        :root{--green:#176b45;--dark:#123d2b;--gold:#d09b43}
+        *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f8faf7;color:#20352a;font-family:"DM Sans",sans-serif}
+        h1,h2,h3,.brand{font-family:"Playfair Display",serif}.top{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);box-shadow:0 2px 18px #0000000c;position:relative;z-index:2}
+        .brand{font-size:1.5rem;font-weight:800;color:var(--dark);text-decoration:none}.brand span{color:var(--gold)}
+        .btn-main{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:30px;padding:12px 24px;font-weight:700;text-decoration:none}.btn-main:hover{background:var(--dark);color:#fff}
+        .hero{min-height:490px;display:flex;align-items:end;color:#fff;background-position:center;background-size:cover;position:relative}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071f16dc,#071f1640 75%),linear-gradient(0deg,#071f1680,transparent 60%)}.hero-inner{position:relative;z-index:1;width:min(1120px,90%);margin:0 auto;padding:85px 0 65px}.eyebrow{letter-spacing:.15em;font-size:.76rem;font-weight:700;color:#f1d69c}.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);max-width:800px}.hero p{font-size:1.1rem;max-width:680px;color:#f1f5f1}
+        .wrap{width:min(1320px,92%);margin:0 auto}.section{padding:58px 0}.lead{font-size:1.08rem;line-height:1.8;color:#58685e}.feature,.booking{background:#fff;border:1px solid #e5ece5;border-radius:18px;padding:23px;height:100%;box-shadow:0 8px 24px #173b2010}.feature h3{font-size:1.2rem}.gallery{position:relative;overflow:hidden;border-radius:18px;background:#eaf2eb;box-shadow:0 8px 24px #173b2010}.gallery-track{display:flex;touch-action:pan-y;transition:transform .45s ease}.gallery-slide{min-width:100%;margin:0;position:relative}.gallery-slide img{display:block;width:100%;height:clamp(280px,45vw,560px);object-fit:cover}.gallery-caption{position:absolute;left:18px;right:18px;bottom:16px;padding:10px 14px;background:#071f16b8;color:#fff;border-radius:10px;font-size:.9rem}.gallery-control{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--dark);font-size:1.7rem;line-height:1;box-shadow:0 5px 18px #0003}.gallery-control:hover{background:#fff}.gallery-control.prev{left:16px}.gallery-control.next{right:16px}.gallery-indicators{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}.gallery-indicator{width:10px;height:10px;padding:0;border:1px solid #fff;border-radius:50%;background:#ffffff80}.gallery-indicator.active{background:#fff;transform:scale(1.18)}.destination-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.85fr);gap:32px;align-items:start}.destination-left .section{padding-top:0}.location-panel{position:sticky;top:24px}.location-panel .map{margin:16px 0}.map{width:100%;height:360px;border:0;border-radius:18px;box-shadow:0 8px 24px #173b2010}.form-control{min-height:48px}.muted{color:#718078}.pill{display:inline-block;background:#eaf5ed;color:var(--green);border-radius:30px;padding:7px 13px;font-weight:700;font-size:.82rem}
+        #contenido{flex:1 0 auto}#pagoReserva[hidden]{display:none!important}#comprobante{break-inside:avoid}
+        #pagoReserva:not([hidden]){position:fixed;inset:0;z-index:20;overflow:auto;background:#f8faf7;padding:0}
+        .payment-shell{min-height:100vh;display:flex;flex-direction:column}.payment-top{background:#fff;border-bottom:1px solid #e2ebe3;padding:18px max(4vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}.payment-top .brand{font-size:1.35rem}.payment-progress{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px 20px 0;color:#718078;font-size:.85rem;font-weight:700}.payment-progress span{padding:8px 14px;border-radius:999px;background:#eaf5ed}.payment-progress .active{background:var(--green);color:#fff}.payment-content{width:min(1180px,92%);margin:0 auto;flex:1;display:flex;align-items:center;padding:30px 0 55px}.payment-content .section{width:100%}.payment-back{border:0;background:transparent;color:var(--green);font-weight:700;padding:0}.detail-footer{background:#102f22;color:#dce9df;padding:22px 20px;text-align:center;font-size:.9rem}
+        .payment-form-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.payment-lock{border-radius:999px;background:#edf5ef;color:var(--green);font-size:.78rem;font-weight:800;padding:8px 13px}.payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 16px}.payment-method{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #dfe9e0;border-radius:15px;background:#fff;padding:13px 12px;color:#20352a;transition:.2s ease}.payment-method:hover,.payment-method.selected{border-color:var(--green);box-shadow:0 0 0 3px #176b4520;transform:translateY(-2px)}.payment-method strong,.payment-method small{display:block}.payment-method small{color:#718078;margin-top:3px}.method-logo{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:#fff;font-weight:800}.method-yape{background:#742489}.method-plin{background:#00a9df}.method-card{background:#176b45;font-size:.72rem}.payment-hint{background:#f0f7f1;border:1px solid #dcecdf;border-radius:12px;padding:12px 14px;color:#365643;font-size:.9rem;margin-bottom:18px}.payment-fields{margin-top:15px}.card-preview{background:linear-gradient(135deg,#123d2b,#2b7a56);color:#fff;border-radius:18px;padding:21px;margin:0 0 20px;min-height:154px;box-shadow:0 12px 24px #123d2b2c}.card-preview-brand{text-align:right;font-weight:700;color:#d8bd7b}.card-preview-number{font-size:1.25rem;letter-spacing:.12em;margin:28px 0 18px}.payment-trust{display:flex;flex-direction:column;gap:5px;color:#365643;background:#edf5ef;border-radius:14px;padding:15px 17px}.payment-trust span{font-size:.88rem;color:#718078}
+        .payment-form > label[for="metodoPago"],#metodoPago,#campoCodigoPago{display:none!important}
+        .payment-feedback[hidden]{display:none!important}.payment-feedback{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(18,61,43,.58);backdrop-filter:blur(4px)}.payment-feedback-card{position:relative;width:min(440px,100%);background:#fff;border-radius:24px;padding:34px 30px;text-align:center;box-shadow:0 24px 80px #0004}.payment-feedback-close{position:absolute;top:14px;right:16px;border:0;background:#eef5ef;border-radius:50%;width:34px;height:34px;font-size:1.3rem;color:var(--green)}.payment-feedback-icon{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#e5f5e9;color:#18814a;font-size:1.7rem;font-weight:800}.payment-feedback.is-error .payment-feedback-icon{background:#fde9e9;color:#b54444}.payment-feedback h3{margin-bottom:10px}.payment-confirmation{width:100%;padding:clamp(24px,5vw,54px);border:0;background:linear-gradient(145deg,#f7fbf7,#fff);text-align:left}.payment-confirmation h2{color:var(--dark);font-size:clamp(1.8rem,4vw,2.7rem)}.payment-confirmation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:24px 0}.payment-confirmation-grid p{margin:0;padding-bottom:10px;border-bottom:1px solid #e5ece5}.payment-itinerary{background:#eef7ef;border-radius:14px;padding:18px;margin:22px 0}.payment-confirmation-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}@media(max-width:600px){.payment-confirmation-grid{grid-template-columns:1fr}.payment-confirmation-actions>*{width:100%;text-align:center}}
+        @media(max-width:760px){.payment-top{padding:15px 18px}.payment-top .brand{font-size:1.15rem}.payment-progress{justify-content:flex-start;overflow:auto;flex-wrap:nowrap;padding-left:18px;padding-right:18px}.payment-progress span{white-space:nowrap}.payment-content{width:min(100% - 28px,560px);padding-top:24px}.payment-methods{grid-template-columns:1fr}.payment-form-heading{display:block}.payment-lock{display:inline-block;margin-top:12px}.card-preview-number{font-size:1rem}.payment-top .payment-back{font-size:.84rem}}
+        @media(max-width:900px){.destination-layout{grid-template-columns:1fr}.location-panel{position:static}.destination-left .section{padding-bottom:42px}}
+        @media(max-width:700px){.hero{min-height:430px}.gallery-slide img{height:300px}.gallery-control{width:38px;height:38px}.gallery-control.prev{left:10px}.gallery-control.next{right:10px}.section{padding:42px 0}.top{height:66px}.top a:last-child{font-size:.85rem}}
+        .gallery-control { background: #fff; }
+        .qhapaq-profile { position:relative; }
+        .qhapaq-profile-trigger { display:flex; align-items:center; gap:8px; border:1px solid #cfe0d3; background:#fff; color:#123d2b; border-radius:999px; padding:5px 11px 5px 6px; font-weight:700; }
+        .qhapaq-avatar { width:32px; height:32px; display:grid; place-items:center; flex:0 0 32px; border-radius:50%; background:#176b45; color:#fff; font-size:.9rem; font-weight:800; overflow:hidden; }
+        .qhapaq-profile-name { max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .qhapaq-profile-chevron { font-size:1.1rem; line-height:1; transition:transform .2s ease; }
+        .qhapaq-profile.is-open .qhapaq-profile-chevron { transform:rotate(180deg); }
+        .qhapaq-profile-menu { position:absolute; right:0; top:calc(100% + 10px); width:250px; padding:9px; background:#fff; border:1px solid #dce9df; border-radius:16px; box-shadow:0 18px 42px rgba(18,61,43,.18); z-index:30; }
+        .qhapaq-profile-menu[hidden] { display:none!important; }
+        .qhapaq-profile-menu [hidden] { display:none!important; }
+.navbar-qhapaq #sesionHeader[hidden] { display:none!important; }
+        .qhapaq-profile-menu a, .qhapaq-profile-menu button { display:block; width:100%; padding:10px 12px; border:0; border-radius:10px; background:transparent; color:#234332; text-align:left; text-decoration:none; font:inherit; font-size:.92rem; }
+        .qhapaq-profile-menu a:hover, .qhapaq-profile-menu button:hover { background:#edf6ef; color:#176b45; }
+        .qhapaq-profile-summary { display:flex; align-items:center; gap:10px; padding:8px 8px 12px; }
+        .qhapaq-profile-summary strong, .qhapaq-profile-summary small { display:block; }
+        .qhapaq-profile-summary small { margin-top:2px; color:#718078; text-transform:capitalize; }
+        .qhapaq-profile-separator { height:1px; margin:7px 4px; background:#e3ece4; }
+        .qhapaq-profile-menu button { color:#a23d3d; }
+        .top { display:none!important; }
+        .navbar-qhapaq > .container { width:min(1680px,94%); max-width:none; display:flex; justify-content:space-between; align-items:center; }
+        .navbar-qhapaq .marca { color:#123d2b; font-family:"Playfair Display",serif; font-size:clamp(1.6rem,1.7vw,2rem); font-weight:800; }
+        .navbar-qhapaq .marca span { color:#d09b43; }
+        .top > .qhapaq-profile { margin-left:auto; }
+        .top #destinoPerfil, .top #destinoCerrarSesion { display:none!important; }
+        @media(max-width:700px){.top{padding-left:14px;padding-right:14px;gap:8px}.top > .d-flex{gap:8px!important}.top > .d-flex > a:first-child{font-size:0}.top > .d-flex > a:first-child::before{content:"←";font-size:1.1rem}.qhapaq-profile-name{max-width:105px}}
+    </style>
+    <style>
+        /* ComposiciÃ³n editorial de la secciÃ³n de servicios, paquetes y mapa. */
+        .wrap { width: min(1440px, 94%); }
+        .destination-layout {
+            grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr);
+            gap: clamp(18px, 2vw, 28px);
+        }
+        .destination-left { min-width: 0; }
+        .destination-left .section { padding-bottom: 42px; }
+        .services-grid,
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(16px, 1.5vw, 22px) !important;
+            margin: 0 !important;
+        }
+        .services-grid > *,
+        .packages-grid > * {
+            width: auto;
+            max-width: none;
+            padding: 0;
+        }
+        .services-grid > :only-child,
+        .packages-grid > :only-child { grid-column: 1 / -1; }
+        .service-card,
+        .package-card {
+            padding: clamp(24px, 2vw, 32px);
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(23, 59, 32, .08);
+        }
+        .service-card { min-height: 188px; }
+        .service-card h3,
+        .package-card h3 { font-size: clamp(1.25rem, 1.6vw, 1.55rem); }
+        .package-card { min-height: 100%; }
+        .package-card .display-6 { color: var(--green); font-size: clamp(2rem, 2.8vw, 2.75rem); }
+        .location-panel {
+            align-self: start;
+            height: fit-content;
+            min-width: 0;
+            width: 100%;
+            padding: clamp(24px, 2.2vw, 34px);
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(23, 59, 32, .1);
+        }
+        .location-panel h2 { margin-bottom: 8px; }
+        .location-panel .lead { margin-bottom: 0; }
+        .location-panel .map {
+            height: clamp(380px, 30vw, 430px);
+            margin: 20px 0 18px;
+            border-radius: 16px;
+        }
+        .location-panel .btn-main { margin-top: 8px; }
+        @media (max-width: 1050px) and (min-width: 701px) {
+            .destination-layout {
+                grid-template-columns: minmax(0, 1.25fr) minmax(280px, .85fr);
+                gap: 18px;
+            }
+            .services-grid,
+            .packages-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .destination-layout {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 28px;
+            }
+        }
+        @media (max-width: 700px) {
+            .wrap { width: min(100% - 28px, 620px); }
+            .services-grid,
+            .packages-grid { grid-template-columns: 1fr; }
+            .location-panel .map { height: 340px; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top navbar-qhapaq" id="destinoNavbar">
+    <div class="container py-2">
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn-menu-lateral" type="button" id="abrirMenu" aria-label="Abrir menú de navegación" aria-controls="menuLateral" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <a class="navbar-brand marca mb-0" href="index.html#inicio">Qhapaq<span>.</span>Travel</a>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn-tema" type="button" id="botonTema" aria-label="Cambiar tema" title="Cambiar tema">☾</button>
+            <a class="btn btn-verde" href="index.html#cuenta" id="btnAcceso">Iniciar sesión</a>
+            <div class="d-flex align-items-center gap-2" id="sesionHeader" hidden>
+                <div class="qhapaq-profile">
+                    <button class="qhapaq-profile-trigger" type="button" id="profileTrigger" aria-haspopup="true" aria-expanded="false">
+                        <span class="qhapaq-avatar" id="profileAvatar" aria-hidden="true"></span>
+                        <span class="qhapaq-profile-name" id="nombrePerfilHeader"></span>
+                        <span class="qhapaq-profile-chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="qhapaq-profile-menu" id="profileMenu" role="menu" hidden>
+                        <div class="qhapaq-profile-summary"><span class="qhapaq-avatar" id="profileAvatarMenu" aria-hidden="true"></span><span><strong id="profileMenuName"></strong><small id="profileMenuRole"></small></span></div>
+                        <a class="qhapaq-client-option" href="index.html#cuenta" role="menuitem">Mi perfil</a>
+                        <a class="qhapaq-client-option" href="index.html#mis-reservas" role="menuitem">Mis reservas</a>
+                        <a class="qhapaq-client-option" href="index.html#pago" role="menuitem">Mis pagos</a>
+                        <a class="qhapaq-client-option" href="index.html#cuenta" role="menuitem">Configuración de cuenta</a>
+                        <a class="qhapaq-staff-option" href="index.html#gestion" role="menuitem" hidden>Administración</a>
+                        <div class="qhapaq-profile-separator"></div>
+                        <button type="button" id="profileLogout" role="menuitem">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="fondo-menu" id="fondoMenu"></div>
+<aside class="menu-lateral" id="menuLateral" aria-label="Menú principal" aria-hidden="true">
+    <div class="menu-cabecera">
+        <div><span class="menu-etiqueta">MENÚ PRINCIPAL</span><h2>Qhapaq<span>.</span>Travel</h2></div>
+        <button type="button" class="btn-cerrar-menu" id="cerrarMenu" aria-label="Cerrar menú">&times;</button>
+    </div>
+    <p class="menu-titulo">NAVEGACIÓN</p>
+    <a href="index.html#inicio" class="enlace-menu">Inicio</a>
+    <a href="index.html#destinos" class="enlace-menu">Explorar destinos</a>
+    <a href="index.html#nosotros" class="enlace-menu">Sobre nosotros</a>
+    <a href="index.html#beneficios" class="enlace-menu">Beneficios</a>
+    <a href="index.html#promociones" class="enlace-menu">Promociones</a>
+    <a href="index.html#mis-reservas" class="enlace-menu enlace-sesion" hidden>Mis reservas</a>
+    <a href="index.html#gestion" class="enlace-menu enlace-admin" hidden>Administración</a>
+    <a href="index.html#actores" class="enlace-menu">Tipos de usuario</a>
+    <a href="index.html#contacto" class="enlace-menu">Contacto</a>
+    <div class="menu-pie"><p>Descubre el Perú a tu manera.</p></div>
+</aside>
+<!-- Encabezado anterior conservado fuera de la interfaz para no perder referencias históricas. -->
+<header class="top" hidden aria-hidden="true">
+    <a class="brand" href="index.html">Qhapaq <span>Travel</span></a>
+    <div class="d-flex align-items-center gap-3">
+        <a href="index.html#destinos" class="text-success fw-bold text-decoration-none">← Volver a destinos</a>
+        <a href="index.html#mis-reservas" id="destinoPerfil" class="text-success fw-bold text-decoration-none" hidden></a>
+        <button type="button" id="destinoCerrarSesion" class="btn btn-sm btn-outline-secondary" hidden>Cerrar sesión</button>
+        <a href="index.html#cuenta" id="destinoLogin" class="btn btn-sm btn-success">Iniciar sesión</a>
+    </div>
+        <div class="qhapaq-profile" id="destinoSesionHeader" hidden>
+            <button class="qhapaq-profile-trigger" type="button" id="destinoProfileTrigger" aria-haspopup="true" aria-expanded="false">
+                <span class="qhapaq-avatar" id="destinoProfileAvatar" aria-hidden="true"></span>
+                <span class="qhapaq-profile-name" id="destinoNombrePerfil"></span>
+                <span class="qhapaq-profile-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="qhapaq-profile-menu" id="destinoProfileMenu" role="menu" hidden>
+                <div class="qhapaq-profile-summary"><span class="qhapaq-avatar" id="destinoProfileAvatarMenu" aria-hidden="true"></span><span><strong id="destinoProfileMenuName"></strong><small id="destinoProfileMenuRole"></small></span></div>
+                <a class="qhapaq-client-option" href="index.html#cuenta" role="menuitem">Mi perfil</a>
+                <a class="qhapaq-client-option" href="index.html#mis-reservas" role="menuitem">Mis reservas</a>
+                <a class="qhapaq-client-option" href="index.html#pago" role="menuitem">Mis pagos</a>
+                <a class="qhapaq-client-option" href="index.html#cuenta" role="menuitem">ConfiguraciÃ³n de cuenta</a>
+                <a class="qhapaq-staff-option" href="index.html#gestion" role="menuitem" hidden>AdministraciÃ³n</a>
+                <div class="qhapaq-profile-separator"></div>
+                <button type="button" id="destinoProfileLogout" role="menuitem">Cerrar sesiÃ³n</button>
+            </div>
+        </div>
+</header>
+<main id="contenido" aria-live="polite">
+    <div class="wrap py-5"><div class="alert alert-info">Cargando información del destino…</div></div>
+</main>
+<footer class="detail-footer">© <span id="anioDestino"></span> Qhapaq Travel · Explora el Perú</footer>
+<script>
+    const API = window.QHAPAQ_API_URL ||
+        (location.protocol === "file:" || ["5500", "5501", "5502"].includes(location.port)
+            ? "http://127.0.0.1:5055"
+            : location.origin);
+
+    const TOKEN_KEY = "qhapaq_token";
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+
+    const money = n => Number(n || 0).toLocaleString("es-PE", {
+        style: "currency",
+        currency: "PEN",
+        maximumFractionDigits: 0
+    });
+
+    const fechaTexto = fecha => {
+        if (!fecha) return "No definida";
+        return new Date(fecha + "T00:00:00").toLocaleDateString("es-PE");
+    };
+
+    let actual;
+    let paquetesDestino = [];
+    let paqueteSeleccionado = null;
+    let usuarioConfirmadoDestino = null;
+
+    function tokenActual() {
+        return localStorage.getItem(TOKEN_KEY);
+    }
+
+    function usuarioActual() {
+        return usuarioConfirmadoDestino;
+    }
+
+    async function validarSesionDestino() {
+        const token = tokenActual();
+        if (!token) { actualizarEncabezadoDestino(null); return null; }
+        try {
+            const response = await fetch(API + "/api/auth/session", {headers: {"Authorization": `Bearer ${token}`} });
+            const data = await response.json().catch(() => ({}));
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem(TOKEN_KEY);
+                localStorage.removeItem("qhapaq_usuario");
+                usuarioConfirmadoDestino = null;
+                actualizarEncabezadoDestino(null);
+                return null;
+            }
+            if (!response.ok) {
+                console.warn(`No se pudo validar la sesiÃ³n (${response.status}); se conserva el token para reintentar.`);
+                usuarioConfirmadoDestino = null;
+                actualizarEncabezadoDestino(null);
+                return null;
+            }
+            if (!data.usuario) {
+                console.warn("El backend no devolviÃ³ un usuario de sesiÃ³n; se conserva el token para reintentar.");
+                usuarioConfirmadoDestino = null;
+                actualizarEncabezadoDestino(null);
+                return null;
+            }
+            localStorage.setItem("qhapaq_usuario", JSON.stringify(data.usuario));
+            usuarioConfirmadoDestino = data.usuario;
+            actualizarEncabezadoDestino(data.usuario);
+            return data.usuario;
+        } catch (error) {
+            console.warn("No se pudo contactar al backend para validar la sesiÃ³n; se conserva el token.", error);
+            usuarioConfirmadoDestino = null;
+            actualizarEncabezadoDestino(null);
+            return null;
+        }
+    }
+
+    function actualizarEncabezadoDestino(usuario) {
+        const autenticado = Boolean(usuario && tokenActual());
+        document.querySelectorAll(".qhapaq-client-option").forEach(x=>x.hidden=!(autenticado && usuario.rol === "cliente"));
+        document.querySelectorAll(".qhapaq-staff-option").forEach(x=>x.hidden=!(autenticado && ["admin","agente"].includes(usuario.rol)));
+        const commonLogin=document.getElementById("btnAcceso");
+        const commonHeader=document.getElementById("sesionHeader");
+        if(commonLogin){
+            commonLogin.hidden=!autenticado;
+            if(autenticado) commonLogin.setAttribute("hidden","");
+            else commonLogin.removeAttribute("hidden");
+        }
+        if(commonHeader) commonHeader.hidden=!autenticado;
+        document.querySelectorAll("#nombrePerfilHeader").forEach(x=>x.textContent=autenticado ? (usuario.nombre || "Mi perfil") : "");
+        const commonInitial=autenticado ? String(usuario.nombre || "U").trim().charAt(0).toUpperCase() : "";
+        ["profileAvatar","profileAvatarMenu"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=commonInitial;});
+        const commonName=document.getElementById("profileMenuName");
+        const commonRole=document.getElementById("profileMenuRole");
+        if(commonName) commonName.textContent=autenticado ? (usuario.nombre || "Mi perfil") : "";
+        if(commonRole) commonRole.textContent=autenticado ? (usuario.rol || "cliente") : "";
+        document.querySelectorAll(".enlace-sesion").forEach(x=>x.hidden=!autenticado);
+        document.querySelectorAll(".enlace-admin").forEach(x=>x.hidden=!(autenticado && ["admin","agente"].includes(usuario.rol)));
+        if(!autenticado) cerrarMenuPerfilComun();
+        if(!autenticado) cerrarMenuPerfilDestino();
+    }
+
+    function cerrarMenuPerfilComun(){
+        const menu=document.getElementById("profileMenu");
+        const trigger=document.getElementById("profileTrigger");
+        document.querySelector("#sesionHeader .qhapaq-profile")?.classList.remove("is-open");
+        if(menu) menu.hidden=true;
+        trigger?.setAttribute("aria-expanded","false");
+    }
+
+    function alternarMenuPerfilComun(){
+        const profile=document.querySelector("#sesionHeader .qhapaq-profile");
+        const menu=document.getElementById("profileMenu");
+        const trigger=document.getElementById("profileTrigger");
+        if(!profile || !menu) return;
+        const abierto=profile.classList.toggle("is-open");
+        menu.hidden=!abierto;
+        trigger?.setAttribute("aria-expanded",String(abierto));
+    }
+
+    document.getElementById("profileTrigger")?.addEventListener("click",alternarMenuPerfilComun);
+    document.getElementById("profileLogout")?.addEventListener("click",cerrarSesionDestino);
+    document.addEventListener("click",event=>{if(!event.target.closest("#sesionHeader .qhapaq-profile"))cerrarMenuPerfilComun();});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape")cerrarMenuPerfilComun();});
+
+    function cerrarMenuPerfilDestino() {
+        const perfil=document.getElementById("destinoSesionHeader");
+        const menu=document.getElementById("destinoProfileMenu");
+        const trigger=document.getElementById("destinoProfileTrigger");
+        perfil?.classList.remove("is-open");
+        if(menu) menu.hidden=true;
+        trigger?.setAttribute("aria-expanded", "false");
+    }
+
+    function alternarMenuPerfilDestino() {
+        const perfil=document.getElementById("destinoSesionHeader");
+        const menu=document.getElementById("destinoProfileMenu");
+        const trigger=document.getElementById("destinoProfileTrigger");
+        if(!perfil || !menu) return;
+        const abierto=perfil.classList.toggle("is-open");
+        menu.hidden=!abierto;
+        trigger?.setAttribute("aria-expanded", String(abierto));
+    }
+
+    document.getElementById("destinoProfileTrigger")?.addEventListener("click", alternarMenuPerfilDestino);
+    document.addEventListener("click", event => { if(!event.target.closest("#destinoSesionHeader")) cerrarMenuPerfilDestino(); });
+    document.addEventListener("keydown", event => { if(event.key === "Escape") cerrarMenuPerfilDestino(); });
+
+    async function init() {
+        const id = new URLSearchParams(location.search).get("id");
+
+        if (!id) {
+            error("No se indicó un destino.");
+            return;
+        }
+
+        let ds = [];
+
+        try {
+            const r = await fetch("destinos-detalle.json");
+            if (r.ok) ds = await r.json();
+        } catch (e) {
+            console.error("No se pudo cargar el detalle local:", e);
+        }
+
+        let item = ds.find(x => String(x.id) === id);
+
+        try {
+            const r = await fetch(API + "/api/destinos");
+
+            if (r.ok) {
+                const j = await r.json();
+                const arr = Array.isArray(j) ? j : (j.destinos || j.items || []);
+                const live = arr.find(x => String(x.id) === id);
+
+                if (live) item = { ...item, ...live };
+            }
+        } catch (e) {
+            console.error("No se pudo consultar destinos:", e);
+        }
+
+        if (!item) {
+            error("No encontramos este destino. Regresa al catálogo y selecciona otro lugar.");
+            return;
+        }
+
+        actual = item;
+
+        try {
+            const r = await fetch(API + "/api/paquetes");
+
+            if (!r.ok) throw new Error("No se pudieron cargar los paquetes.");
+
+            const j = await r.json();
+            const lista = Array.isArray(j) ? j : (j.items || []);
+
+            const hoy = new Date().toISOString().slice(0, 10);
+            paquetesDestino = lista.filter(p =>
+                String(p.id_destino) === String(id) &&
+                p.estado === "activo" &&
+                Number(p.disponibles || 0) >= 0 &&
+                (p.vigente !== false) &&
+                (!p.fecha_fin || p.fecha_fin >= hoy)
+            );
+        } catch (e) {
+            console.error(e);
+            paquetesDestino = [];
+        }
+
+        await validarSesionDestino();
+        render(item);
+        actualizarEncabezadoDestino(usuarioConfirmadoDestino);
+        const notaReserva = document.getElementById("notaReservaSesion");
+        if (notaReserva) notaReserva.textContent = usuarioConfirmadoDestino
+            ? "La solicitud utilizará tu sesión confirmada. Tras registrar la solicitud, el pago se realizará mediante el checkout seguro disponible."
+            : "La reserva requiere iniciar sesión. Tras registrar la solicitud, el pago se realizará mediante el checkout seguro disponible.";
+    }
+
+    function error(msg) {
+        document.getElementById("contenido").innerHTML = `
+        <div class="wrap py-5">
+            <div class="alert alert-warning">${esc(msg)}</div>
+            <a class="btn-main" href="index.html#destinos">Volver al catálogo</a>
+        </div>`;
+    }
+
+    function imagenURLDestino(valor) {
+        const url = typeof valor === "string" ? valor.trim() : "";
+        return /^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(url) ? url : "";
+    }
+
+    function imagenPortadaDestino(destino) {
+        const galeria = Array.isArray(destino?.galeria) ? destino.galeria : [];
+        const obtenerImagen = entrada => {
+            if (typeof entrada === "string") return imagenURLDestino(entrada);
+            return imagenURLDestino(entrada?.url || entrada?.src || entrada?.imagen);
+        };
+        const portada = galeria.find(entrada => entrada && typeof entrada === "object" && entrada.portada && obtenerImagen(entrada));
+        if (portada) return obtenerImagen(portada);
+
+        const independiente = imagenURLDestino(destino?.imagen);
+        if (independiente) return independiente;
+
+        return galeria.map(obtenerImagen).find(Boolean) || "";
+    }
+
+    function render(d) {
+        document.title = d.nombre + " | Qhapaq Travel";
+
+        const portada = imagenPortadaDestino(d);
+        const imgs = (Array.isArray(d.galeria) ? d.galeria : [])
+            .map(x => typeof x === "string" ? imagenURLDestino(x) : imagenURLDestino(x && (x.url || x.src || x.imagen)))
+            .filter(Boolean);
+        if (!imgs.length && portada) imgs.push(portada);
+        while (imgs.length < 3 && portada) imgs.push(portada);
+
+        const lat = Number(d.lat ?? d.latitud);
+        const lng = Number(d.lng ?? d.longitud);
+        const coordenadasValidas = Number.isFinite(lat) && Number.isFinite(lng);
+        const map = coordenadasValidas
+            ? `https://www.google.com/maps?q=${lat},${lng}&output=embed`
+            : "";
+
+
+        const listaServicios = Array.isArray(d.servicios)
+            ? d.servicios
+            : (d.servicios && typeof d.servicios === "object"
+                ? Object.values(d.servicios)
+                : [
+                    "Orientación turística",
+                    "Recorrido guiado",
+                    "Asistencia durante la visita"
+                ]);
+
+        const serviciosReales = Array.isArray(d.servicios)
+            ? d.servicios
+            : d.servicios && typeof d.servicios === "object"
+                ? Object.values(d.servicios)
+                : d.servicios ? [d.servicios] : [];
+
+        const servicios = serviciosReales.map(x => {
+            const nombreServicio = typeof x === "string"
+                ? x
+                : (x.nombre || x.descripcion || x.tipo || "Servicio turístico");
+
+            return `
+        <div class="col-md-4">
+                            <article class="feature service-card">
+                <div class="pill mb-3">Incluido / disponible</div>
+                <h3>${esc(nombreServicio)}</h3>
+                <p class="muted mb-0">
+                    Consulta condiciones, horarios y disponibilidad.
+                </p>
+            </article>
+        </div>`;
+        }).join("");
+
+
+
+        const listaActividades = Array.isArray(d.experiencias)
+            ? d.experiencias
+            : Array.isArray(d.actividades)
+                ? d.actividades
+                : (d.experiencias && typeof d.experiencias === "object")
+                    ? Object.values(d.experiencias)
+                    : (d.actividades && typeof d.actividades === "object")
+                        ? Object.values(d.actividades)
+                        : [];
+
+        const actividadesReales = Array.isArray(d.experiencias)
+            ? d.experiencias
+            : Array.isArray(d.actividades)
+                ? d.actividades
+                : d.experiencias && typeof d.experiencias === "object"
+                    ? Object.values(d.experiencias)
+                    : d.actividades && typeof d.actividades === "object"
+                        ? Object.values(d.actividades)
+                        : [d.experiencias, d.actividades].filter(Boolean);
+
+        const actividades = actividadesReales.map(x => {
+            const nombreActividad = typeof x === "string"
+                ? x
+                : (x.nombre || x.descripcion || x.titulo || "Actividad turística");
+
+            return `<li class="mb-2">${esc(nombreActividad)}</li>`;
+        }).join("") || '<li class="muted">Todavía no hay experiencias registradas para este destino.</li>';
+
+        const tarjetasPaquetes = paquetesDestino.length
+            ? paquetesDestino.map(p => `
+            <div class="col-md-6 col-xl-4">
+                <article class="feature package-card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h3>${esc(p.nombre)}</h3>
+                        <span class="pill">Estado: ${esc(Number(p.disponibles || 0) > 0 ? (p.estado || "activo") : "Agotado")}</span>
+                    </div>
+
+                    <div class="display-6 fw-bold mt-2">
+                        ${money(p.precio_total)}
+                    </div>
+                    <p class="muted">Precio por persona</p>
+
+                    <p class="mb-1">
+                        <strong>Duración:</strong> ${Number(p.duracion_dias || 0)} días
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Desde:</strong> ${fechaTexto(p.fecha_inicio)}
+                    </p>
+                    <p class="mb-3">
+                        <strong>Hasta:</strong> ${fechaTexto(p.fecha_fin)}
+                    </p>
+
+                    <p class="muted small">
+                        Capacidad: ${Number(p.capacidad || 0)} viajeros ·
+                        Cupos disponibles: ${Number(p.disponibles || 0)}
+                    </p>
+
+                    <details class="mt-3">
+                        <summary class="fw-semibold">Itinerario y servicios</summary>
+                        <p class="small muted mt-2 mb-1">Itinerario detallado</p>
+                        <p class="small mb-2">${esc(p.itinerario || "No definido en los datos del paquete.")}</p>
+                        <p class="small muted mb-1">Servicios incluidos</p>
+                        <ul class="small mb-2">${(Array.isArray(p.servicios_detalle) && p.servicios_detalle.length
+                            ? p.servicios_detalle.map(s => `<li>${esc(s.nombre)}</li>`).join("")
+                            : "<li>No definidos en los datos del paquete.</li>")}</ul>
+                        <p class="small muted mb-1">Servicios no incluidos</p>
+                        <p class="small mb-0">${esc(p.servicios_no_incluidos || "No definidos en los datos del paquete.")}</p>
+                    </details>
+
+                    <label class="d-flex align-items-center gap-2 fw-bold">
+                        <input type="radio"
+                            name="paquete"
+                            value="${esc(p.id)}"
+                            required>
+                        ${Number(p.disponibles || 0) > 0 ? "Elegir este paquete" : "Solicitar lista de espera"}
+                    </label>
+                </article>
+            </div>`).join("")
+            : `<div class="col-12">
+            <div class="alert alert-warning">
+                Actualmente no hay paquetes activos para este destino.
+            </div>
+        </div>`;
+
+        const usuario = usuarioActual();
+        const token = tokenActual();
+
+        const sesionHTML = token && usuario
+            ? `<div class="alert alert-success">
+                Reservando como <strong>${esc(usuario.nombre)}</strong>
+                (${esc(usuario.correo)})
+           </div>
+           <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Nombre del usuario</label>
+                    <input class="form-control" value="${esc(usuario.nombre)}" readonly>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Correo electrónico</label>
+                    <input class="form-control" type="email" value="${esc(usuario.correo)}" readonly>
+                </div>
+           </div>`
+            : `<div class="alert alert-warning">
+                Para reservar debes iniciar sesión primero.
+                <a href="index.html" class="alert-link">Ir a Qhapaq Travel</a>
+           </div>`;
+
+        document.getElementById("contenido").innerHTML = `
+        <div class="wrap destino-back py-3"><a href="index.html#destinos" class="text-success fw-bold text-decoration-none">← Volver a destinos</a></div>
+        <section class="hero"
+            style="background-image:url('${esc(portada)}')">
+            <div class="hero-inner">
+                <div class="eyebrow">
+                    ${esc(d.categoria || "DESTINO TURÍSTICO")} ·
+                    ${esc(d.ubicacion)}
+                </div>
+                <h1 class="mt-3">${esc(d.nombre)}</h1>
+                <p>${esc(d.frase || "Descubre una experiencia inolvidable en el Perú.")}</p>
+                <a class="btn-main" href="#paquetes">Ver paquetes ↓</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-8">
+                        <span class="pill">Conoce el destino</span>
+                        <h2 class="mt-3">Una experiencia para recordar</h2>
+                        <p class="lead">
+                            ${esc(d.descripcion || "Descubre los atractivos, paisajes y cultura de este destino peruano.")}
+                        </p>
+                        <h3 class="mt-4">¿Qué podrás disfrutar?</h3>
+                        <ul class="lead">${actividades}</ul>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="feature">
+                            <div class="muted">Paquetes disponibles</div>
+                            <div class="display-5 fw-bold">
+                                ${paquetesDestino.length}
+                            </div>
+                            <p class="muted">Opciones para este destino</p>
+                            <a class="btn-main d-block text-center" href="#paquetes">
+                                Explorar paquetes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section pt-0">
+            <div class="wrap">
+                <h2 class="mb-4">Galería del lugar</h2>
+                <div class="gallery" data-carousel tabindex="0" aria-label="Galería de ${esc(d.nombre)}">
+                    <div class="gallery-track">
+                        ${imgs.slice(0, 3).map((u, i) => `
+                            <figure class="gallery-slide">
+                                <img src="${esc(u)}" alt="${esc(d.nombre)} - fotografía ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${esc(portada)}'">
+                                <figcaption class="gallery-caption">Imagen ${i + 1} de 3 · ${esc(d.nombre)}</figcaption>
+                            </figure>
+                        `).join("")}
+                    </div>
+                    <button type="button" class="gallery-control prev" data-carousel-prev aria-label="Imagen anterior">‹</button>
+                    <button type="button" class="gallery-control next" data-carousel-next aria-label="Imagen siguiente">›</button>
+                    <div class="gallery-indicators" role="tablist" aria-label="Posición en la galería">
+                        ${imgs.slice(0, 3).map((_, i) => `<button type="button" class="gallery-indicator${i === 0 ? " active" : ""}" data-carousel-dot="${i}" role="tab" aria-label="Ver imagen ${i + 1}" aria-selected="${i === 0}"></button>`).join("")}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section pt-0">
+            <div class="wrap destination-layout">
+                <div class="destination-left">
+                    <section class="section pt-0">
+                        <h2 class="mb-4">Servicios y experiencias</h2>
+                        <div class="row g-3 services-grid">${servicios}</div>
+                    </section>
+                    <section class="section pt-0" id="paquetes">
+                        <span class="pill">Elige tu experiencia</span>
+                        <h2 class="mt-3">Paquetes turísticos</h2>
+                        <p class="lead">Compara precios, fechas y disponibilidad. Selecciona el paquete que prefieras para continuar.</p>
+                        <div class="row g-3 packages-grid">${tarjetasPaquetes}</div>
+                    </section>
+                </div>
+                <aside class="feature location-panel">
+                    <h2>Ubicación y GPS</h2>
+                    <p class="lead">${esc(d.ubicacion)}</p>
+                    ${coordenadasValidas ? `<iframe class="map" title="Mapa de ${esc(d.nombre)}" src="${map}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>` : `<div class="feature muted text-center py-5">Ubicación pendiente de coordenadas GPS.</div>`}
+                    <p class="mb-2"><strong>Coordenadas:</strong> ${coordenadasValidas ? `${lat.toFixed(5)}, ${lng.toFixed(5)}` : "Coordenadas no disponibles"}</p>
+                    ${coordenadasValidas ? `<a class="btn-main d-block text-center" href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" rel="noopener">Abrir en Google Maps</a>` : ""}
+                </aside>
+            </div>
+        </section>
+
+        <section class="section pt-0">
+            <div class="wrap">
+                <h2 class="mb-4">Preguntas frecuentes</h2>
+                <div class="row g-3">
+                    <div class="col-md-6"><details class="feature"><summary class="fw-bold">¿Cómo elijo un paquete?</summary><p class="muted mt-3 mb-0">Compara las fechas, duración, precio y cupos publicados; luego selecciona la opción que prefieras.</p></details></div>
+                    <div class="col-md-6"><details class="feature"><summary class="fw-bold">¿Cuándo queda confirmada la reserva?</summary><p class="muted mt-3 mb-0">La solicitud queda pendiente hasta recibir la confirmación válida del pago.</p></details></div>
+                    <div class="col-md-6"><details class="feature"><summary class="fw-bold">¿Qué ocurre si no hay cupos?</summary><p class="muted mt-3 mb-0">El sistema conserva la lista de espera y respeta la prioridad definida por el backend.</p></details></div>
+                    <div class="col-md-6"><details class="feature"><summary class="fw-bold">¿Dónde consulto los servicios?</summary><p class="muted mt-3 mb-0">Los servicios mostrados corresponden únicamente a la información registrada para el destino o paquete.</p></details></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section pt-0" id="reservar">
+            <div class="wrap">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <span class="pill">Tu siguiente aventura</span>
+                        <h2 class="mt-3">Solicita tu reserva</h2>
+                        <p class="lead">
+                            Selecciona un paquete, indica tu fecha
+                            y la cantidad de viajeros.
+                        </p>
+                        <div id="resumenPaquete" class="feature">
+                            Selecciona un paquete para ver el resumen.
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <form class="booking" id="formReserva">
+                            ${sesionHTML}
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Paquete seleccionado
+                                </label>
+                                <select class="form-select form-control"
+                                    id="paqueteElegido" required>
+                                    <option value="">Primero selecciona un paquete arriba</option>
+                                    ${paquetesDestino.map(p => `
+                                        <option value="${esc(p.id)}">
+                                            ${esc(p.nombre)} - ${money(p.precio_total)} · ${Number(p.disponibles || 0) > 0 ? `${Number(p.disponibles)} cupos` : "sin cupos; lista de espera"}
+                                        </option>
+                                    `).join("")}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Teléfono celular
+                                </label>
+                                <input class="form-control"
+                                    name="telefono"
+                                    type="tel"
+                                    inputmode="numeric"
+                                    pattern="9[0-9]{8}"
+                                    minlength="9"
+                                    maxlength="9"
+                                    placeholder="987654321"
+                                    title="Ingresa un celular peruano de 9 dígitos que empiece por 9"
+                                    required>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        Fecha de viaje
+                                    </label>
+                                    <input class="form-control"
+                                        name="fecha_viaje"
+                                        id="fechaViaje"
+                                        type="date"
+                                        required
+                                        disabled>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        Número de viajeros
+                                    </label>
+                                    <input class="form-control"
+                                        name="viajeros"
+                                        id="viajeros"
+                                        type="number"
+                                        min="1"
+                                        max="20"
+                                        value="1"
+                                        required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Total referencial
+                                    </label>
+                                    <input class="form-control"
+                                        id="total"
+                                        value="S/ 0"
+                                        readonly>
+                                </div>
+
+                                <div class="col-12">
+                                    <button class="btn-main w-100"
+                                        id="btnReserva"
+                                        type="submit"
+                                        ${!token || !paquetesDestino.length ? "disabled" : ""}>
+                                        Reservar ahora
+                                    </button>
+
+                                    <div class="small muted mt-2" id="notaReservaSesion">
+                                        La reserva requiere iniciar sesión.
+                                        Tras registrar la solicitud, el pago se realizará mediante el checkout seguro disponible.
+                                    </div>
+
+                                    <div id="resultado"
+                                        class="mt-3"
+                                        role="status"
+                                        aria-live="polite"></div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section pt-0" id="pagoReserva" hidden>
+            <div class="payment-shell">
+                <header class="payment-top"><a class="brand" href="index.html">Qhapaq <span>Travel</span></a><button class="payment-back" id="volverPago" type="button">← Volver a la reserva</button></header>
+                <div class="payment-progress" aria-label="Progreso de la reserva"><span class="active">1. Reserva</span><span class="active">2. Datos</span><span class="active">3. Pago</span><span>4. Confirmación</span></div>
+                <div class="payment-content"><div class="wrap">
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-5">
+                        <span class="pill">Pago de reserva</span>
+                        <h2 class="mt-3">Completa tu pago</h2>
+                        <p class="lead">Selecciona un método para continuar y revisa el estado de tu reserva al finalizar.</p>
+                        <div id="resumenPago" class="feature"></div>
+                    </div>
+                    <div class="col-lg-7">
+                        <form class="booking payment-form" id="formPagoSimulado">
+                            <div class="payment-form-heading"><div><span class="pill">Paso 3 de 4</span><h3 class="mt-3 mb-1">Elige tu método de pago</h3><p class="muted mb-0">Completa los datos solicitados para continuar.</p></div><span class="payment-lock">Pago</span></div>
+                            <div class="payment-methods" role="radiogroup" aria-label="Método de pago">
+                                <button type="button" class="payment-method" data-metodo="yape" aria-pressed="false"><span class="method-logo method-yape">Y</span><span><strong>Yape</strong><small>Celular y PIN</small></span></button>
+                                <button type="button" class="payment-method" data-metodo="plin" aria-pressed="false"><span class="method-logo method-plin">P</span><span><strong>Plin</strong><small>Celular y PIN</small></span></button>
+                                <button type="button" class="payment-method" data-metodo="tarjeta" aria-pressed="false"><span class="method-logo method-card">•••</span><span><strong>Tarjeta</strong><small>Crédito o débito</small></span></button>
+                            </div>
+                            <div id="camposBilletera" class="payment-fields" hidden>
+                                <div class="row g-3"><div class="col-12"><label class="form-label fw-semibold" for="celularPago">Número de celular</label><input class="form-control" id="celularPago" inputmode="numeric" maxlength="9" minlength="9" pattern="[0-9]{9}" placeholder="987654321" autocomplete="tel"></div><div class="col-12"><label class="form-label fw-semibold" for="pinPago">PIN de verificación</label><input class="form-control" id="pinPago" inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" type="password" placeholder="••••••" autocomplete="off"><div class="form-text">Ingresa un PIN de seis dígitos para validar la operación.</div></div></div>
+                            </div>
+                            <div id="cardPreview" class="card-preview" hidden><div class="card-preview-brand">Qhapaq Pay</div><div class="card-preview-number" id="cardPreviewNumber">•••• •••• •••• ••••</div><div class="d-flex justify-content-between"><span id="cardPreviewName">NOMBRE DEL TITULAR</span><span id="cardPreviewExpiry">MM/AA</span></div></div>
+                            <label class="form-label fw-semibold" for="metodoPago">Método de pago</label>
+                            <select class="form-select form-control mb-3" id="metodoPago" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="tarjeta">Tarjeta</option>
+                                <option value="yape">Yape</option>
+                                <option value="plin">Plin</option>
+                                <option value="efectivo">Efectivo en oficina</option>
+                            </select>
+                            <div id="instruccionesPago" class="alert alert-info">Los datos de prueba aparecerán según el método seleccionado.</div>
+                            <div id="camposTarjeta" hidden>
+                                <div class="row g-3">
+                                    <div class="col-12"><label class="form-label" for="titularTarjeta">Titular</label><input class="form-control" id="titularTarjeta" placeholder="CLIENTE DEMO"></div>
+                                    <div class="col-md-6"><label class="form-label" for="numeroTarjeta">Número de tarjeta</label><input class="form-control" id="numeroTarjeta" inputmode="numeric" maxlength="16" placeholder="4111111111111111"></div>
+                                    <div class="col-md-3"><label class="form-label" for="vencimientoTarjeta">Vencimiento</label><input class="form-control" id="vencimientoTarjeta" placeholder="12/30"></div>
+                                    <div class="col-md-3"><label class="form-label" for="cvvTarjeta">CVV</label><input class="form-control" id="cvvTarjeta" inputmode="numeric" maxlength="3" placeholder="123"></div>
+                                </div>
+                            </div>
+                            <button class="btn-main w-100 mt-4" id="btnPagoSimulado" type="submit" disabled>Confirmar pago</button>
+                            <div id="resultadoPago" class="mt-3" role="status" aria-live="polite"></div>
+                            <div id="comprobante" class="feature mt-3" hidden></div>
+                        </form>
+                        <div id="paymentConfirmation" class="feature payment-confirmation" hidden></div>
+                        <div id="paymentFeedback" class="payment-feedback" hidden aria-hidden="true"><div class="payment-feedback-card" role="dialog" aria-modal="true" aria-labelledby="paymentFeedbackTitle"><button type="button" class="payment-feedback-close" id="paymentFeedbackClose" aria-label="Cerrar">&times;</button><div id="paymentFeedbackIcon" class="payment-feedback-icon">✓</div><h3 id="paymentFeedbackTitle">Operación procesada</h3><p id="paymentFeedbackMessage" class="muted mb-0"></p><button type="button" class="btn-main mt-4" id="paymentFeedbackAccept">Continuar</button></div></div>
+                    </div>
+                </div>
+                </div></div>
+            </div>
+        </section>
+        <div id="reservationFeedback" class="payment-feedback" hidden aria-hidden="true">
+            <div class="payment-feedback-card" role="dialog" aria-modal="true" aria-labelledby="reservationFeedbackTitle">
+                <button type="button" class="payment-feedback-close" id="reservationFeedbackClose" aria-label="Cerrar">&times;</button>
+                <div class="payment-feedback-icon is-error">!</div>
+                <h3 id="reservationFeedbackTitle">No se pudo registrar la reserva</h3>
+                <p id="reservationFeedbackMessage" class="muted mb-0"></p>
+                <button type="button" class="btn-main mt-4" id="reservationFeedbackAccept">Entendido</button>
+            </div>
+        </div>`;
+
+        const gallery = document.querySelector("[data-carousel]");
+        if (gallery && !gallery.querySelector('.gallery-slide')) {
+            gallery.outerHTML = '<div class="feature text-center py-5"><p class="muted mb-0">Todavía no hay imágenes disponibles para este destino.</p></div>';
+        }
+        const carousel = document.querySelector("[data-carousel]");
+        if (carousel) {
+            const track = carousel.querySelector(".gallery-track");
+            const slides = carousel.querySelectorAll(".gallery-slide");
+            const dots = carousel.querySelectorAll("[data-carousel-dot]");
+            let index = 0;
+            let startX = null;
+            const goTo = next => {
+                index = (next + slides.length) % slides.length;
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((dot, i) => { dot.classList.toggle("active", i === index); dot.setAttribute("aria-selected", String(i === index)); });
+            };
+            carousel.querySelector("[data-carousel-prev]").addEventListener("click", () => goTo(index - 1));
+            carousel.querySelector("[data-carousel-next]").addEventListener("click", () => goTo(index + 1));
+            dots.forEach(dot => dot.addEventListener("click", () => goTo(Number(dot.dataset.carouselDot))));
+            carousel.addEventListener("keydown", event => {
+                if (event.key === "ArrowLeft") goTo(index - 1);
+                if (event.key === "ArrowRight") goTo(index + 1);
+            });
+            carousel.addEventListener("touchstart", event => { startX = event.changedTouches[0].clientX; }, {passive: true});
+            carousel.addEventListener("touchend", event => {
+                if (startX === null) return;
+                const delta = event.changedTouches[0].clientX - startX;
+                if (Math.abs(delta) > 45) goTo(index + (delta < 0 ? 1 : -1));
+                startX = null;
+            }, {passive: true});
+        }
+
+        const form = document.getElementById("formReserva");
+        const selector = document.getElementById("paqueteElegido");
+        const fecha = document.getElementById("fechaViaje");
+        const viajeros = document.getElementById("viajeros");
+        const total = document.getElementById("total");
+        let reservaPendientePago = null;
+        let checkoutActivo = false;
+        const pagoReserva = document.getElementById("pagoReserva");
+
+        function mostrarCheckoutReserva(reserva) {
+            if (!reserva || !reserva.id || !pagoReserva) return;
+            reservaPendientePago = reserva;
+            checkoutActivo = true;
+            document.getElementById("resumenPago").innerHTML = `<h3>${esc(reserva.paquete || actual.nombre)}</h3><p class="mb-1">${esc(actual.nombre)} · ${esc(reserva.fecha_viaje)}</p><p class="mb-0"><strong>Total:</strong> ${money(reserva.importe_total)}</p>`;
+            pagoReserva.hidden = false;
+            pagoReserva.removeAttribute("hidden");
+            requestAnimationFrame(() => pagoReserva.scrollIntoView({behavior: "smooth", block: "start"}));
+        }
+
+        function respuestaRequiereCheckout(respuesta) {
+            const reserva = respuesta?.reserva;
+            const estado = respuesta?.status || respuesta?.estado || reserva?.estado;
+            return Boolean(reserva?.id && ["pendiente_pago", "pendiente_pago_presencial", "pago_rechazado"].includes(estado) && reserva.pago_estado !== "aprobado");
+        }
+
+        function actualizarPaquete(id) {
+            paqueteSeleccionado = paquetesDestino.find(p => p.id === id) || null;
+
+            if (!paqueteSeleccionado) {
+                fecha.disabled = true;
+                fecha.value = "";
+                total.value = money(0);
+                document.getElementById("resumenPaquete").textContent =
+                    "Selecciona un paquete para ver el resumen.";
+                return;
+            }
+
+            const p = paqueteSeleccionado;
+            const hoy = new Date().toISOString().slice(0, 10);
+
+            fecha.disabled = false;
+            fecha.min = p.fecha_inicio > hoy ? p.fecha_inicio : hoy;
+            fecha.max = p.fecha_inicio;
+            fecha.value = fecha.min <= fecha.max ? fecha.min : "";
+
+            document.getElementById("resumenPaquete").innerHTML = `
+            <h3>${esc(p.nombre)}</h3>
+            <div class="display-6 fw-bold">${money(p.precio_total)}</div>
+            <p class="muted">Precio por persona</p>
+            <p class="mb-1">Duración: ${Number(p.duracion_dias || 0)} días</p>
+            <p class="mb-1">Inicio: ${fechaTexto(p.fecha_inicio)}</p>
+            <p class="mb-1">Fin: ${fechaTexto(p.fecha_fin)}</p>
+            <p class="mb-0">Cupos: ${Number(p.disponibles || 0)}</p>
+        `;
+
+            actualizarTotal();
+        }
+
+        function actualizarTotal() {
+            const cantidad = Math.max(1, Math.min(20, Number(viajeros.value) || 1));
+            const precio = Number(paqueteSeleccionado?.precio_total || 0);
+            total.value = money(precio * cantidad);
+        }
+
+        selector.addEventListener("change", () => {
+            actualizarPaquete(selector.value);
+        });
+
+        document.querySelectorAll('input[name="paquete"]').forEach(radio => {
+            radio.addEventListener("change", () => {
+                selector.value = radio.value;
+                actualizarPaquete(radio.value);
+                document.getElementById("reservar").scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+
+        viajeros.addEventListener("input", actualizarTotal);
+
+        // Evita que un submit nativo residual recargue destino.html.
+        form.addEventListener("submit", e => e.preventDefault(), {capture: true});
+        form.addEventListener("submit", async e => {
+            e.preventDefault();
+
+            const out = document.getElementById("resultado");
+            const btn = document.getElementById("btnReserva");
+            const token = tokenActual();
+
+            if (!token) {
+                out.className = "alert alert-warning";
+                out.textContent = "Debes iniciar sesión para realizar una reserva.";
+                return;
+            }
+
+            if (!paqueteSeleccionado) {
+                out.className = "alert alert-warning";
+                out.textContent = "Selecciona un paquete antes de continuar.";
+                return;
+            }
+
+            if (!form.reportValidity()) return;
+
+            btn.disabled = true;
+            btn.textContent = "Enviando...";
+            out.className = "alert alert-info";
+            out.textContent = "Conectando con Qhapaq Travel...";
+
+            const payload = {
+                id_destino: actual.id,
+                id_paquete: paqueteSeleccionado.id,
+                telefono: form.elements.telefono.value.trim(),
+                fecha_viaje: fecha.value,
+                viajeros: Number(viajeros.value),
+                es_vip: false
+            };
+
+            try {
+                const r = await fetch(API + "/api/reservas", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                let j = {};
+                try {
+                    j = await r.json();
+                } catch (_) { }
+
+                if (!r.ok) {
+                    throw new Error(j.error || j.mensaje || "No se pudo registrar la reserva.");
+                }
+
+                out.className = ["espera", "pendiente_pago"].includes(j.status)
+                    ? "alert alert-warning"
+                    : (j.status === "pago_rechazado" ? "alert alert-danger" : "alert alert-success");
+
+                out.innerHTML = `<div>${esc(j.mensaje || "Tu solicitud fue procesada correctamente.")}</div>`;
+                if (respuestaRequiereCheckout(j)) {
+                    mostrarCheckoutReserva(j.reserva);
+                    document.getElementById("resumenPago").innerHTML = `<h3>${esc(j.reserva.paquete || actual.nombre)}</h3><p class="mb-1">${esc(actual.nombre)} · ${esc(j.reserva.fecha_viaje)}</p><p class="mb-0"><strong>Total:</strong> ${money(j.reserva.importe_total)}</p>`;
+                } else if (j.status === "pendiente_pago" && j.pago_error) {
+                    out.innerHTML += `<div class="small mt-2">${esc(j.pago_error)}</div>`;
+                }
+
+                if (j.status === "confirmada") {
+                    const p = paquetesDestino.find(x => x.id === paqueteSeleccionado.id);
+                    if (p) p.disponibles = Math.max(0, Number(p.disponibles) - payload.viajeros);
+                    actualizarPaquete(paqueteSeleccionado.id);
+                }
+
+            } catch (err) {
+                out.className = "alert alert-danger";
+                out.textContent = "No se pudo enviar la reserva: " + err.message;
+                mostrarFeedbackReserva(err.message);
+            } finally {
+                btn.disabled = !tokenActual();
+                btn.textContent = "Reservar ahora";
+            }
+        });
+
+        const metodoPago = document.getElementById("metodoPago");
+        const camposTarjeta = document.getElementById("camposTarjeta");
+        const camposBilletera = document.getElementById("camposBilletera");
+        const cardPreview = document.getElementById("cardPreview");
+        const celularPago = document.getElementById("celularPago");
+        const pinPago = document.getElementById("pinPago");
+        const instruccionesPago = document.getElementById("instruccionesPago");
+        const btnPagoSimulado = document.getElementById("btnPagoSimulado");
+        const paymentConfirmation = document.getElementById("paymentConfirmation");
+        const paymentFeedback = document.getElementById("paymentFeedback");
+        const paymentFeedbackTitle = document.getElementById("paymentFeedbackTitle");
+        const paymentFeedbackMessage = document.getElementById("paymentFeedbackMessage");
+        const reservationFeedback = document.getElementById("reservationFeedback");
+        const reservationFeedbackMessage = document.getElementById("reservationFeedbackMessage");
+        function cerrarFeedbackReserva() { reservationFeedback.hidden = true; reservationFeedback.setAttribute("aria-hidden", "true"); }
+        function mostrarFeedbackReserva(message) { reservationFeedbackMessage.textContent = message; reservationFeedback.hidden = false; reservationFeedback.setAttribute("aria-hidden", "false"); }
+        document.getElementById("reservationFeedbackClose").addEventListener("click", cerrarFeedbackReserva);
+        document.getElementById("reservationFeedbackAccept").addEventListener("click", cerrarFeedbackReserva);
+        reservationFeedback.addEventListener("click", event => { if (event.target === reservationFeedback) cerrarFeedbackReserva(); });
+        function cerrarFeedbackPago() { paymentFeedback.hidden = true; paymentFeedback.classList.remove("is-error"); paymentFeedback.setAttribute("aria-hidden", "true"); }
+        function mostrarFeedbackPago(title, message, error = false) { paymentFeedbackTitle.textContent = title; paymentFeedbackMessage.textContent = message; paymentFeedback.classList.toggle("is-error", error); paymentFeedback.hidden = false; paymentFeedback.setAttribute("aria-hidden", "false"); }
+        document.getElementById("paymentFeedbackClose").addEventListener("click", cerrarFeedbackPago);
+        document.getElementById("paymentFeedbackAccept").addEventListener("click", cerrarFeedbackPago);
+        paymentFeedback.addEventListener("click", event => { if (event.target === paymentFeedback) cerrarFeedbackPago(); });
+        document.getElementById("volverPago").addEventListener("click", () => {
+            pagoReserva.hidden = true;
+            document.getElementById("reservar")?.scrollIntoView({behavior: "smooth"});
+        });
+
+        document.querySelectorAll(".payment-method").forEach(button => button.addEventListener("click", () => {
+            metodoPago.value = button.dataset.metodo;
+            document.querySelectorAll(".payment-method").forEach(item => {
+                const active = item === button;
+                item.classList.toggle("selected", active);
+                item.setAttribute("aria-pressed", String(active));
+            });
+            metodoPago.dispatchEvent(new Event("change"));
+        }));
+
+        metodoPago.addEventListener("change", () => {
+            const metodo = metodoPago.value;
+            camposTarjeta.hidden = metodo !== "tarjeta";
+            camposBilletera.hidden = !["yape", "plin"].includes(metodo);
+            cardPreview.hidden = metodo !== "tarjeta";
+            btnPagoSimulado.disabled = !metodo || !reservaPendientePago;
+            instruccionesPago.textContent = metodo === "efectivo"
+                ? "La reserva quedará pendiente hasta que el administrador confirme el pago en oficina."
+                : metodo === "tarjeta"
+                    ? "Verifica el formato de los datos ingresados antes de continuar."
+                    : "Ingresa un PIN de seis dígitos para validar la operación.";
+        });
+
+        [celularPago, pinPago].forEach(field => field.addEventListener("input", () => {
+            field.value = field.value.replace(/\D/g, "").slice(0, field === pinPago ? 6 : 9);
+            field.classList.toggle("is-valid", field.checkValidity() && field.value.length > 0);
+            field.classList.toggle("is-invalid", field.value.length > 0 && !field.checkValidity());
+        }));
+        document.getElementById("titularTarjeta").addEventListener("input", event => { document.getElementById("cardPreviewName").textContent = event.target.value.trim().toUpperCase() || "NOMBRE DEL TITULAR"; });
+        document.getElementById("numeroTarjeta").addEventListener("input", event => { event.target.value = event.target.value.replace(/\D/g, "").slice(0, 16); document.getElementById("cardPreviewNumber").textContent = (event.target.value.match(/.{1,4}/g) || []).join(" ").padEnd(19, "•"); });
+        document.getElementById("vencimientoTarjeta").addEventListener("input", event => { let value = event.target.value.replace(/\D/g, "").slice(0, 4); if (value.length > 2) value = value.slice(0, 2) + "/" + value.slice(2); event.target.value = value; document.getElementById("cardPreviewExpiry").textContent = value || "MM/AA"; });
+
+        function mostrarConfirmacionPago(pago, reserva) {
+            if (!paymentConfirmation || !pago || !reserva) return;
+            const paquete = paquetesDestino.find(item => item.id === reserva.id_paquete) || {};
+            const itinerario = paquete.itinerario || "No definido en los datos del paquete.";
+            paymentConfirmation.innerHTML = `
+                <span class="pill">Confirmación de reserva</span>
+                <h2 class="mt-3">¡Pago realizado correctamente!</h2>
+                <p class="lead">Tu reserva quedó confirmada con los datos registrados en Qhapaq Travel.</p>
+                <div class="payment-confirmation-grid">
+                    <p><strong>Código:</strong><br>RES-${String(Number(reserva.id) + 1000).padStart(4, "0")}</p>
+                    <p><strong>Cliente:</strong><br>${esc(usuarioActual()?.nombre || reserva.cliente || "Cliente")}</p>
+                    <p><strong>Destino:</strong><br>${esc(reserva.destino || actual.nombre)}</p>
+                    <p><strong>Paquete:</strong><br>${esc(reserva.paquete || paquete.nombre || "No indicado")}</p>
+                    <p><strong>Fecha de viaje:</strong><br>${esc(reserva.fecha_viaje || "No indicada")}</p>
+                    <p><strong>Viajeros:</strong><br>${Number(reserva.viajeros || 1)}</p>
+                    <p><strong>Importe pagado:</strong><br>${money(pago.importe || reserva.importe_total || 0)}</p>
+                    <p><strong>Método:</strong><br>${esc(pago.metodo_nombre || pago.metodo || "No indicado")}</p>
+                    <p><strong>Estado de reserva:</strong><br><span class="text-success">${esc(reserva.estado || "confirmada")}</span></p>
+                    <p><strong>Estado del pago:</strong><br><span class="text-success">${esc(pago.estado || "aprobado")}</span></p>
+                </div>
+                <div class="payment-itinerary"><h3>Itinerario</h3><p class="mb-0">${esc(itinerario)}</p></div>
+                <p class="small muted">Comprobante de operación: ${esc(pago.id)}</p>
+                <div class="payment-confirmation-actions">
+                    <a class="btn-main" href="index.html#mis-reservas">Ver mis reservas</a>
+                    <a class="btn btn-outline-success" href="index.html#inicio">Volver al inicio</a>
+                    <button type="button" class="btn btn-outline-success" onclick="window.print()">Descargar / imprimir comprobante</button>
+                </div>`;
+            document.getElementById("formPagoSimulado").hidden = true;
+            document.getElementById("comprobante").hidden = true;
+            paymentConfirmation.hidden = false;
+            document.querySelectorAll(".payment-progress span").forEach(step => step.classList.add("active"));
+        }
+
+        function mostrarComprobante(pago, reserva) {
+            const comprobante = document.getElementById("comprobante");
+            comprobante.hidden = false;
+            comprobante.innerHTML = `
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div><span class="pill">Operación registrada</span><h3 class="mt-3">Comprobante de pago</h3></div>
+                    <button type="button" class="btn btn-outline-success" onclick="window.print()">Imprimir / PDF</button>
+                </div>
+                <p class="small muted">Operación: ${esc(pago.id)}</p>
+                <p class="mb-1"><strong>Reserva:</strong> RES-${String(Number(reserva.id) + 1000).padStart(4, "0")}</p>
+                <p class="mb-1"><strong>Cliente:</strong> ${esc(usuarioActual()?.nombre || reserva.cliente)}</p>
+                <p class="mb-1"><strong>Destino:</strong> ${esc(reserva.destino)}</p>
+                <p class="mb-1"><strong>Paquete:</strong> ${esc(reserva.paquete || "—")}</p>
+                <p class="mb-1"><strong>Fecha:</strong> ${esc(reserva.fecha_viaje)}</p>
+                <p class="mb-1"><strong>Viajeros:</strong> ${Number(reserva.viajeros)}</p>
+                <p class="mb-1"><strong>Método:</strong> ${esc(pago.metodo_nombre)}</p>
+                <p class="mb-1"><strong>Importe:</strong> ${money(pago.importe)}</p>
+                <p class="mb-0"><strong>Estado:</strong> ${esc(pago.estado)}</p>`;
+        }
+
+        document.getElementById("formPagoSimulado").addEventListener("submit", async event => {
+            event.preventDefault();
+            const out = document.getElementById("resultadoPago");
+            const token = tokenActual();
+            if (!token || !reservaPendientePago) {
+                out.className = "alert alert-warning";
+                out.textContent = "Primero registra una solicitud de reserva e inicia sesión.";
+                return;
+            }
+            const metodo = metodoPago.value;
+            const tarjetaIncompleta = metodo === "tarjeta" && (!document.getElementById("titularTarjeta").value.trim() || !document.getElementById("numeroTarjeta").checkValidity() || !document.getElementById("vencimientoTarjeta").checkValidity() || !document.getElementById("cvvTarjeta").checkValidity());
+            if (!metodoPago.value || tarjetaIncompleta) {
+                out.className = "alert alert-warning";
+                out.textContent = "Completa todos los datos requeridos antes de continuar.";
+                return;
+            }
+            if (["yape", "plin"].includes(metodo) && (!celularPago.checkValidity() || !pinPago.checkValidity())) {
+                out.className = "alert alert-warning";
+                out.textContent = "Verifica el celular de 9 dígitos y el PIN de 6 dígitos.";
+                return;
+            }
+            const datos = metodo === "tarjeta"
+                ? {titular: document.getElementById("titularTarjeta").value, numero: document.getElementById("numeroTarjeta").value, vencimiento: document.getElementById("vencimientoTarjeta").value, cvv: document.getElementById("cvvTarjeta").value}
+                : {celular: celularPago.value, pin: pinPago.value};
+            btnPagoSimulado.disabled = true;
+            out.className = "alert alert-info";
+            out.textContent = "Procesando tu pago...";
+            try {
+                const response = await fetch(API + "/api/pagos/simular", {method: "POST", headers: {"Content-Type": "application/json", "Authorization": `Bearer ${token}`}, body: JSON.stringify({reserva_id: reservaPendientePago.id, metodo, datos})});
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "No se pudo procesar el pago.");
+                out.className = result.pago?.estado === "aprobado" ? "alert alert-success" : "alert alert-warning";
+                out.textContent = result.pago?.mensaje || "Operación procesada.";
+                if (result.pago?.estado !== "aprobado") {
+                    mostrarFeedbackPago("Pago pendiente", result.pago?.mensaje || "La operación fue registrada correctamente.");
+                }
+                if (result.pago) mostrarComprobante(result.pago, result.reserva || reservaPendientePago);
+                reservaPendientePago = result.reserva || reservaPendientePago;
+                if (result.pago?.estado === "aprobado") {
+                    btnPagoSimulado.disabled = true;
+                    mostrarConfirmacionPago(result.pago, result.reserva || reservaPendientePago);
+                }
+            } catch (error) {
+                out.className = "alert alert-danger";
+                out.textContent = error.message;
+                mostrarFeedbackPago("No se pudo completar el pago", error.message, true);
+                btnPagoSimulado.disabled = false;
+            }
+        });
+
+        const reservaIdSolicitada = new URLSearchParams(location.search).get("reserva");
+        if (reservaIdSolicitada && tokenActual()) {
+            fetch(API + "/api/reservas", {headers: {"Authorization": `Bearer ${tokenActual()}`}})
+                .then(response => response.ok ? response.json() : null)
+                .then(data => {
+                    const reserva = (data?.items || []).find(item => String(item.id) === String(reservaIdSolicitada));
+                    if (reserva && ["pendiente_pago", "pendiente_pago_presencial", "pago_rechazado"].includes(reserva.estado) && reserva.pago_estado !== "aprobado") {
+                        mostrarCheckoutReserva(reserva);
+                    } else if (reserva && reserva.pago_estado === "aprobado" && new URLSearchParams(location.search).get("comprobante") === "1") {
+                        fetch(API + "/api/pagos/" + encodeURIComponent(reserva.id), {headers: {"Authorization": `Bearer ${tokenActual()}`}})
+                            .then(response => response.ok ? response.json() : null)
+                            .then(payment => {
+                                if (!payment) return;
+                                mostrarCheckoutReserva(reserva);
+                                mostrarConfirmacionPago({id: reserva.pago_id, estado: payment.pago_estado, importe: payment.importe_total, metodo_nombre: "Pago aprobado"}, reserva);
+                            });
+                    }
+                })
+                .catch(error => console.warn("No se pudo recuperar la reserva pendiente:", error));
+        }
+    }
+
+    function cerrarMenuLateralDestino(){
+        document.getElementById("menuLateral")?.classList.remove("menu-abierto");
+        document.getElementById("fondoMenu")?.classList.remove("menu-visible");
+        document.getElementById("menuLateral")?.setAttribute("aria-hidden","true");
+        document.getElementById("abrirMenu")?.setAttribute("aria-expanded","false");
+        document.body.style.overflow="";
+    }
+
+    function abrirMenuLateralDestino(){
+        document.getElementById("menuLateral")?.classList.add("menu-abierto");
+        document.getElementById("fondoMenu")?.classList.add("menu-visible");
+        document.getElementById("menuLateral")?.setAttribute("aria-hidden","false");
+        document.getElementById("abrirMenu")?.setAttribute("aria-expanded","true");
+        document.body.style.overflow="hidden";
+    }
+
+    async function cerrarSesionDestino() {
+        const token = tokenActual();
+        try { if (token) await fetch(API + "/api/auth/logout", {method: "POST", headers: {"Authorization": `Bearer ${token}`} }); } catch (_) { }
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem("qhapaq_usuario");
+        usuarioConfirmadoDestino = null;
+        actualizarEncabezadoDestino(null);
+        window.location.reload();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        // El DOM visible solo contiene el encabezado compartido con index.html.
+        document.querySelector("header.top")?.remove();
+        document.getElementById("abrirMenu")?.addEventListener("click",abrirMenuLateralDestino);
+        document.getElementById("cerrarMenu")?.addEventListener("click",cerrarMenuLateralDestino);
+        document.getElementById("fondoMenu")?.addEventListener("click",cerrarMenuLateralDestino);
+        document.querySelectorAll("#menuLateral a").forEach(enlace=>enlace.addEventListener("click",cerrarMenuLateralDestino));
+        document.getElementById("botonTema")?.addEventListener("click",()=>{
+            document.body.classList.toggle("modo-oscuro");
+            document.getElementById("botonTema").textContent=document.body.classList.contains("modo-oscuro")?"☀︎":"☾";
+        });
+        document.getElementById("anioDestino").textContent = new Date().getFullYear();
+        init().catch(error => {
+            console.error("No se pudo renderizar el destino:", error);
+            const contenido = document.getElementById("contenido");
+            if (contenido) {
+                contenido.innerHTML = `
+                    <div class="wrap py-5">
+                        <div class="alert alert-danger" role="alert">
+                            No pudimos cargar este destino. Intenta nuevamente en unos instantes.
+                        </div>
+                        <a class="btn-main" href="index.html#destinos">Volver al catálogo</a>
+                    </div>`;
+            }
+        });
+    });
+</script>
+</body>
+
+</html>

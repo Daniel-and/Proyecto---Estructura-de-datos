@@ -3,87 +3,400 @@
         "nombre": "Machu Picchu Explorer",
         "ubicacion": "Cusco, Perú",
         "categoria": "Arqueológico",
-        "precio": 1250,
+        "precio": 1250.0,
         "disponibles": 8,
         "estado": "Disponible",
-        "imagen": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=100&q=80"
+        "imagen": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=100&q=80",
+        "descripcion": "Ven y visitanos",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "94eecfdd8d554736a4840d3b165695a3.webp",
+                "url": "/uploads/destinos/DST-001/94eecfdd8d554736a4840d3b165695a3.webp",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "92c1ff36c62b408aac23a4b46196b0c7.jpg",
+                "url": "/uploads/destinos/DST-001/92c1ff36c62b408aac23a4b46196b0c7.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "a62f7185d0dd47cea56c5b6a3d583942.jpg",
+                "url": "/uploads/destinos/DST-001/a62f7185d0dd47cea56c5b6a3d583942.jpg",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-002": {
         "nombre": "Amazonas Profundo",
         "ubicacion": "Iquitos, Perú",
         "categoria": "Naturaleza",
-        "precio": 890,
-        "disponibles": 5,
+        "precio": 890.0,
+        "disponibles": 3,
         "estado": "Disponible",
-        "imagen": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=100&q=80"
+        "imagen": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=100&q=80",
+        "descripcion": "Ven y visita",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "311ddfb6b4c94ddd94b950e19698da41.webp",
+                "url": "/uploads/destinos/DST-002/311ddfb6b4c94ddd94b950e19698da41.webp",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "4a10eb9afbef4e1c98ac5696a94cd897.jpg",
+                "url": "/uploads/destinos/DST-002/4a10eb9afbef4e1c98ac5696a94cd897.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "11bfd9d6f99b4cb3a1cc674157b25a02.png",
+                "url": "/uploads/destinos/DST-002/11bfd9d6f99b4cb3a1cc674157b25a02.png",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-003": {
         "nombre": "Colca Canyon Trek",
         "ubicacion": "Arequipa, Perú",
         "categoria": "Aventura",
-        "precio": 650,
+        "precio": 650.0,
         "disponibles": 0,
         "estado": "Agotado",
-        "imagen": "https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=100&q=80"
+        "imagen": "https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=100&q=80",
+        "descripcion": "Ven y visita Colca",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "247fe25a37de44789d63dcf155007f55.jpeg",
+                "url": "/uploads/destinos/DST-003/247fe25a37de44789d63dcf155007f55.jpeg",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "3a2848add70a4acf8bcb00342f17a7e4.jpg",
+                "url": "/uploads/destinos/DST-003/3a2848add70a4acf8bcb00342f17a7e4.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "1ec993ffcc74480a85394264d93cf20e.jpg",
+                "url": "/uploads/destinos/DST-003/1ec993ffcc74480a85394264d93cf20e.jpg",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-004": {
         "nombre": "Montaña de 7 Colores",
         "ubicacion": "Cusco, Perú",
         "categoria": "Aventura",
-        "precio": 420,
-        "disponibles": 10,
+        "precio": 420.0,
+        "disponibles": 9,
         "estado": "Disponible",
         "imagen": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85",
-        "descripcion": "Una caminata de altura hacia uno de los paisajes más singulares del país."
+        "descripcion": "Una caminata de altura hacia uno de los paisajes más singulares del país.",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "cf28f85a0c4b4644ab4f1e99d97ec03b.jpg",
+                "url": "/uploads/destinos/DST-004/cf28f85a0c4b4644ab4f1e99d97ec03b.jpg",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "de204c628f6d4be09228f57c21716913.jpg",
+                "url": "/uploads/destinos/DST-004/de204c628f6d4be09228f57c21716913.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "35222ff7a7774a62b97ce281f9c3d10b.webp",
+                "url": "/uploads/destinos/DST-004/35222ff7a7774a62b97ce281f9c3d10b.webp",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-005": {
         "nombre": "Lago Titicaca",
         "ubicacion": "Puno, Perú",
         "categoria": "Naturaleza",
-        "precio": 560,
-        "disponibles": 7,
+        "precio": 560.0,
+        "disponibles": 6,
         "estado": "Disponible",
         "imagen": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85",
-        "descripcion": "Conoce las islas del lago navegable más alto del mundo."
+        "descripcion": "Conoce las islas del lago navegable más alto del mundo.",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "92ed6be484654537857dd4d3e6e2fac3.jpg",
+                "url": "/uploads/destinos/DST-005/92ed6be484654537857dd4d3e6e2fac3.jpg",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "c93f33c54a3a4ea8ae3972bb2b335e21.jpg",
+                "url": "/uploads/destinos/DST-005/c93f33c54a3a4ea8ae3972bb2b335e21.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "82036cb6bbcb418f8128847bacd02a0e.jpg",
+                "url": "/uploads/destinos/DST-005/82036cb6bbcb418f8128847bacd02a0e.jpg",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-006": {
         "nombre": "Centro Histórico de Lima",
         "ubicacion": "Lima, Perú",
         "categoria": "Cultural",
-        "precio": 180,
+        "precio": 180.0,
         "disponibles": 15,
         "estado": "Disponible",
         "imagen": "https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=1000&q=85",
-        "descripcion": "Arquitectura, plazas y sabores de la capital peruana."
+        "descripcion": "Arquitectura, plazas y sabores de la capital peruana.",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "065e8d7b2f2148f98d3441965190b199.jpg",
+                "url": "/uploads/destinos/DST-006/065e8d7b2f2148f98d3441965190b199.jpg",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "e41e37ff387241a09fee619d90f8a756.webp",
+                "url": "/uploads/destinos/DST-006/e41e37ff387241a09fee619d90f8a756.webp",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "c2fb13e45a614fe69d715663fc47457f.webp",
+                "url": "/uploads/destinos/DST-006/c2fb13e45a614fe69d715663fc47457f.webp",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-007": {
         "nombre": "Líneas de Nazca",
         "ubicacion": "Ica, Perú",
         "categoria": "Arqueológico",
-        "precio": 740,
+        "precio": 740.0,
         "disponibles": 4,
         "estado": "Disponible",
         "imagen": "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1000&q=85",
-        "descripcion": "Descubre los geoglifos que siguen despertando preguntas."
+        "descripcion": "Descubre los geoglifos que siguen despertando preguntas.",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "6b49aa812cc145a98ff83b090675e7ad.jpg",
+                "url": "/uploads/destinos/DST-007/6b49aa812cc145a98ff83b090675e7ad.jpg",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "76e7734e915145c6a5d5b679a58ccbe1.jpg",
+                "url": "/uploads/destinos/DST-007/76e7734e915145c6a5d5b679a58ccbe1.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "76907114dcc548c087240f9fc527ba46.jpeg",
+                "url": "/uploads/destinos/DST-007/76907114dcc548c087240f9fc527ba46.jpeg",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-008": {
         "nombre": "Paracas y Huacachina",
         "ubicacion": "Ica, Perú",
         "categoria": "Aventura",
-        "precio": 390,
+        "precio": 390.0,
         "disponibles": 12,
         "estado": "Disponible",
         "imagen": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
-        "descripcion": "Desierto, oasis y costa en una escapada inolvidable."
+        "descripcion": "Desierto, oasis y costa en una escapada inolvidable.",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "45a5bdf3f9f84a07b181e73884a71e09.webp",
+                "url": "/uploads/destinos/DST-008/45a5bdf3f9f84a07b181e73884a71e09.webp",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "880f69921cc44985b5e387c3a5d4158c.jpg",
+                "url": "/uploads/destinos/DST-008/880f69921cc44985b5e387c3a5d4158c.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "de17355820ab41b093f4a638a5e1483a.jpg",
+                "url": "/uploads/destinos/DST-008/de17355820ab41b093f4a638a5e1483a.jpg",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     },
     "DST-009": {
         "nombre": "Kuélap",
         "ubicacion": "Amazonas, Perú",
         "categoria": "Arqueológico",
-        "precio": 680,
+        "precio": 680.0,
         "disponibles": 0,
         "estado": "Agotado",
         "imagen": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1000&q=85",
-        "descripcion": "Visita la monumental fortaleza preincaica de los Chachapoya."
+        "descripcion": "Visita la monumental fortaleza preincaica de los Chachapoya.",
+        "pais": "",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": null,
+        "longitud": null,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "d20c25f01b3249db96bf77da56f44923.webp",
+                "url": "/uploads/destinos/DST-009/d20c25f01b3249db96bf77da56f44923.webp",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "a2c34d1fe7644f669de91a630ccaea0c.jpg",
+                "url": "/uploads/destinos/DST-009/a2c34d1fe7644f669de91a630ccaea0c.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "db7ce3d9b05247b4bd1a2b14592a3e3c.jpg",
+                "url": "/uploads/destinos/DST-009/db7ce3d9b05247b4bd1a2b14592a3e3c.jpg",
+                "orden": 2,
+                "portada": false
+            }
+        ]
+    },
+    "DST-010": {
+        "nombre": "El bosque de piedras",
+        "ubicacion": "Pasco - Perú",
+        "categoria": "VIP",
+        "descripcion": "Ven y visita el bosque de piedras",
+        "precio": 300.0,
+        "disponibles": 10,
+        "estado": "Disponible",
+        "imagen": "",
+        "pais": "Peru",
+        "departamento": "Pasco",
+        "provincia": "Huallaga",
+        "distrito": "",
+        "atractivos": "",
+        "experiencias": "",
+        "latitud": -11.00034,
+        "longitud": -76.36597,
+        "galeria_auto_intento": true,
+        "galeria_auto_estado": "manual",
+        "galeria": [
+            {
+                "filename": "3e532c771fd64694864a1c7d32906aa2.jpeg",
+                "url": "/uploads/destinos/DST-010/3e532c771fd64694864a1c7d32906aa2.jpeg",
+                "orden": 0,
+                "portada": true
+            },
+            {
+                "filename": "1f843c8539be46f7949ff4de9e7fa58a.jpg",
+                "url": "/uploads/destinos/DST-010/1f843c8539be46f7949ff4de9e7fa58a.jpg",
+                "orden": 1,
+                "portada": false
+            },
+            {
+                "filename": "5990f3154c884167acc10cce024b9208.jpg",
+                "url": "/uploads/destinos/DST-010/5990f3154c884167acc10cce024b9208.jpg",
+                "orden": 2,
+                "portada": false
+            }
+        ]
     }
 }

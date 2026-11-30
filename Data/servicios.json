@@ -1,1 +1,102 @@
-[]
+[
+  {
+    "id": "SER-001",
+    "nombre": "Tour guiado por Machu Picchu",
+    "tipo": "tour",
+    "id_destino": "DST-001",
+    "precio": 1250,
+    "capacidad": 8,
+    "disponibles": 8,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-002",
+    "nombre": "Expedición por la Amazonía",
+    "tipo": "tour",
+    "id_destino": "DST-002",
+    "precio": 890,
+    "capacidad": 5,
+    "disponibles": 5,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-003",
+    "nombre": "Excursión al Cañón del Colca",
+    "tipo": "tour",
+    "id_destino": "DST-003",
+    "precio": 650,
+    "capacidad": 0,
+    "disponibles": 0,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-004",
+    "nombre": "Ruta de la Montaña de 7 Colores",
+    "tipo": "tour",
+    "id_destino": "DST-004",
+    "precio": 420,
+    "capacidad": 10,
+    "disponibles": 10,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-005",
+    "nombre": "Experiencia en el Lago Titicaca",
+    "tipo": "tour",
+    "id_destino": "DST-005",
+    "precio": 560,
+    "capacidad": 7,
+    "disponibles": 7,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-006",
+    "nombre": "Recorrido histórico por Lima",
+    "tipo": "tour",
+    "id_destino": "DST-006",
+    "precio": 180,
+    "capacidad": 15,
+    "disponibles": 15,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-007",
+    "nombre": "Sobrevuelo de las Líneas de Nazca",
+    "tipo": "tour",
+    "id_destino": "DST-007",
+    "precio": 740,
+    "capacidad": 4,
+    "disponibles": 4,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-008",
+    "nombre": "Aventura en Paracas y Huacachina",
+    "tipo": "tour",
+    "id_destino": "DST-008",
+    "precio": 390,
+    "capacidad": 12,
+    "disponibles": 12,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-009",
+    "nombre": "Visita a la fortaleza de Kuélap",
+    "tipo": "tour",
+    "id_destino": "DST-009",
+    "precio": 680,
+    "capacidad": 0,
+    "disponibles": 0,
+    "estado": "activo"
+  },
+  {
+    "id": "SER-010",
+    "nombre": "Viaje",
+    "tipo": "traslado",
+    "id_destino": "DST-010",
+    "precio": 150.0,
+    "capacidad": 10,
+    "disponibles": 10,
+    "estado": "activo"
+  }
+]

@@ -26,7 +26,7 @@ class ReservaService:
                 reserva.get("id", 0) + 1
             )
 
-    def crear_reserva(self, cliente, destino, viajeros=1, correo=None, telefono=None, fecha_viaje=None):
+    def crear_reserva(self, cliente, destino, viajeros=1, correo=None, telefono=None, fecha_viaje=None, estado="confirmada"):
         if not isinstance(cliente, str) or not cliente.strip():
             raise ValueError("El cliente es obligatorio.")
 
@@ -48,7 +48,7 @@ class ReservaService:
             "correo": correo,
             "telefono": telefono,
             "fecha_viaje": fecha_viaje,
-            "estado": "confirmada"
+            "estado": estado
         }
 
         self.reservas.agregar(reserva)
@@ -128,6 +128,18 @@ class ReservaService:
             )
 
         return solicitud
+
+    def actualizar_solicitud_lista(self, indice, estado):
+        solicitudes = self.lista_espera.obtener_todos()
+        if indice < 0 or indice >= len(solicitudes):
+            return None
+        solicitudes[indice]['estado'] = estado
+        nueva_cola = ColaPrioridad()
+        for solicitud in solicitudes:
+            nueva_cola.agregar(solicitud, solicitud.get('prioridad', 3))
+        self.lista_espera = nueva_cola
+        lista_espera_repository.guardar(solicitudes)
+        return solicitudes[indice]
 
     def obtener_estadisticas(self):
         return {

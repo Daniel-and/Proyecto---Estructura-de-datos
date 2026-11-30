@@ -7,6 +7,32 @@
     z-index: 1040;
 }
 
+/* Botón de acceso compartido por index.html y destino.html. */
+.btn.btn-verde {
+    background: #176b45;
+    background-color: #176b45;
+    border: 1px solid #176b45;
+    border-radius: 999px;
+    color: #fff;
+    padding: 11px 22px;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(23,107,69,.14);
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.btn.btn-verde:hover {
+    background: #123d2b;
+    background-color: #123d2b;
+    border-color: #123d2b;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(23,107,69,.2);
+}
+
+@media (max-width: 700px) {
+    #btnAcceso { padding: 8px 13px; font-size: .78rem; }
+}
+
 .btn-menu-lateral {
     width: 44px;
     height: 44px;
@@ -216,8 +242,6 @@ body.modo-oscuro .btn-menu-lateral span {
 .resumen-reserva { padding:17px 18px; border:1px solid #e2ebe2; border-radius:14px; background:#f7faf6; }
 .total-estimado { color:#176b45; font-size:1.2rem; }
 #contadorDestinos { font-weight:600; }
-.btn-verde { box-shadow:0 5px 14px rgba(23,107,69,.14); transition:transform .2s,box-shadow .2s,background .2s; }
-.btn-verde:hover { transform:translateY(-1px); box-shadow:0 8px 18px rgba(23,107,69,.2); }
 body.modo-oscuro .panel-filtros, body.modo-oscuro .resumen-reserva { background:#1a2920; border-color:#34483a; color:#e5eee7; }
 body.modo-oscuro .btn-filtro-limpiar { background:#263b2c; color:#e5eee7; border-color:#405743; }
 body.modo-oscuro .reserva-paso { background:#263b2c; color:#c6e4ce; }
